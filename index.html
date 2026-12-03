@@ -188,10 +188,10 @@
   <!-- MODO 1: LANDING PAGE OFICIAL APTITUD FIT CON ACCESO A LA APP          -->
   <!-- ===================================================================== -->
   <div id="landing-shell" class="min-h-screen flex flex-col">
-    <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-[#0A0C0E]/95 backdrop-blur-md">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-        <a href="#top" class="flex items-center gap-3 select-none group">
-          <svg class="w-11 h-9 shrink-0 overflow-visible transition-transform duration-200 group-hover:scale-105" viewBox="-4 -4 128 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <header style="padding-top: env(safe-area-inset-top, 0px);" class="sticky top-0 z-40 border-b border-white/[0.08] bg-[#0A0C0E]/95 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+        <a href="#top" class="flex items-center gap-2.5 select-none group min-w-0">
+          <svg class="w-9 h-7 sm:w-11 sm:h-9 shrink-0 overflow-visible transition-transform duration-200 group-hover:scale-105" viewBox="-4 -4 128 104" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="afLogoLanding" x1="15" y1="75" x2="115" y2="15" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#F3921F"/>
@@ -203,7 +203,7 @@
             <polygon points="56,6 94,86 78,86 55,36 39,66 23,66" fill="#FFFFFF"/>
             <polygon points="18,74 52,74 44,86 11,86" fill="url(#afLogoLanding)"/>
           </svg>
-          <svg class="h-4 sm:h-5 w-auto overflow-visible" viewBox="0 0 330 38" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aptitud Fit">
+          <svg class="h-3.5 sm:h-5 w-auto overflow-visible" viewBox="0 0 330 38" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aptitud Fit">
             <path d="M4 33 L18 5 L32 33" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
             <path d="M44 33 V5 H59 C65 5 69 8.5 69 14 C69 19.5 65 23 59 23 H44" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="square"/>
             <path d="M78 5 H104 M91 5 V33" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="square"/>
@@ -425,16 +425,16 @@
   <!-- ===================================================================== -->
   <div id="app-shell" class="hidden min-h-screen flex flex-col">
     <!-- CABECERA APP -->
-    <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-[#0A0C0E]/95 backdrop-blur-md">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <header style="padding-top: env(safe-area-inset-top, 0px);" class="sticky top-0 z-40 border-b border-white/[0.08] bg-[#0A0C0E]/95 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
         <!-- Izquierda: Logo Oficial AF -->
-        <div class="flex items-center gap-3">
-          <button type="button" onclick="toggleNavDrawer()" aria-label="Abrir menú" class="lg:hidden p-2 rounded-xl bg-[#111417] hover:bg-[#161A1E] border border-white/[0.08] text-white transition-colors">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button type="button" onclick="toggleNavDrawer()" aria-label="Abrir menú" class="lg:hidden p-2 rounded-xl bg-[#111417] hover:bg-[#161A1E] border border-white/[0.08] text-white transition-colors shrink-0">
             <i data-lucide="menu" class="w-5 h-5 text-[#F3921F]"></i>
           </button>
 
-          <a href="#top" onclick="handleLogoAppClick(); return false;" class="flex items-center gap-3 select-none group">
-            <svg class="w-10 h-8 shrink-0 overflow-visible" viewBox="-4 -4 128 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <a href="#top" onclick="handleLogoAppClick(); return false;" class="flex items-center gap-2.5 select-none group min-w-0">
+            <svg class="w-9 h-7 sm:w-10 sm:h-8 shrink-0 overflow-visible" viewBox="-4 -4 128 104" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="afLogoApp" x1="15" y1="75" x2="115" y2="15" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#F3921F"/>
@@ -446,7 +446,7 @@
               <polygon points="56,6 94,86 78,86 55,36 39,66 23,66" fill="#FFFFFF"/>
               <polygon points="18,74 52,74 44,86 11,86" fill="url(#afLogoApp)"/>
             </svg>
-            <svg class="h-4 sm:h-5 w-auto overflow-visible" viewBox="0 0 330 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg class="h-3.5 sm:h-5 w-auto overflow-visible" viewBox="0 0 330 38" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M4 33 L18 5 L32 33" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
               <path d="M44 33 V5 H59 C65 5 69 8.5 69 14 C69 19.5 65 23 59 23 H44" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="square"/>
               <path d="M78 5 H104 M91 5 V33" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="square"/>
