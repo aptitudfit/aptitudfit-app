@@ -12,9 +12,76 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#0A0C0E" />
-  <link id="pwa-favicon" rel="icon" type="image/png" />
+  <link id="pwa-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230A0C0E'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='25' y1='135' x2='155' y2='35' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23F3921F'/%3E%3Cstop offset='100%25' stop-color='%23F15A24'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='100,32 156,32 156,50 110,50' fill='url(%23g)'/%3E%3Cpolygon points='116,66 150,66 142,84 126,84' fill='url(%23g)'/%3E%3Cpolygon points='86,32 130,124 112,124 85,66 66,100 48,100' fill='%23FFFFFF'/%3E%3Cpolygon points='42,110 82,110 72,124 34,124' fill='url(%23g)'/%3E%3C/svg%3E" />
   <link id="pwa-apple-icon" rel="apple-touch-icon" sizes="180x180" />
   <link id="pwa-manifest" rel="manifest" />
+
+  <script>
+    // Genera el PNG 180x180 y 512x512 de forma síncrona antes de que el navegador lea los meta tags
+    (function () {
+      try {
+        function createAfPng(size) {
+          var canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          var ctx = canvas.getContext('2d');
+          var s = size / 180;
+
+          ctx.fillStyle = '#0A0C0E';
+          ctx.fillRect(0, 0, size, size);
+
+          var grad = ctx.createLinearGradient(25 * s, 135 * s, 155 * s, 35 * s);
+          grad.addColorStop(0, '#F3921F');
+          grad.addColorStop(1, '#F15A24');
+
+          function drawPoly(pts, fill) {
+            ctx.beginPath();
+            ctx.moveTo(pts[0][0] * s, pts[0][1] * s);
+            for (var i = 1; i < pts.length; i++) {
+              ctx.lineTo(pts[i][0] * s, pts[i][1] * s);
+            }
+            ctx.closePath();
+            ctx.fillStyle = fill;
+            ctx.fill();
+          }
+
+          drawPoly([[100, 32], [156, 32], [156, 50], [110, 50]], grad);
+          drawPoly([[116, 66], [150, 66], [142, 84], [126, 84]], grad);
+          drawPoly([[86, 32], [130, 124], [112, 124], [85, 66], [66, 100], [48, 100]], '#FFFFFF');
+          drawPoly([[42, 110], [82, 110], [72, 124], [34, 124]], grad);
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '900 ' + Math.round(16 * s) + 'px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('APTITUD FIT', 90 * s, 154 * s);
+
+          return canvas.toDataURL('image/png');
+        }
+
+        var icon180 = createAfPng(180);
+        var icon512 = createAfPng(512);
+        document.getElementById('pwa-apple-icon').setAttribute('href', icon180);
+        document.getElementById('pwa-favicon').setAttribute('href', icon180);
+
+        var manifest = {
+          name: 'Aptitud Fit — Pausas Activas QR',
+          short_name: 'Aptitud Fit',
+          start_url: window.location.pathname || '/',
+          display: 'standalone',
+          background_color: '#0A0C0E',
+          theme_color: '#0A0C0E',
+          icons: [
+            { src: icon180, sizes: '180x180', type: 'image/png', purpose: 'any maskable' },
+            { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
+        };
+        document.getElementById('pwa-manifest').setAttribute(
+          'href',
+          'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest))
+        );
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -385,4 +452,566 @@
               <path d="M78 5 H104 M91 5 V33" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="square"/>
               <path d="M116 5 V33" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="square"/>
               <path d="M128 5 H154 M141 5 V33" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="square"/>
-              <path d="M166 5 V21 C166 28.5 171 33 179 33 C187 33 192 28.5 192 21 V5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="
+              <path d="M166 5 V21 C166 28.5 171 33 179 33 C187 33 192 28.5 192 21 V5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="square"/>
+              <path d="M206 5 H219 C228 5 234 11 234 19 C234 27 228 33 219 33 H206 Z" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="miter"/>
+              <rect x="252" y="4" width="24" height="6.5" fill="#FFFFFF"/>
+              <rect x="252" y="15.5" width="20" height="6.5" fill="#FFFFFF"/>
+              <rect x="252" y="15.5" width="7.5" height="18.5" fill="#FFFFFF"/>
+              <rect x="282" y="4" width="7.5" height="30" fill="#FFFFFF"/>
+              <rect x="295" y="4" width="27" height="6.5" fill="#FFFFFF"/>
+              <rect x="304.75" y="10.5" width="7.5" height="23.5" fill="#FFFFFF"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- NAVEGACIÓN COLABORADOR (SOLO 4 PESTAÑAS: INICIO, RANKING, EJERCICIOS, PERFIL) -->
+        <nav id="employee-desktop-nav" class="hidden lg:flex items-center gap-1 bg-[#111417] p-1 rounded-xl border border-white/[0.08]">
+          <button onclick="switchMainView('inicio')" data-view="inicio" class="main-nav-btn px-3.5 py-2 rounded-lg text-xs font-display font-bold uppercase tracking-wider af-gradient text-black transition-all">
+            Inicio
+          </button>
+          <button onclick="switchMainView('ranking')" data-view="ranking" class="main-nav-btn px-3.5 py-2 rounded-lg text-xs font-display font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-all">
+            Ranking
+          </button>
+          <button onclick="switchMainView('ejercicios')" data-view="ejercicios" class="main-nav-btn px-3.5 py-2 rounded-lg text-xs font-display font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-all">
+            Ejercicios
+          </button>
+          <button onclick="switchMainView('perfil')" data-view="perfil" class="main-nav-btn px-3.5 py-2 rounded-lg text-xs font-display font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-all">
+            Perfil
+          </button>
+        </nav>
+
+        <!-- NAVEGACIÓN ADMINISTRADOR EXCLUSIVA (5 PESTAÑAS DE GESTIÓN) -->
+        <nav id="admin-desktop-nav" class="hidden lg:flex items-center gap-1 bg-[#111417] p-1 rounded-xl border border-white/[0.08]">
+          <button onclick="switchAdminTab('empresas')" data-admintab="empresas" class="admin-top-btn px-3 py-2 rounded-lg text-[11px] font-display font-bold uppercase tracking-wider af-gradient text-black transition-all">
+            Empresas
+          </button>
+          <button onclick="switchAdminTab('videos')" data-admintab="videos" class="admin-top-btn px-3 py-2 rounded-lg text-[11px] font-display font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-all">
+            Ejercicios para cargar
+          </button>
+          <button onclick="switchAdminTab('articulos')" data-admintab="articulos" class="admin-top-btn px-3 py-2 rounded-lg text-[11px] font-display font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-all">
+            Artículos
+          </button>
+          <button onclick="switchAdminTab('seguimiento')" data-admintab="seguimiento" class="admin-top-btn px-3 py-2 rounded-lg text-[11px] font-display font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-all">
+            Seguimientos de ejercicios
+          </button>
+          <button onclick="switchAdminTab('usuarios')" data-admintab="usuarios" class="admin-top-btn px-3 py-2 rounded-lg text-[11px] font-display font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-all flex items-center gap-1.5">
+            <span>Usuarios pidiendo acceso</span>
+            <span id="pending-users-badge" class="px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black">1</span>
+          </button>
+        </nav>
+
+        <!-- Derecha: Botón Escanear QR (solo colaborador) + Salir a Landing -->
+        <div class="flex items-center gap-2">
+          <button id="header-qr-btn" onclick="openQrScannerModal()" class="inline-flex items-center gap-2 rounded-xl af-gradient af-gradient-hover px-3.5 py-2.5 text-xs font-display font-extrabold uppercase tracking-wider text-black shadow-lg shadow-[#F3921F]/20 transition-all shrink-0">
+            <i data-lucide="qr-code" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Escanear QR</span>
+          </button>
+          <button onclick="logoutToLanding()" title="Salir a la Landing Page" class="p-2.5 rounded-xl bg-[#111417] hover:bg-[#161A1E] border border-white/[0.08] text-zinc-400 hover:text-white transition-colors">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menú Móvil Adaptable (Cambia según sea Colaborador o Admin) -->
+      <div id="nav-drawer" class="hidden lg:hidden border-t border-white/[0.08] bg-[#111417] px-4 py-3 shadow-2xl">
+        <div id="employee-mobile-drawer" class="grid grid-cols-2 gap-2">
+          <button onclick="switchMainView('inicio'); toggleNavDrawer(false);" class="p-3 rounded-xl bg-[#0A0C0E] border border-white/[0.08] text-left font-display font-bold text-xs text-white uppercase">Inicio</button>
+          <button onclick="switchMainView('ranking'); toggleNavDrawer(false);" class="p-3 rounded-xl bg-[#0A0C0E] border border-white/[0.08] text-left font-display font-bold text-xs text-white uppercase">Ranking</button>
+          <button onclick="switchMainView('ejercicios'); toggleNavDrawer(false);" class="p-3 rounded-xl bg-[#0A0C0E] border border-white/[0.08] text-left font-display font-bold text-xs text-white uppercase">Ejercicios</button>
+          <button onclick="switchMainView('perfil'); toggleNavDrawer(false);" class="p-3 rounded-xl bg-[#0A0C0E] border border-white/[0.08] text-left font-display font-bold text-xs text-white uppercase">Perfil</button>
+        </div>
+        <div id="admin-mobile-drawer" class="hidden grid-cols-1 gap-2">
+          <button onclick="switchAdminTab('empresas'); toggleNavDrawer(false);" class="p-3 rounded-xl bg-[#0A0C0E] border border-white/[0.08] text-left font-display font-bold text-xs text-white uppercase">1. Empresas</button>
+          <button onclick="switchAdminTab('videos'); toggleNavDrawer(false);" class="p-3 rounded-xl bg-[#0A0C0E] border border-white/[0.08] text-left font-display font-bold text-xs text-white uppercase">2. Ejercicios para cargar</button>
+          <button onclick="switchAdminTab('articulos'); toggleNavDrawer(false);" class="p-3 rounded-xl bg-[#0A0C0E] border border-white/[0.08] text-left font-display font-bold text-xs text-white uppercase">3. Artículos</button>
+          <button onclick="switchAdminTab('seguimiento'); toggleNavDrawer(false);" class="p-3 rounded-xl bg-[#0A0C0E] border border-white/[0.08] text-left font-display font-bold text-xs text-white uppercase">4. Seguimientos de ejercicios</button>
+          <button onclick="switchAdminTab('usuarios'); toggleNavDrawer(false);" class="p-3 rounded-xl bg-[#0A0C0E] border border-white/[0.08] text-left font-display font-bold text-xs text-white uppercase">5. Usuarios pidiendo acceso</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- BARRA DE SESIÓN ACTIVA + SELECTOR DE PERFIL DEMO -->
+    <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5">
+      <div class="lovable-card rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl af-gradient text-black font-display font-black text-sm flex items-center justify-center shrink-0" id="active-user-initials">LM</div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="font-display font-bold text-sm text-white" id="active-user-name">Laura Martínez</h2>
+              <span id="active-user-role-badge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#161A1E] border border-white/[0.08] text-zinc-300">Colaborador Activo</span>
+            </div>
+            <p class="text-xs text-zinc-400">
+              <span id="active-user-company" class="text-white font-semibold">Universidad Siglo 21</span> • <span id="active-user-area" class="text-[#F3921F] font-semibold">Administración</span> • <span id="active-user-email" class="text-zinc-500">laura.martinez@21.edu.ar</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[10px] uppercase tracking-wider text-zinc-500 font-bold">Cambiar vista:</span>
+          <div class="flex items-center gap-1 bg-[#0A0C0E] p-1 rounded-xl border border-white/[0.08]">
+            <button onclick="switchDemoUser('user-laura')" data-demouser="user-laura" class="demo-user-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold af-gradient text-black transition-all">Siglo 21</button>
+            <button onclick="switchDemoUser('user-carlos')" data-demouser="user-carlos" class="demo-user-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-zinc-400 hover:text-white transition-all">Santex</button>
+            <button onclick="switchDemoUser('user-admin')" data-demouser="user-admin" class="demo-user-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-zinc-400 hover:text-white transition-all">Admin AF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- REPRODUCTOR ACTIVO (1 MINUTO OBLIGATORIO + VOTACIÓN 1 A 5)            -->
+    <!-- ===================================================================== -->
+    <div id="active-video-wrapper" class="hidden max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5">
+      <div class="rounded-2xl bg-[#111417] border-2 border-[#F3921F] overflow-hidden shadow-2xl">
+        <div class="af-gradient text-black px-5 py-3 flex items-center justify-between">
+          <div class="flex items-center gap-2 font-display font-extrabold text-xs uppercase tracking-wider">
+            <i data-lucide="play-circle" class="w-4 h-4"></i>
+            <span>Pausa Activa QR • Mirá 1 minuto para votar y sumar +10 pts</span>
+          </div>
+          <button onclick="closeVideoPlayer()" class="p-1 rounded-lg hover:bg-black/15 transition-colors">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 space-y-3">
+            <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-black border border-white/[0.08]">
+              <iframe id="video-iframe" class="w-full h-full" src="" title="Video Pausa Activa Aptitud Fit" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
+              <span id="player-video-category" class="px-3 py-1 rounded-full bg-[#0A0C0E] border border-white/[0.08] text-white font-semibold">Ejercicios Activos</span>
+              <span class="flex items-center gap-1.5">
+                <i data-lucide="timer" class="w-3.5 h-3.5 text-[#F3921F]"></i>
+                <span>Tiempo obligatorio: <strong id="player-timer-display" class="text-white font-mono">00:00</strong> / <strong class="text-zinc-300">01:00</strong></span>
+              </span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[#0A0C0E] border border-white/[0.08] overflow-hidden">
+              <div id="player-progress-bar" class="h-full af-gradient transition-all duration-500" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-between bg-[#0A0C0E] border border-white/[0.08] rounded-xl p-5">
+            <div>
+              <span class="text-[10px] font-display font-bold uppercase tracking-widest text-[#F3921F]">Rutina Escaneada</span>
+              <h3 id="player-video-title" class="font-display font-bold text-lg text-white mt-1 leading-snug">Título</h3>
+              <p id="player-video-desc" class="text-xs text-zinc-400 mt-2 leading-relaxed">Descripción</p>
+
+              <div id="player-lock-notice" class="mt-4 p-3 rounded-xl bg-[#111417] border border-white/[0.08] text-[11px] text-zinc-300 flex items-start gap-2">
+                <i data-lucide="lock" class="w-4 h-4 text-[#F3921F] shrink-0 mt-0.5"></i>
+                <span>Mirá obligadamente <strong>1 minuto</strong> (<strong id="player-remaining-text" class="text-white font-mono">01:00</strong> restantes) para habilitar la votación y sumar <strong>+10 puntos</strong>.</span>
+              </div>
+
+              <div id="player-vote-box" class="hidden mt-4 p-3.5 rounded-xl bg-[#111417] border border-[#F3921F]/50 space-y-2.5">
+                <p class="text-xs font-bold text-white">¿Cómo te sentís luego de la pausa? (1 al 5)</p>
+                <div class="grid grid-cols-5 gap-1.5">
+                  <button type="button" onclick="selectQuickVote(1)" class="quick-vote-btn py-2 rounded-lg bg-[#0A0C0E] border border-white/[0.08] text-xs font-display font-black text-white hover:border-[#F3921F]">1</button>
+                  <button type="button" onclick="selectQuickVote(2)" class="quick-vote-btn py-2 rounded-lg bg-[#0A0C0E] border border-white/[0.08] text-xs font-display font-black text-white hover:border-[#F3921F]">2</button>
+                  <button type="button" onclick="selectQuickVote(3)" class="quick-vote-btn py-2 rounded-lg bg-[#0A0C0E] border border-white/[0.08] text-xs font-display font-black text-white hover:border-[#F3921F]">3</button>
+                  <button type="button" onclick="selectQuickVote(4)" class="quick-vote-btn py-2 rounded-lg bg-[#0A0C0E] border border-white/[0.08] text-xs font-display font-black text-white hover:border-[#F3921F]">4</button>
+                  <button type="button" onclick="selectQuickVote(5)" class="quick-vote-btn py-2 rounded-lg bg-[#0A0C0E] border border-white/[0.08] text-xs font-display font-black text-white hover:border-[#F3921F]">5</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 space-y-2">
+              <button id="complete-video-btn" onclick="finalizeSimplePause()" disabled class="w-full py-3.5 px-4 rounded-xl bg-[#161A1E] text-zinc-500 border border-white/[0.08] font-display font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-not-allowed">
+                <i data-lucide="lock" class="w-4 h-4"></i>
+                <span id="complete-video-btn-text">ESPERÁ 01:00 PARA VOTAR</span>
+              </button>
+              <div class="text-center">
+                <button type="button" onclick="fastForwardDemoVideo()" class="text-[10px] text-zinc-600 hover:text-zinc-400 underline transition-colors">
+                  (Demo: adelantar al minuto 01:00)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 1 COLABORADOR: INICIO (ÚLTIMOS 2 ARTÍCULOS + DESAFÍO DE PASOS)  -->
+    <!-- ===================================================================== -->
+    <main id="view-inicio" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 space-y-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-display font-bold uppercase tracking-widest text-[#F3921F]">Últimas Publicaciones</span>
+              <h1 class="font-display font-black text-xl sm:text-2xl text-white uppercase tracking-tight">Artículos de Bienestar (Últimos 2)</h1>
+            </div>
+            <button onclick="switchMainView('ejercicios')" class="px-3.5 py-2 rounded-xl bg-[#111417] hover:bg-[#161A1E] border border-white/[0.08] text-xs font-display font-bold uppercase text-[#F3921F] flex items-center gap-1.5 transition-colors">
+              <span>Ir a Ejercicios</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <div id="articles-feed" class="space-y-4"></div>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Desafío Semanal de Pasos (Solo dato personal del usuario) -->
+          <div class="lovable-card rounded-2xl p-5 space-y-4 border-[#F3921F]/30">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <i data-lucide="footprints" class="w-5 h-5 text-[#F3921F]"></i>
+                <h3 class="font-display font-bold text-sm text-white uppercase tracking-tight">Desafío Semanal de Pasos</h3>
+              </div>
+              <span id="steps-device-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">Sin vincular</span>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#0A0C0E] border border-white/[0.08] flex items-baseline justify-between">
+              <div>
+                <span class="text-[11px] text-zinc-400">Tus pasos esta semana</span>
+                <div class="font-display font-black text-2xl text-white mt-0.5" id="user-weekly-steps">0</div>
+              </div>
+              <span class="text-[11px] font-semibold text-[#F3921F]" id="steps-device-name">Carga manual</span>
+            </div>
+
+            <form onsubmit="handleAddWeeklySteps(event)" class="flex gap-2">
+              <input type="number" id="weekly-steps-input" min="1" max="100000" required placeholder="Sumar pasos de hoy..."
+                class="flex-1 px-3 py-2 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-xs text-white focus:outline-none focus:border-[#F3921F]" />
+              <button type="submit" class="px-3.5 py-2 rounded-xl af-gradient text-black font-display font-extrabold text-[11px] uppercase shrink-0">
+                Cargar
+              </button>
+            </form>
+
+            <button type="button" onclick="openConnectDeviceModal()" class="w-full py-2.5 px-3 rounded-xl bg-[#0A0C0E] hover:bg-[#161A1E] border border-white/[0.12] text-xs font-semibold text-zinc-200 flex items-center justify-center gap-2 transition-colors">
+              <i data-lucide="watch" class="w-4 h-4 text-[#F3921F]"></i>
+              <span>Conectar Reloj, Celular o App</span>
+            </button>
+            <p class="text-[10px] text-zinc-500 text-center">Dato personal privado • Solo visible para vos</p>
+          </div>
+
+          <!-- Ranking en Vivo exclusivo de la Empresa del Usuario -->
+          <div class="lovable-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-1">
+              <div class="flex items-center gap-2">
+                <i data-lucide="trophy" class="w-5 h-5 text-[#F3921F]"></i>
+                <h3 class="font-display font-bold text-base text-white uppercase tracking-tight">Ranking Empresa</h3>
+              </div>
+              <button onclick="switchMainView('ranking')" class="text-xs font-semibold text-[#F3921F] hover:underline">Ver todo</button>
+            </div>
+            <p class="text-[11px] text-zinc-400 mb-4" id="inicio-company-label">Universidad Siglo 21</p>
+
+            <div id="inicio-live-ranking" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 2 COLABORADOR: RANKING EXCLUSIVO DE SU EMPRESA                  -->
+    <!-- ===================================================================== -->
+    <main id="view-ranking" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-display font-bold uppercase tracking-widest text-[#F3921F]" id="ranking-company-title">Universidad Siglo 21</span>
+          <h2 class="font-display font-black text-2xl text-white uppercase tracking-tight">Ranking Interno de tu Empresa</h2>
+          <p class="text-xs text-zinc-400">Solo ves los colaboradores registrados y activos de tu organización (+10 pts por pausa)</p>
+        </div>
+
+        <select id="ranking-area-filter" onchange="renderRanking()" class="px-3.5 py-2.5 rounded-xl bg-[#111417] border border-white/[0.12] text-xs font-semibold text-white focus:outline-none focus:border-[#F3921F]">
+          <option value="ALL">Todas las Áreas</option>
+          <option value="Administración">Administración</option>
+          <option value="Tecnología">Tecnología</option>
+          <option value="Producción">Producción</option>
+          <option value="Logística">Logística</option>
+        </select>
+      </div>
+
+      <div class="lovable-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-white/[0.08] text-[11px] font-display font-bold uppercase tracking-wider text-zinc-400 bg-[#0A0C0E]">
+                <th class="py-3.5 px-4">Pos.</th>
+                <th class="py-3.5 px-4">Colaborador</th>
+                <th class="py-3.5 px-4">Empresa</th>
+                <th class="py-3.5 px-4">Área</th>
+                <th class="py-3.5 px-4 text-center">Pausas</th>
+                <th class="py-3.5 px-4 text-right">Puntaje</th>
+              </tr>
+            </thead>
+            <tbody id="ranking-table-body" class="divide-y divide-white/[0.06] text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 3 COLABORADOR: EJERCICIOS (VERDE, AMARILLO Y ROJO)              -->
+    <!-- ===================================================================== -->
+    <main id="view-ejercicios" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-display font-bold uppercase tracking-widest text-[#F3921F]">Semáforo de Rutinas</span>
+          <h2 class="font-display font-black text-2xl text-white uppercase tracking-tight">Ejercicios Disponibles</h2>
+          <p class="text-xs text-zinc-400">Mirá 1 minuto obligatorio, votá del 1 al 5 y sumá +10 puntos</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="filterVideosByCategory('ALL')" data-cat="ALL" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold af-gradient text-black transition-all">Todos</button>
+          <button onclick="filterVideosByCategory('Ejercicios Activos')" data-cat="Ejercicios Activos" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#111417] text-emerald-400 border border-emerald-500/30 hover:border-emerald-400 flex items-center gap-2 transition-all">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span>Verde • Ejercicios Activos</span>
+          </button>
+          <button onclick="filterVideosByCategory('Movilidad')" data-cat="Movilidad" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#111417] text-amber-400 border border-amber-500/30 hover:border-amber-400 flex items-center gap-2 transition-all">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span>Amarillo • Movilidad</span>
+          </button>
+          <button onclick="filterVideosByCategory('Estiramientos')" data-cat="Estiramientos" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#111417] text-rose-400 border border-rose-500/30 hover:border-rose-400 flex items-center gap-2 transition-all">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            <span>Rojo • Estiramientos</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 4 COLABORADOR: PERFIL (PUNTOS, ACCIONES Y ÚLTIMOS 3 VIDEOS)     -->
+    <!-- ===================================================================== -->
+    <main id="view-perfil" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+      <div>
+        <span class="text-[11px] font-display font-bold uppercase tracking-widest text-[#F3921F]">Mi Actividad</span>
+        <h2 class="font-display font-black text-2xl text-white uppercase tracking-tight">Historial de Mi Perfil</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="lovable-card rounded-2xl p-5">
+          <span class="text-xs font-semibold text-zinc-400">Mis Puntos en el Ranking</span>
+          <div class="font-display font-black text-3xl text-[#F3921F] mt-1" id="profile-kpi-points">140 pts</div>
+          <p class="text-[11px] text-zinc-500 mt-1" id="profile-kpi-rank">Posición en tu empresa</p>
+        </div>
+
+        <div class="lovable-card rounded-2xl p-5">
+          <span class="text-xs font-semibold text-zinc-400">Cantidad de Acciones</span>
+          <div class="font-display font-black text-3xl text-white mt-1" id="profile-kpi-actions">14</div>
+          <p class="text-[11px] text-zinc-500 mt-1">Pausas QR de +1 min validadas</p>
+        </div>
+
+        <div class="lovable-card rounded-2xl p-5">
+          <span class="text-xs font-semibold text-zinc-400">Organización & Área</span>
+          <div class="font-display font-black text-xl text-white mt-1.5" id="profile-kpi-company">Universidad Siglo 21</div>
+          <p class="text-[11px] text-[#F3921F] font-semibold mt-1" id="profile-kpi-area">Administración</p>
+        </div>
+      </div>
+
+      <div class="lovable-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-display font-bold text-lg text-white uppercase tracking-tight">Últimos 3 Videos Vistos</h3>
+            <p class="text-xs text-zinc-400">Tus últimas pausas activas completadas y votadas</p>
+          </div>
+          <i data-lucide="history" class="w-5 h-5 text-[#F3921F]"></i>
+        </div>
+        <div id="profile-last-3-videos" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA EXCLUSIVA ADMINISTRADOR (CRISTIAN IRUSTA) — 5 PESTAÑAS          -->
+    <!-- ===================================================================== -->
+    <main id="view-admin" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+      <!-- SUB-VISTA ADMIN 1: EMPRESAS Y ESTADÍSTICAS RR.HH. -->
+      <section id="admin-tab-empresas" class="space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-display font-bold uppercase tracking-widest text-[#F3921F]">Dashboard Ejecutivo RR.HH.</span>
+            <h2 class="font-display font-black text-2xl text-white uppercase tracking-tight">Estadísticas Generales y por Empresa</h2>
+            <p class="text-xs text-zinc-400">Exportá los datos completos para presentar a cada responsable de Recursos Humanos</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="exportDashboardCsv('ALL')" class="px-4 py-2.5 rounded-xl af-gradient af-gradient-hover text-black font-display font-extrabold text-xs uppercase tracking-wider flex items-center gap-1.5">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+              <span>Descargar CSV Drive</span>
+            </button>
+            <button onclick="openDriveLinkModal()" class="px-4 py-2.5 rounded-xl bg-[#111417] hover:bg-[#161A1E] border border-white/[0.12] text-white font-display font-bold text-xs uppercase tracking-wider flex items-center gap-1.5">
+              <i data-lucide="folder-sync" class="w-4 h-4 text-[#F3921F]"></i>
+              <span>Vincular Google Drive</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KPIs Globales -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="lovable-card rounded-2xl p-4">
+            <span class="text-[11px] text-zinc-400">Usuarios Activos</span>
+            <div class="font-display font-black text-2xl text-white mt-1" id="admin-kpi-users">0</div>
+          </div>
+          <div class="lovable-card rounded-2xl p-4">
+            <span class="text-[11px] text-zinc-400">Total Pausas Validadas</span>
+            <div class="font-display font-black text-2xl text-[#F3921F] mt-1" id="admin-kpi-pauses">0</div>
+          </div>
+          <div class="lovable-card rounded-2xl p-4">
+            <span class="text-[11px] text-zinc-400">Visitas Totales Videos</span>
+            <div class="font-display font-black text-2xl text-white mt-1" id="admin-kpi-views">0</div>
+          </div>
+          <div class="lovable-card rounded-2xl p-4">
+            <span class="text-[11px] text-zinc-400">Satisfacción Promedio</span>
+            <div class="font-display font-black text-2xl text-emerald-400 mt-1" id="admin-kpi-rating">4.8 / 5</div>
+          </div>
+        </div>
+
+        <!-- Filtro de Empresa para Dashboard RR.HH. -->
+        <div class="lovable-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-display font-bold text-base text-white uppercase tracking-tight">Detalle por Empresa para RR.HH.</h3>
+              <p class="text-xs text-zinc-400">Ranking interno, área/categoría de cada empleado y visitas por rutina</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="admin-company-select" onchange="renderAdminDashboard()" class="px-3.5 py-2 rounded-xl bg-[#0A0C0E] border border-white/[0.12] text-xs font-semibold text-white focus:outline-none focus:border-[#F3921F]">
+                <option value="ALL">Todas las Empresas</option>
+                <option value="Universidad Siglo 21">Universidad Siglo 21</option>
+                <option value="Santex">Santex</option>
+                <option value="Grupo Proaco">Grupo Proaco</option>
+                <option value="Dayco">Dayco</option>
+              </select>
+              <button onclick="exportSelectedCompanyCsv()" class="px-3 py-2 rounded-xl bg-[#0A0C0E] hover:bg-[#161A1E] border border-white/[0.12] text-xs font-bold text-[#F3921F]">
+                Exportar Empresa
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-white/[0.08] text-[11px] font-display font-bold uppercase tracking-wider text-zinc-400 bg-[#0A0C0E]">
+                  <th class="py-3 px-4">Colaborador</th>
+                  <th class="py-3 px-4">Correo</th>
+                  <th class="py-3 px-4">Empresa</th>
+                  <th class="py-3 px-4">Categoría / Área</th>
+                  <th class="py-3 px-4 text-center">Pausas</th>
+                  <th class="py-3 px-4 text-right">Puntos</th>
+                </tr>
+              </thead>
+              <tbody id="admin-rrhh-table-body" class="divide-y divide-white/[0.06] text-xs"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUB-VISTA ADMIN 2: EJERCICIOS PARA CARGAR (SEGMENTADO POR COLORES) -->
+      <section id="admin-tab-videos" class="hidden space-y-6">
+        <div>
+          <span class="text-[11px] font-display font-bold uppercase tracking-widest text-[#F3921F]">Semáforo de Rutinas & QR Flyers</span>
+          <h2 class="font-display font-black text-2xl text-white uppercase tracking-tight">Ejercicios para Cargar y Activar por Empresa</h2>
+          <p class="text-xs text-zinc-400">Al cargar un ejercicio se genera automáticamente su código QR único descargable para imprimir en flyers</p>
+        </div>
+
+        <!-- Formulario Cargar Nuevo Ejercicio -->
+        <div class="lovable-card rounded-2xl p-5 sm:p-6">
+          <h3 class="font-display font-bold text-base text-white uppercase tracking-tight mb-4">Cargar Nuevo Ejercicio y Generar QR Único</h3>
+          <form onsubmit="handleAddVideo(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Título del Ejercicio</label>
+              <input type="text" id="new-video-title" required placeholder="Ej. Movilidad Cervical y Escápulas" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-[#F3921F]" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Color / Semáforo</label>
+              <select id="new-video-category" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-[#F3921F]">
+                <option value="Ejercicios Activos">🟢 Verde — Ejercicios Activos</option>
+                <option value="Movilidad">🟡 Amarillo — Movilidad</option>
+                <option value="Estiramientos">🔴 Rojo — Estiramientos</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Empresa Visible</label>
+              <select id="new-video-company" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-[#F3921F]">
+                <option value="ALL">Todas las Empresas</option>
+                <option value="Universidad Siglo 21">Universidad Siglo 21</option>
+                <option value="Santex">Santex</option>
+                <option value="Grupo Proaco">Grupo Proaco</option>
+                <option value="Dayco">Dayco</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Link de Google Drive o YouTube</label>
+              <input type="url" id="new-video-url" required placeholder="https://drive.google.com/file/d/... o YouTube" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-[#F3921F]" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Descripción breve</label>
+              <input type="text" id="new-video-desc" required placeholder="Indicaciones rápidas para el colaborador..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-[#F3921F]" />
+            </div>
+
+            <div class="sm:col-span-2 lg:col-span-4 flex justify-end">
+              <button type="submit" class="px-5 py-3 rounded-xl af-gradient af-gradient-hover text-black font-display font-extrabold text-xs uppercase tracking-wider flex items-center gap-2">
+                <i data-lucide="qr-code" class="w-4 h-4"></i>
+                <span>Guardar Ejercicio y Crear QR</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Biblioteca Segmentada en 3 Colores -->
+        <div id="admin-colored-videos-container" class="space-y-6"></div>
+      </section>
+
+      <!-- SUB-VISTA ADMIN 3: ARTÍCULOS (CARGAR + YA CARGADOS) -->
+      <section id="admin-tab-articulos" class="hidden space-y-6">
+        <div>
+          <span class="text-[11px] font-display font-bold uppercase tracking-widest text-[#F3921F]">Comunicación Interna</span>
+          <h2 class="font-display font-black text-2xl text-white uppercase tracking-tight">Cargar y Gestionar Artículos</h2>
+          <p class="text-xs text-zinc-400">Los colaboradores visualizan en su pantalla de Inicio los últimos 2 artículos publicados para su empresa</p>
+        </div>
+
+        <div class="lovable-card rounded-2xl p-5 sm:p-6">
+          <h3 class="font-display font-bold text-base text-white uppercase tracking-tight mb-4">Publicar Nuevo Artículo</h3>
+          <form onsubmit="handleAddArticle(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Título del Artículo</label>
+              <input type="text" id="new-article-title" required placeholder="Ej. Guía práctica de ergonomía en el escritorio" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-[#F3921F]" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Empresa Destino</label>
+              <select id="new-article-company" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-[#F3921F]">
+                <option value="ALL">Todas las Empresas</option>
+                <option value="Universidad Siglo 21">Universidad Siglo 21</option>
+                <option value="Santex">Santex</option>
+                <option value="Grupo Proaco">Grupo Proaco</option>
+                <option value="Dayco">Dayco</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Enlace Adjunto / Guía PDF (Opcional)</label>
+              <input type="url" id="new-article-attachment" placeholder="https://drive.google.com/... o link externo" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-[#F3921F]" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Etiqueta</label>
+              <input type="text" id="new-article-tag" required value="Salud Laboral" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-[#F3921F]" />
+            </div>
+
+            <div class="sm:col-span-3">
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Contenido del Artículo</label>
+              <textarea id="new-article-body" rows="2" required placeholder="Escribí el mensaje o recomendación para los colaboradores..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-[#F3921F]"></textarea>
+            </div>
+
+            <div class="sm:col-span-3 flex justify-end">
+              <button type="submit" class="px-5 py-3 rounded-xl af-gradient af-gradient-hover text-black font-display font-extrabold text-xs uppercase tracking-wider flex items-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Publicar Artículo</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="lovable-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <h3 class="font-display font-bold text-base text-white uppercase tracking-tight">Artículos Ya Cargados</h3>
+          <div id="admin-articles-list" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- SUB-VISTA ADMIN 4: SEGUIMIENTO DE EJERCICIOS POR EMPRESA -->
+      <section id="admin-tab-seguimiento" class="hidden space-y-6">
+        <div>
+          <span class="text-[11px] font
