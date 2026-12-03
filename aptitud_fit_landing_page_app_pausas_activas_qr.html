@@ -1,0 +1,2643 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aptitud Fit | Bienestar Corporativo & App Pausas Activas QR</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Montserrat & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- QRCode.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              black: '#0A0C0E',
+              surface: '#111417',
+              card: '#161A1E',
+              border: '#23282E',
+              orange: '#F3921F',
+              coral: '#F15A24',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0A0C0E;
+      color: #FFFFFF;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-display {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .af-gradient {
+      background: linear-gradient(135deg, #F3921F 0%, #F15A24 100%);
+    }
+    .af-gradient-hover:hover {
+      background: linear-gradient(135deg, #FF9E2C 0%, #F36530 100%);
+    }
+    .af-text-gradient {
+      background: linear-gradient(135deg, #F3921F 0%, #F15A24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .lovable-card {
+      background-color: #111417;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+    .lovable-card:hover {
+      border-color: rgba(243, 146, 31, 0.45);
+      background-color: #161A1E;
+    }
+
+    .hero-radial {
+      background: radial-gradient(circle at 25% 20%, rgba(243, 146, 31, 0.14) 0%, rgba(241, 90, 36, 0.04) 40%, rgba(10, 12, 14, 0) 72%);
+    }
+
+    @keyframes scanLine {
+      0% { top: 10%; opacity: 0.35; }
+      50% { top: 88%; opacity: 1; }
+      100% { top: 10%; opacity: 0.35; }
+    }
+    .qr-laser {
+      animation: scanLine 2s ease-in-out infinite;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0A0C0E; }
+    ::-webkit-scrollbar-thumb { background: #23282E; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #F3921F; }
+
+    #qrcode-container img, #qrcode-container canvas {
+      margin: 0 auto;
+      border-radius: 12px;
+      border: 10px solid #FFFFFF;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#F3921F] selection:text-black">
+
+  <!-- TOASTS -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- MODO 1: LANDING PAGE OFICIAL APTITUD FIT CON ACCESO A LA APP          -->
+  <!-- ===================================================================== -->
+  <div id="landing-shell" class="min-h-screen flex flex-col">
+    <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-[#0A0C0E]/95 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <a href="#top" class="flex items-center gap-3 select-none group">
+          <svg class="w-11 h-9 shrink-0 overflow-visible transition-transform duration-200 group-hover:scale-105" viewBox="-4 -4 128 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="afLogoLanding" x1="15" y1="75" x2="115" y2="15" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F3921F"/>
+                <stop offset="100%" stop-color="#F15A24"/>
+              </linearGradient>
+            </defs>
+            <polygon points="68,6 116,6 116,22 77,22" fill="url(#afLogoLanding)"/>
+            <polygon points="82,36 111,36 104,52 90,52" fill="url(#afLogoLanding)"/>
+            <polygon points="56,6 94,86 78,86 55,36 39,66 23,66" fill="#FFFFFF"/>
+            <polygon points="18,74 52,74 44,86 11,86" fill="url(#afLogoLanding)"/>
+          </svg>
+          <svg class="h-4 sm:h-5 w-auto overflow-visible" viewBox="0 0 330 38" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aptitud Fit">
+            <path d="M4 33 L18 5 L32 33" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
+            <path d="M44 33 V5 H59 C65 5 69 8.5 69 14 C69 19.5 65 23 59 23 H44" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="square"/>
+            <path d="M78 5 H104 M91 5 V33" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="square"/>
+            <path d="M116 5 V33" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="square"/>
+            <path d="M128 5 H154 M141 5 V33" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="square"/>
+            <path d="M166 5 V21 C166 28.5 171 33 179 33 C187 33 192 28.5 192 21 V5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="square"/>
+            <path d="M206 5 H219 C228 5 234 11 234 19 C234 27 228 33 219 33 H206 Z" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="miter"/>
+            <rect x="252" y="4" width="24" height="6.5" fill="#FFFFFF"/>
+            <rect x="252" y="15.5" width="20" height="6.5" fill="#FFFFFF"/>
+            <rect x="252" y="15.5" width="7.5" height="18.5" fill="#FFFFFF"/>
+            <rect x="282" y="4" width="7.5" height="30" fill="#FFFFFF"/>
+            <rect x="295" y="4" width="27" height="6.5" fill="#FFFFFF"/>
+            <rect x="304.75" y="10.5" width="7.5" height="23.5" fill="#FFFFFF"/>
+          </svg>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-zinc-300">
+          <a href="#servicios" class="hover:text-[#F3921F] transition-colors">Servicios</a>
+          <a href="#beneficios" class="hover:text-[#F3921F] transition-colors">Beneficios</a>
+          <a href="#como-funciona" class="hover:text-[#F3921F] transition-colors">Cómo funciona</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5">
+          <button onclick="openAppGateModal('login')" class="inline-flex items-center gap-2 rounded-xl af-gradient af-gradient-hover px-4 py-2.5 text-xs font-display font-extrabold uppercase tracking-wider text-black shadow-lg shadow-[#F3921F]/20 transition-all">
+            <i data-lucide="smartphone" class="w-4 h-4"></i>
+            <span>App Pausas Activas</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO LANDING -->
+    <section id="top" class="hero-radial py-16 sm:py-24 border-b border-white/[0.08]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#111417] border border-white/[0.08] text-xs font-semibold text-[#F3921F]">
+            <span class="w-2 h-2 rounded-full bg-[#F3921F]"></span>
+            <span>Equipos de trabajo más sanos • Bienestar corporativo</span>
+          </div>
+
+          <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-white uppercase tracking-tight leading-[1.08]">
+            Equipos más sanos, <span class="af-text-gradient">empresas más productivas.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl">
+            En Aptitud Fit diseñamos programas de pausas activas, charlas de bienestar y experiencias outdoor para transformar la salud y el clima de tu equipo de trabajo.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button onclick="openAppGateModal('login')" class="px-6 py-4 rounded-xl af-gradient af-gradient-hover text-black font-display font-extrabold text-xs uppercase tracking-wider flex items-center gap-2 shadow-xl shadow-[#F3921F]/25 transition-all">
+              <i data-lucide="log-in" class="w-4 h-4"></i>
+              <span>Ingresar a la App Corporativa</span>
+            </button>
+
+            <a href="https://aptitud-fit-landing-zone.vercel.app/" target="_blank" rel="noopener noreferrer" class="px-6 py-4 rounded-xl bg-[#111417] hover:bg-[#161A1E] border border-white/[0.12] text-white font-display font-bold text-xs uppercase tracking-wider flex items-center gap-2 transition-all">
+              <span>Ver programas</span>
+              <i data-lucide="external-link" class="w-4 h-4 text-[#F3921F]"></i>
+            </a>
+          </div>
+
+          <p class="text-xs text-zinc-400 flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4 text-[#F3921F]"></i>
+            <span>Acceso exclusivo para colaboradores habilitados por Cristian Irusta (Administrador Aptitud Fit).</span>
+          </p>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="lovable-card rounded-3xl p-6 sm:p-7 space-y-5 border-[#F3921F]/30">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-display font-bold uppercase tracking-widest text-[#F3921F]">Plataforma Digital AF</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-[10px] font-bold uppercase">QR Activo</span>
+            </div>
+
+            <h3 class="font-display font-black text-xl text-white uppercase leading-snug">
+              Pausas Activas QR & Seguimiento por Empresa
+            </h3>
+
+            <ul class="space-y-3 text-xs text-zinc-300">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-[#F3921F] shrink-0 mt-0.5"></i>
+                <span>Suscripción por correo corporativo con aprobación del Administrador.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-[#F3921F] shrink-0 mt-0.5"></i>
+                <span>Escaneo de QR único en puestos de trabajo: 1 minuto de rutina + votación y +10 puntos.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-[#F3921F] shrink-0 mt-0.5"></i>
+                <span>Ranking exclusivo de tu organización y desafío semanal de pasos conectado a tu reloj o celular.</span>
+              </li>
+            </ul>
+
+            <div class="pt-2 grid grid-cols-2 gap-2.5">
+              <button onclick="openAppGateModal('login')" class="py-3 px-4 rounded-xl af-gradient af-gradient-hover text-black font-display font-extrabold text-xs uppercase tracking-wider">
+                Ya tengo acceso
+              </button>
+              <button onclick="openAppGateModal('register')" class="py-3 px-4 rounded-xl bg-[#0A0C0E] hover:bg-[#161A1E] border border-white/[0.12] text-white font-display font-bold text-xs uppercase tracking-wider">
+                Solicitar Alta
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="py-16 border-b border-white/[0.08]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
+        <div>
+          <span class="text-[11px] font-display font-bold uppercase tracking-widest text-[#F3921F]">Servicios</span>
+          <h2 class="font-display font-black text-2xl sm:text-3xl text-white uppercase tracking-tight mt-1">Lo que hacemos por tu equipo.</h2>
+          <p class="text-sm text-zinc-400 mt-1">Programas modulares que se adaptan a la jornada, el espacio y los objetivos de cada empresa.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="lovable-card rounded-2xl p-6 space-y-3">
+            <div class="w-10 h-10 rounded-xl af-gradient text-black flex items-center justify-center">
+              <i data-lucide="activity" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-white uppercase">Pausas activas</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">Rutinas breves durante la jornada laboral. Menos tensión muscular y mejor postura, presencial o virtual.</p>
+          </div>
+          <div class="lovable-card rounded-2xl p-6 space-y-3">
+            <div class="w-10 h-10 rounded-xl af-gradient text-black flex items-center justify-center">
+              <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-white uppercase">Charlas de bienestar</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">Salud física, mental y manejo del estrés. Hábitos, nutrición y descanso adaptados a tu empresa.</p>
+          </div>
+          <div class="lovable-card rounded-2xl p-6 space-y-3">
+            <div class="w-10 h-10 rounded-xl af-gradient text-black flex items-center justify-center">
+              <i data-lucide="mountain" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-white uppercase">Trekking</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">Trekking y salidas grupales. Experiencias en la naturaleza para una integración real entre áreas.</p>
+          </div>
+          <div class="lovable-card rounded-2xl p-6 space-y-3">
+            <div class="w-10 h-10 rounded-xl af-gradient text-black flex items-center justify-center">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-white uppercase">Team building</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">Dinámicas grupales por objetivos, mejora de la comunicación entre áreas y cierre con devolución.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFICIOS (6 PILARES OFICIALES) -->
+    <section id="beneficios" class="py-16 border-b border-white/[0.08]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
+        <div>
+          <span class="text-[11px] font-display font-bold uppercase tracking-widest text-[#F3921F]">Beneficios</span>
+          <h2 class="font-display font-black text-2xl sm:text-3xl text-white uppercase tracking-tight mt-1">Resultados concretos para tu organización.</h2>
+          <p class="text-sm text-zinc-400 mt-1 max-w-2xl">Invertir en bienestar deja de ser un gasto: se traduce en menos licencias, mejor clima y equipos que rinden mejor durante toda la jornada.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="lovable-card rounded-2xl p-6 space-y-2.5">
+            <div class="w-9 h-9 rounded-xl bg-[#F3921F]/15 text-[#F3921F] flex items-center justify-center">
+              <i data-lucide="trending-down" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-white">Reducción del ausentismo</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">Menos licencias y menos días perdidos por dolores musculares y estrés.</p>
+          </div>
+
+          <div class="lovable-card rounded-2xl p-6 space-y-2.5">
+            <div class="w-9 h-9 rounded-xl bg-[#F3921F]/15 text-[#F3921F] flex items-center justify-center">
+              <i data-lucide="smile" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-white">Mejor clima laboral</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">Un equipo que se mueve junto se conecta y colabora mejor.</p>
+          </div>
+
+          <div class="lovable-card rounded-2xl p-6 space-y-2.5">
+            <div class="w-9 h-9 rounded-xl bg-[#F3921F]/15 text-[#F3921F] flex items-center justify-center">
+              <i data-lucide="zap" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-white">Mayor productividad</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">Cuerpos activos, mentes despiertas: rinden más durante toda la jornada.</p>
+          </div>
+
+          <div class="lovable-card rounded-2xl p-6 space-y-2.5">
+            <div class="w-9 h-9 rounded-xl bg-[#F3921F]/15 text-[#F3921F] flex items-center justify-center">
+              <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-white">Compromiso del equipo</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">Tus colaboradores sienten que la empresa invierte en ellos.</p>
+          </div>
+
+          <div class="lovable-card rounded-2xl p-6 space-y-2.5">
+            <div class="w-9 h-9 rounded-xl bg-[#F3921F]/15 text-[#F3921F] flex items-center justify-center">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-white">Salud física real</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">Prevenimos lesiones y patologías comunes del trabajo de oficina.</p>
+          </div>
+
+          <div class="lovable-card rounded-2xl p-6 space-y-2.5">
+            <div class="w-9 h-9 rounded-xl bg-[#F3921F]/15 text-[#F3921F] flex items-center justify-center">
+              <i data-lucide="award" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-display font-bold text-base text-white">Marca empleadora fuerte</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">Sumás un beneficio concreto que diferencia a tu empresa.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="como-funciona" class="border-t border-white/[0.08] bg-[#0A0C0E] py-8 mt-auto">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <p>© 2026 Aptitud Fit — Bienestar corporativo • aptitudfit.com.ar</p>
+        <button onclick="openAppGateModal('login')" class="text-[#F3921F] font-bold hover:underline">Acceso App Corporativa →</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODO 2: APLICACIÓN PRIVADA APTITUD FIT (COLABORADORES & ADMIN)        -->
+  <!-- ===================================================================== -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col">
+    <!-- CABECERA APP -->
+    <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-[#0A0C0E]/95 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <!-- Izquierda: Logo Oficial AF -->
+        <div class="flex items-center gap-3">
+          <button onclick="toggleNavDrawer()" aria-label="Abrir menú" class="lg:hidden p-2 rounded-xl bg-[#111417] hover:bg-[#161A1E] border border-white/[0.08] text-white transition-colors">
+            <i data-lucide="menu" class="w-5 h-5 text-[#F3921F]"></i>
+          </button>
+
+          <a href="#top" onclick="handleLogoAppClick(); return false;" class="flex items-center gap-3 select-none group">
+            <svg class="w-10 h-8 shrink-0 overflow-visible" viewBox="-4 -4 128 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="afLogoApp" x1="15" y1="75" x2="115" y2="15" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F3921F"/>
+                  <stop offset="100%" stop-color="#F15A24"/>
+                </linearGradient>
+              </defs>
+              <polygon points="68,6 116,6 116,22 77,22" fill="url(#afLogoApp)"/>
+              <polygon points="82,36 111,36 104,52 90,52" fill="url(#afLogoApp)"/>
+              <polygon points="56,6 94,86 78,86 55,36 39,66 23,66" fill="#FFFFFF"/>
+              <polygon points="18,74 52,74 44,86 11,86" fill="url(#afLogoApp)"/>
+            </svg>
+            <svg class="h-4 sm:h-5 w-auto overflow-visible" viewBox="0 0 330 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 33 L18 5 L32 33" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
+              <path d="M44 33 V5 H59 C65 5 69 8.5 69 14 C69 19.5 65 23 59 23 H44" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="square"/>
+              <path d="M78 5 H104 M91 5 V33" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="square"/>
+              <path d="M116 5 V33" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="square"/>
+              <path d="M128 5 H154 M141 5 V33" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="square"/>
+              <path d="M166 5 V21 C166 28.5 171 33 179 33 C187 33 192 28.5 192 21 V5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="square"/>
+              <path d="M206 5 H219 C228 5 234 11 234 19 C234 27 228 33 219 33 H206 Z" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="miter"/>
+              <rect x="252" y="4" width="24" height="6.5" fill="#FFFFFF"/>
+              <rect x="252" y="15.5" width="20" height="6.5" fill="#FFFFFF"/>
+              <rect x="252" y="15.5" width="7.5" height="18.5" fill="#FFFFFF"/>
+              <rect x="282" y="4" width="7.5" height="30" fill="#FFFFFF"/>
+              <rect x="295" y="4" width="27" height="6.5" fill="#FFFFFF"/>
+              <rect x="304.75" y="10.5" width="7.5" height="23.5" fill="#FFFFFF"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- NAVEGACIÓN COLABORADOR (SOLO 4 PESTAÑAS: INICIO, RANKING, EJERCICIOS, PERFIL) -->
+        <nav id="employee-desktop-nav" class="hidden lg:flex items-center gap-1 bg-[#111417] p-1 rounded-xl border border-white/[0.08]">
+          <button onclick="switchMainView('inicio')" data-view="inicio" class="main-nav-btn px-3.5 py-2 rounded-lg text-xs font-display font-bold uppercase tracking-wider af-gradient text-black transition-all">
+            Inicio
+          </button>
+          <button onclick="switchMainView('ranking')" data-view="ranking" class="main-nav-btn px-3.5 py-2 rounded-lg text-xs font-display font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-all">
+            Ranking
+          </button>
+          <button onclick="switchMainView('ejercicios')" data-view="ejercicios" class="main-nav-btn px-3.5 py-2 rounded-lg text-xs font-display font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-all">
+            Ejercicios
+          </button>
+          <button onclick="switchMainView('perfil')" data-view="perfil" class="main-nav-btn px-3.5 py-2 rounded-lg text-xs font-display font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-all">
+            Perfil
+          </button>
+        </nav>
+
+        <!-- NAVEGACIÓN ADMINISTRADOR EXCLUSIVA (5 PESTAÑAS DE GESTIÓN) -->
+        <nav id="admin-desktop-nav" class="hidden lg:flex items-center gap-1 bg-[#111417] p-1 rounded-xl border border-white/[0.08]">
+          <button onclick="switchAdminTab('empresas')" data-admintab="empresas" class="admin-top-btn px-3 py-2 rounded-lg text-[11px] font-display font-bold uppercase tracking-wider af-gradient text-black transition-all">
+            Empresas
+          </button>
+          <button onclick="switchAdminTab('videos')" data-admintab="videos" class="admin-top-btn px-3 py-2 rounded-lg text-[11px] font-display font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-all">
+            Ejercicios para cargar
+          </button>
+          <button onclick="switchAdminTab('articulos')" data-admintab="articulos" class="admin-top-btn px-3 py-2 rounded-lg text-[11px] font-display font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-all">
+            Artículos
+          </button>
+          <button onclick="switchAdminTab('seguimiento')" data-admintab="seguimiento" class="admin-top-btn px-3 py-2 rounded-lg text-[11px] font-display font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-all">
+            Seguimientos de ejercicios
+          </button>
+          <button onclick="switchAdminTab('usuarios')" data-admintab="usuarios" class="admin-top-btn px-3 py-2 rounded-lg text-[11px] font-display font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-all flex items-center gap-1.5">
+            <span>Usuarios pidiendo acceso</span>
+            <span id="pending-users-badge" class="px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black">1</span>
+          </button>
+        </nav>
+
+        <!-- Derecha: Botón Escanear QR (solo colaborador) + Salir a Landing -->
+        <div class="flex items-center gap-2">
+          <button id="header-qr-btn" onclick="openQrScannerModal()" class="inline-flex items-center gap-2 rounded-xl af-gradient af-gradient-hover px-3.5 py-2.5 text-xs font-display font-extrabold uppercase tracking-wider text-black shadow-lg shadow-[#F3921F]/20 transition-all shrink-0">
+            <i data-lucide="qr-code" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Escanear QR</span>
+          </button>
+          <button onclick="logoutToLanding()" title="Salir a la Landing Page" class="p-2.5 rounded-xl bg-[#111417] hover:bg-[#161A1E] border border-white/[0.08] text-zinc-400 hover:text-white transition-colors">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menú Móvil Adaptable (Cambia según sea Colaborador o Admin) -->
+      <div id="nav-drawer" class="hidden lg:hidden border-t border-white/[0.08] bg-[#111417] px-4 py-3 shadow-2xl">
+        <div id="employee-mobile-drawer" class="grid grid-cols-2 gap-2">
+          <button onclick="switchMainView('inicio'); toggleNavDrawer(false);" class="p-3 rounded-xl bg-[#0A0C0E] border border-white/[0.08] text-left font-display font-bold text-xs text-white uppercase">Inicio</button>
+          <button onclick="switchMainView('ranking'); toggleNavDrawer(false);" class="p-3 rounded-xl bg-[#0A0C0E] border border-white/[0.08] text-left font-display font-bold text-xs text-white uppercase">Ranking</button>
+          <button onclick="switchMainView('ejercicios'); toggleNavDrawer(false);" class="p-3 rounded-xl bg-[#0A0C0E] border border-white/[0.08] text-left font-display font-bold text-xs text-white uppercase">Ejercicios</button>
+          <button onclick="switchMainView('perfil'); toggleNavDrawer(false);" class="p-3 rounded-xl bg-[#0A0C0E] border border-white/[0.08] text-left font-display font-bold text-xs text-white uppercase">Perfil</button>
+        </div>
+        <div id="admin-mobile-drawer" class="hidden grid-cols-1 gap-2">
+          <button onclick="switchAdminTab('empresas'); toggleNavDrawer(false);" class="p-3 rounded-xl bg-[#0A0C0E] border border-white/[0.08] text-left font-display font-bold text-xs text-white uppercase">1. Empresas</button>
+          <button onclick="switchAdminTab('videos'); toggleNavDrawer(false);" class="p-3 rounded-xl bg-[#0A0C0E] border border-white/[0.08] text-left font-display font-bold text-xs text-white uppercase">2. Ejercicios para cargar</button>
+          <button onclick="switchAdminTab('articulos'); toggleNavDrawer(false);" class="p-3 rounded-xl bg-[#0A0C0E] border border-white/[0.08] text-left font-display font-bold text-xs text-white uppercase">3. Artículos</button>
+          <button onclick="switchAdminTab('seguimiento'); toggleNavDrawer(false);" class="p-3 rounded-xl bg-[#0A0C0E] border border-white/[0.08] text-left font-display font-bold text-xs text-white uppercase">4. Seguimientos de ejercicios</button>
+          <button onclick="switchAdminTab('usuarios'); toggleNavDrawer(false);" class="p-3 rounded-xl bg-[#0A0C0E] border border-white/[0.08] text-left font-display font-bold text-xs text-white uppercase">5. Usuarios pidiendo acceso</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- BARRA DE SESIÓN ACTIVA + SELECTOR DE PERFIL DEMO -->
+    <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5">
+      <div class="lovable-card rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl af-gradient text-black font-display font-black text-sm flex items-center justify-center shrink-0" id="active-user-initials">LM</div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="font-display font-bold text-sm text-white" id="active-user-name">Laura Martínez</h2>
+              <span id="active-user-role-badge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#161A1E] border border-white/[0.08] text-zinc-300">Colaborador Activo</span>
+            </div>
+            <p class="text-xs text-zinc-400">
+              <span id="active-user-company" class="text-white font-semibold">Universidad Siglo 21</span> • <span id="active-user-area" class="text-[#F3921F] font-semibold">Administración</span> • <span id="active-user-email" class="text-zinc-500">laura.martinez@21.edu.ar</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[10px] uppercase tracking-wider text-zinc-500 font-bold">Cambiar vista:</span>
+          <div class="flex items-center gap-1 bg-[#0A0C0E] p-1 rounded-xl border border-white/[0.08]">
+            <button onclick="switchDemoUser('user-laura')" data-demouser="user-laura" class="demo-user-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold af-gradient text-black transition-all">Siglo 21</button>
+            <button onclick="switchDemoUser('user-carlos')" data-demouser="user-carlos" class="demo-user-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-zinc-400 hover:text-white transition-all">Santex</button>
+            <button onclick="switchDemoUser('user-admin')" data-demouser="user-admin" class="demo-user-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-zinc-400 hover:text-white transition-all">Admin AF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- REPRODUCTOR ACTIVO (1 MINUTO OBLIGATORIO + VOTACIÓN 1 A 5)            -->
+    <!-- ===================================================================== -->
+    <div id="active-video-wrapper" class="hidden max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5">
+      <div class="rounded-2xl bg-[#111417] border-2 border-[#F3921F] overflow-hidden shadow-2xl">
+        <div class="af-gradient text-black px-5 py-3 flex items-center justify-between">
+          <div class="flex items-center gap-2 font-display font-extrabold text-xs uppercase tracking-wider">
+            <i data-lucide="play-circle" class="w-4 h-4"></i>
+            <span>Pausa Activa QR • Mirá 1 minuto para votar y sumar +10 pts</span>
+          </div>
+          <button onclick="closeVideoPlayer()" class="p-1 rounded-lg hover:bg-black/15 transition-colors">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 space-y-3">
+            <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-black border border-white/[0.08]">
+              <iframe id="video-iframe" class="w-full h-full" src="" title="Video Pausa Activa Aptitud Fit" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
+              <span id="player-video-category" class="px-3 py-1 rounded-full bg-[#0A0C0E] border border-white/[0.08] text-white font-semibold">Ejercicios Activos</span>
+              <span class="flex items-center gap-1.5">
+                <i data-lucide="timer" class="w-3.5 h-3.5 text-[#F3921F]"></i>
+                <span>Tiempo obligatorio: <strong id="player-timer-display" class="text-white font-mono">00:00</strong> / <strong class="text-zinc-300">01:00</strong></span>
+              </span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[#0A0C0E] border border-white/[0.08] overflow-hidden">
+              <div id="player-progress-bar" class="h-full af-gradient transition-all duration-500" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-between bg-[#0A0C0E] border border-white/[0.08] rounded-xl p-5">
+            <div>
+              <span class="text-[10px] font-display font-bold uppercase tracking-widest text-[#F3921F]">Rutina Escaneada</span>
+              <h3 id="player-video-title" class="font-display font-bold text-lg text-white mt-1 leading-snug">Título</h3>
+              <p id="player-video-desc" class="text-xs text-zinc-400 mt-2 leading-relaxed">Descripción</p>
+
+              <div id="player-lock-notice" class="mt-4 p-3 rounded-xl bg-[#111417] border border-white/[0.08] text-[11px] text-zinc-300 flex items-start gap-2">
+                <i data-lucide="lock" class="w-4 h-4 text-[#F3921F] shrink-0 mt-0.5"></i>
+                <span>Mirá obligadamente <strong>1 minuto</strong> (<strong id="player-remaining-text" class="text-white font-mono">01:00</strong> restantes) para habilitar la votación y sumar <strong>+10 puntos</strong>.</span>
+              </div>
+
+              <div id="player-vote-box" class="hidden mt-4 p-3.5 rounded-xl bg-[#111417] border border-[#F3921F]/50 space-y-2.5">
+                <p class="text-xs font-bold text-white">¿Cómo te sentís luego de la pausa? (1 al 5)</p>
+                <div class="grid grid-cols-5 gap-1.5">
+                  <button type="button" onclick="selectQuickVote(1)" class="quick-vote-btn py-2 rounded-lg bg-[#0A0C0E] border border-white/[0.08] text-xs font-display font-black text-white hover:border-[#F3921F]">1</button>
+                  <button type="button" onclick="selectQuickVote(2)" class="quick-vote-btn py-2 rounded-lg bg-[#0A0C0E] border border-white/[0.08] text-xs font-display font-black text-white hover:border-[#F3921F]">2</button>
+                  <button type="button" onclick="selectQuickVote(3)" class="quick-vote-btn py-2 rounded-lg bg-[#0A0C0E] border border-white/[0.08] text-xs font-display font-black text-white hover:border-[#F3921F]">3</button>
+                  <button type="button" onclick="selectQuickVote(4)" class="quick-vote-btn py-2 rounded-lg bg-[#0A0C0E] border border-white/[0.08] text-xs font-display font-black text-white hover:border-[#F3921F]">4</button>
+                  <button type="button" onclick="selectQuickVote(5)" class="quick-vote-btn py-2 rounded-lg bg-[#0A0C0E] border border-white/[0.08] text-xs font-display font-black text-white hover:border-[#F3921F]">5</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 space-y-2">
+              <button id="complete-video-btn" onclick="finalizeSimplePause()" disabled class="w-full py-3.5 px-4 rounded-xl bg-[#161A1E] text-zinc-500 border border-white/[0.08] font-display font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-not-allowed">
+                <i data-lucide="lock" class="w-4 h-4"></i>
+                <span id="complete-video-btn-text">ESPERÁ 01:00 PARA VOTAR</span>
+              </button>
+              <div class="text-center">
+                <button type="button" onclick="fastForwardDemoVideo()" class="text-[10px] text-zinc-600 hover:text-zinc-400 underline transition-colors">
+                  (Demo: adelantar al minuto 01:00)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 1 COLABORADOR: INICIO (ÚLTIMOS 2 ARTÍCULOS + DESAFÍO DE PASOS)  -->
+    <!-- ===================================================================== -->
+    <main id="view-inicio" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 space-y-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-display font-bold uppercase tracking-widest text-[#F3921F]">Últimas Publicaciones</span>
+              <h1 class="font-display font-black text-xl sm:text-2xl text-white uppercase tracking-tight">Artículos de Bienestar (Últimos 2)</h1>
+            </div>
+            <button onclick="switchMainView('ejercicios')" class="px-3.5 py-2 rounded-xl bg-[#111417] hover:bg-[#161A1E] border border-white/[0.08] text-xs font-display font-bold uppercase text-[#F3921F] flex items-center gap-1.5 transition-colors">
+              <span>Ir a Ejercicios</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <div id="articles-feed" class="space-y-4"></div>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Desafío Semanal de Pasos (Solo dato personal del usuario) -->
+          <div class="lovable-card rounded-2xl p-5 space-y-4 border-[#F3921F]/30">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <i data-lucide="footprints" class="w-5 h-5 text-[#F3921F]"></i>
+                <h3 class="font-display font-bold text-sm text-white uppercase tracking-tight">Desafío Semanal de Pasos</h3>
+              </div>
+              <span id="steps-device-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">Sin vincular</span>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#0A0C0E] border border-white/[0.08] flex items-baseline justify-between">
+              <div>
+                <span class="text-[11px] text-zinc-400">Tus pasos esta semana</span>
+                <div class="font-display font-black text-2xl text-white mt-0.5" id="user-weekly-steps">0</div>
+              </div>
+              <span class="text-[11px] font-semibold text-[#F3921F]" id="steps-device-name">Carga manual</span>
+            </div>
+
+            <form onsubmit="handleAddWeeklySteps(event)" class="flex gap-2">
+              <input type="number" id="weekly-steps-input" min="1" max="100000" required placeholder="Sumar pasos de hoy..."
+                class="flex-1 px-3 py-2 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-xs text-white focus:outline-none focus:border-[#F3921F]" />
+              <button type="submit" class="px-3.5 py-2 rounded-xl af-gradient text-black font-display font-extrabold text-[11px] uppercase shrink-0">
+                Cargar
+              </button>
+            </form>
+
+            <button type="button" onclick="openConnectDeviceModal()" class="w-full py-2.5 px-3 rounded-xl bg-[#0A0C0E] hover:bg-[#161A1E] border border-white/[0.12] text-xs font-semibold text-zinc-200 flex items-center justify-center gap-2 transition-colors">
+              <i data-lucide="watch" class="w-4 h-4 text-[#F3921F]"></i>
+              <span>Conectar Reloj, Celular o App</span>
+            </button>
+            <p class="text-[10px] text-zinc-500 text-center">Dato personal privado • Solo visible para vos</p>
+          </div>
+
+          <!-- Ranking en Vivo exclusivo de la Empresa del Usuario -->
+          <div class="lovable-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-1">
+              <div class="flex items-center gap-2">
+                <i data-lucide="trophy" class="w-5 h-5 text-[#F3921F]"></i>
+                <h3 class="font-display font-bold text-base text-white uppercase tracking-tight">Ranking Empresa</h3>
+              </div>
+              <button onclick="switchMainView('ranking')" class="text-xs font-semibold text-[#F3921F] hover:underline">Ver todo</button>
+            </div>
+            <p class="text-[11px] text-zinc-400 mb-4" id="inicio-company-label">Universidad Siglo 21</p>
+
+            <div id="inicio-live-ranking" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 2 COLABORADOR: RANKING EXCLUSIVO DE SU EMPRESA                  -->
+    <!-- ===================================================================== -->
+    <main id="view-ranking" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-display font-bold uppercase tracking-widest text-[#F3921F]" id="ranking-company-title">Universidad Siglo 21</span>
+          <h2 class="font-display font-black text-2xl text-white uppercase tracking-tight">Ranking Interno de tu Empresa</h2>
+          <p class="text-xs text-zinc-400">Solo ves los colaboradores registrados y activos de tu organización (+10 pts por pausa)</p>
+        </div>
+
+        <select id="ranking-area-filter" onchange="renderRanking()" class="px-3.5 py-2.5 rounded-xl bg-[#111417] border border-white/[0.12] text-xs font-semibold text-white focus:outline-none focus:border-[#F3921F]">
+          <option value="ALL">Todas las Áreas</option>
+          <option value="Administración">Administración</option>
+          <option value="Tecnología">Tecnología</option>
+          <option value="Producción">Producción</option>
+          <option value="Logística">Logística</option>
+        </select>
+      </div>
+
+      <div class="lovable-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-white/[0.08] text-[11px] font-display font-bold uppercase tracking-wider text-zinc-400 bg-[#0A0C0E]">
+                <th class="py-3.5 px-4">Pos.</th>
+                <th class="py-3.5 px-4">Colaborador</th>
+                <th class="py-3.5 px-4">Empresa</th>
+                <th class="py-3.5 px-4">Área</th>
+                <th class="py-3.5 px-4 text-center">Pausas</th>
+                <th class="py-3.5 px-4 text-right">Puntaje</th>
+              </tr>
+            </thead>
+            <tbody id="ranking-table-body" class="divide-y divide-white/[0.06] text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 3 COLABORADOR: EJERCICIOS (VERDE, AMARILLO Y ROJO)              -->
+    <!-- ===================================================================== -->
+    <main id="view-ejercicios" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-display font-bold uppercase tracking-widest text-[#F3921F]">Semáforo de Rutinas</span>
+          <h2 class="font-display font-black text-2xl text-white uppercase tracking-tight">Ejercicios Disponibles</h2>
+          <p class="text-xs text-zinc-400">Mirá 1 minuto obligatorio, votá del 1 al 5 y sumá +10 puntos</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="filterVideosByCategory('ALL')" data-cat="ALL" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold af-gradient text-black transition-all">Todos</button>
+          <button onclick="filterVideosByCategory('Ejercicios Activos')" data-cat="Ejercicios Activos" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#111417] text-emerald-400 border border-emerald-500/30 hover:border-emerald-400 flex items-center gap-2 transition-all">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span>Verde • Ejercicios Activos</span>
+          </button>
+          <button onclick="filterVideosByCategory('Movilidad')" data-cat="Movilidad" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#111417] text-amber-400 border border-amber-500/30 hover:border-amber-400 flex items-center gap-2 transition-all">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span>Amarillo • Movilidad</span>
+          </button>
+          <button onclick="filterVideosByCategory('Estiramientos')" data-cat="Estiramientos" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#111417] text-rose-400 border border-rose-500/30 hover:border-rose-400 flex items-center gap-2 transition-all">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            <span>Rojo • Estiramientos</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 4 COLABORADOR: PERFIL (PUNTOS, ACCIONES Y ÚLTIMOS 3 VIDEOS)     -->
+    <!-- ===================================================================== -->
+    <main id="view-perfil" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+      <div>
+        <span class="text-[11px] font-display font-bold uppercase tracking-widest text-[#F3921F]">Mi Actividad</span>
+        <h2 class="font-display font-black text-2xl text-white uppercase tracking-tight">Historial de Mi Perfil</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="lovable-card rounded-2xl p-5">
+          <span class="text-xs font-semibold text-zinc-400">Mis Puntos en el Ranking</span>
+          <div class="font-display font-black text-3xl text-[#F3921F] mt-1" id="profile-kpi-points">140 pts</div>
+          <p class="text-[11px] text-zinc-500 mt-1" id="profile-kpi-rank">Posición en tu empresa</p>
+        </div>
+
+        <div class="lovable-card rounded-2xl p-5">
+          <span class="text-xs font-semibold text-zinc-400">Cantidad de Acciones</span>
+          <div class="font-display font-black text-3xl text-white mt-1" id="profile-kpi-actions">14</div>
+          <p class="text-[11px] text-zinc-500 mt-1">Pausas QR de +1 min validadas</p>
+        </div>
+
+        <div class="lovable-card rounded-2xl p-5">
+          <span class="text-xs font-semibold text-zinc-400">Organización & Área</span>
+          <div class="font-display font-black text-xl text-white mt-1.5" id="profile-kpi-company">Universidad Siglo 21</div>
+          <p class="text-[11px] text-[#F3921F] font-semibold mt-1" id="profile-kpi-area">Administración</p>
+        </div>
+      </div>
+
+      <div class="lovable-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-display font-bold text-lg text-white uppercase tracking-tight">Últimos 3 Videos Vistos</h3>
+            <p class="text-xs text-zinc-400">Tus últimas pausas activas completadas y votadas</p>
+          </div>
+          <i data-lucide="history" class="w-5 h-5 text-[#F3921F]"></i>
+        </div>
+        <div id="profile-last-3-videos" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA EXCLUSIVA ADMINISTRADOR (CRISTIAN IRUSTA) — 5 PESTAÑAS          -->
+    <!-- ===================================================================== -->
+    <main id="view-admin" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+      <!-- SUB-VISTA ADMIN 1: EMPRESAS Y ESTADÍSTICAS RR.HH. -->
+      <section id="admin-tab-empresas" class="space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-display font-bold uppercase tracking-widest text-[#F3921F]">Dashboard Ejecutivo RR.HH.</span>
+            <h2 class="font-display font-black text-2xl text-white uppercase tracking-tight">Estadísticas Generales y por Empresa</h2>
+            <p class="text-xs text-zinc-400">Exportá los datos completos para presentar a cada responsable de Recursos Humanos</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="exportDashboardCsv('ALL')" class="px-4 py-2.5 rounded-xl af-gradient af-gradient-hover text-black font-display font-extrabold text-xs uppercase tracking-wider flex items-center gap-1.5">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+              <span>Descargar CSV Drive</span>
+            </button>
+            <button onclick="openDriveLinkModal()" class="px-4 py-2.5 rounded-xl bg-[#111417] hover:bg-[#161A1E] border border-white/[0.12] text-white font-display font-bold text-xs uppercase tracking-wider flex items-center gap-1.5">
+              <i data-lucide="folder-sync" class="w-4 h-4 text-[#F3921F]"></i>
+              <span>Vincular Google Drive</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KPIs Globales -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="lovable-card rounded-2xl p-4">
+            <span class="text-[11px] text-zinc-400">Usuarios Activos</span>
+            <div class="font-display font-black text-2xl text-white mt-1" id="admin-kpi-users">0</div>
+          </div>
+          <div class="lovable-card rounded-2xl p-4">
+            <span class="text-[11px] text-zinc-400">Total Pausas Validadas</span>
+            <div class="font-display font-black text-2xl text-[#F3921F] mt-1" id="admin-kpi-pauses">0</div>
+          </div>
+          <div class="lovable-card rounded-2xl p-4">
+            <span class="text-[11px] text-zinc-400">Visitas Totales Videos</span>
+            <div class="font-display font-black text-2xl text-white mt-1" id="admin-kpi-views">0</div>
+          </div>
+          <div class="lovable-card rounded-2xl p-4">
+            <span class="text-[11px] text-zinc-400">Satisfacción Promedio</span>
+            <div class="font-display font-black text-2xl text-emerald-400 mt-1" id="admin-kpi-rating">4.8 / 5</div>
+          </div>
+        </div>
+
+        <!-- Filtro de Empresa para Dashboard RR.HH. -->
+        <div class="lovable-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-display font-bold text-base text-white uppercase tracking-tight">Detalle por Empresa para RR.HH.</h3>
+              <p class="text-xs text-zinc-400">Ranking interno, área/categoría de cada empleado y visitas por rutina</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="admin-company-select" onchange="renderAdminDashboard()" class="px-3.5 py-2 rounded-xl bg-[#0A0C0E] border border-white/[0.12] text-xs font-semibold text-white focus:outline-none focus:border-[#F3921F]">
+                <option value="ALL">Todas las Empresas</option>
+                <option value="Universidad Siglo 21">Universidad Siglo 21</option>
+                <option value="Santex">Santex</option>
+                <option value="Grupo Proaco">Grupo Proaco</option>
+                <option value="Dayco">Dayco</option>
+              </select>
+              <button onclick="exportSelectedCompanyCsv()" class="px-3 py-2 rounded-xl bg-[#0A0C0E] hover:bg-[#161A1E] border border-white/[0.12] text-xs font-bold text-[#F3921F]">
+                Exportar Empresa
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-white/[0.08] text-[11px] font-display font-bold uppercase tracking-wider text-zinc-400 bg-[#0A0C0E]">
+                  <th class="py-3 px-4">Colaborador</th>
+                  <th class="py-3 px-4">Correo</th>
+                  <th class="py-3 px-4">Empresa</th>
+                  <th class="py-3 px-4">Categoría / Área</th>
+                  <th class="py-3 px-4 text-center">Pausas</th>
+                  <th class="py-3 px-4 text-right">Puntos</th>
+                </tr>
+              </thead>
+              <tbody id="admin-rrhh-table-body" class="divide-y divide-white/[0.06] text-xs"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUB-VISTA ADMIN 2: EJERCICIOS PARA CARGAR (SEGMENTADO POR COLORES) -->
+      <section id="admin-tab-videos" class="hidden space-y-6">
+        <div>
+          <span class="text-[11px] font-display font-bold uppercase tracking-widest text-[#F3921F]">Semáforo de Rutinas & QR Flyers</span>
+          <h2 class="font-display font-black text-2xl text-white uppercase tracking-tight">Ejercicios para Cargar y Activar por Empresa</h2>
+          <p class="text-xs text-zinc-400">Al cargar un ejercicio se genera automáticamente su código QR único descargable para imprimir en flyers</p>
+        </div>
+
+        <!-- Formulario Cargar Nuevo Ejercicio -->
+        <div class="lovable-card rounded-2xl p-5 sm:p-6">
+          <h3 class="font-display font-bold text-base text-white uppercase tracking-tight mb-4">Cargar Nuevo Ejercicio y Generar QR Único</h3>
+          <form onsubmit="handleAddVideo(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Título del Ejercicio</label>
+              <input type="text" id="new-video-title" required placeholder="Ej. Movilidad Cervical y Escápulas" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-[#F3921F]" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Color / Semáforo</label>
+              <select id="new-video-category" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-[#F3921F]">
+                <option value="Ejercicios Activos">🟢 Verde — Ejercicios Activos</option>
+                <option value="Movilidad">🟡 Amarillo — Movilidad</option>
+                <option value="Estiramientos">🔴 Rojo — Estiramientos</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Empresa Visible</label>
+              <select id="new-video-company" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-[#F3921F]">
+                <option value="ALL">Todas las Empresas</option>
+                <option value="Universidad Siglo 21">Universidad Siglo 21</option>
+                <option value="Santex">Santex</option>
+                <option value="Grupo Proaco">Grupo Proaco</option>
+                <option value="Dayco">Dayco</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Link de Google Drive o YouTube</label>
+              <input type="url" id="new-video-url" required placeholder="https://drive.google.com/file/d/... o YouTube" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-[#F3921F]" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Descripción breve</label>
+              <input type="text" id="new-video-desc" required placeholder="Indicaciones rápidas para el colaborador..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-[#F3921F]" />
+            </div>
+
+            <div class="sm:col-span-2 lg:col-span-4 flex justify-end">
+              <button type="submit" class="px-5 py-3 rounded-xl af-gradient af-gradient-hover text-black font-display font-extrabold text-xs uppercase tracking-wider flex items-center gap-2">
+                <i data-lucide="qr-code" class="w-4 h-4"></i>
+                <span>Guardar Ejercicio y Crear QR</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Biblioteca Segmentada en 3 Colores -->
+        <div id="admin-colored-videos-container" class="space-y-6"></div>
+      </section>
+
+      <!-- SUB-VISTA ADMIN 3: ARTÍCULOS (CARGAR + YA CARGADOS) -->
+      <section id="admin-tab-articulos" class="hidden space-y-6">
+        <div>
+          <span class="text-[11px] font-display font-bold uppercase tracking-widest text-[#F3921F]">Comunicación Interna</span>
+          <h2 class="font-display font-black text-2xl text-white uppercase tracking-tight">Cargar y Gestionar Artículos</h2>
+          <p class="text-xs text-zinc-400">Los colaboradores visualizan en su pantalla de Inicio los últimos 2 artículos publicados para su empresa</p>
+        </div>
+
+        <div class="lovable-card rounded-2xl p-5 sm:p-6">
+          <h3 class="font-display font-bold text-base text-white uppercase tracking-tight mb-4">Publicar Nuevo Artículo</h3>
+          <form onsubmit="handleAddArticle(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Título del Artículo</label>
+              <input type="text" id="new-article-title" required placeholder="Ej. Guía práctica de ergonomía en el escritorio" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-[#F3921F]" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Empresa Destino</label>
+              <select id="new-article-company" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-[#F3921F]">
+                <option value="ALL">Todas las Empresas</option>
+                <option value="Universidad Siglo 21">Universidad Siglo 21</option>
+                <option value="Santex">Santex</option>
+                <option value="Grupo Proaco">Grupo Proaco</option>
+                <option value="Dayco">Dayco</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Enlace Adjunto / Guía PDF (Opcional)</label>
+              <input type="url" id="new-article-attachment" placeholder="https://drive.google.com/... o link externo" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-[#F3921F]" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Etiqueta</label>
+              <input type="text" id="new-article-tag" required value="Salud Laboral" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-[#F3921F]" />
+            </div>
+
+            <div class="sm:col-span-3">
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Contenido del Artículo</label>
+              <textarea id="new-article-body" rows="2" required placeholder="Escribí el mensaje o recomendación para los colaboradores..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-[#F3921F]"></textarea>
+            </div>
+
+            <div class="sm:col-span-3 flex justify-end">
+              <button type="submit" class="px-5 py-3 rounded-xl af-gradient af-gradient-hover text-black font-display font-extrabold text-xs uppercase tracking-wider flex items-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Publicar Artículo</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="lovable-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <h3 class="font-display font-bold text-base text-white uppercase tracking-tight">Artículos Ya Cargados</h3>
+          <div id="admin-articles-list" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- SUB-VISTA ADMIN 4: SEGUIMIENTO DE EJERCICIOS POR EMPRESA -->
+      <section id="admin-tab-seguimiento" class="hidden space-y-6">
+        <div>
+          <span class="text-[11px] font-display font-bold uppercase tracking-widest text-[#F3921F]">Hoja de Ruta por Organización</span>
+          <h2 class="font-display font-black text-2xl text-white uppercase tracking-tight">Seguimientos de Ejercicios por Empresa</h2>
+          <p class="text-xs text-zinc-400">Visualizá el camino de ejercicios activos en cada empresa y su progreso de ejecución</p>
+        </div>
+
+        <div id="admin-roadmap-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </section>
+
+      <!-- SUB-VISTA ADMIN 5: USUARIOS PIDIENDO ACCESO -->
+      <section id="admin-tab-usuarios" class="hidden space-y-6">
+        <div>
+          <span class="text-[11px] font-display font-bold uppercase tracking-widest text-[#F3921F]">Control de Suscripciones</span>
+          <h2 class="font-display font-black text-2xl text-white uppercase tracking-tight">Usuarios Pidiendo Acceso y Habilitados</h2>
+          <p class="text-xs text-zinc-400">Aprobá las solicitudes de suscripción por correo electrónico para habilitar el ingreso a la App</p>
+        </div>
+
+        <div class="lovable-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <h3 class="font-display font-bold text-base text-white uppercase tracking-tight">Solicitudes Pendientes de Aprobación</h3>
+          <div id="admin-pending-users-list" class="space-y-3"></div>
+        </div>
+
+        <div class="lovable-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <h3 class="font-display font-bold text-base text-white uppercase tracking-tight">Colaboradores Habilitados en la App</h3>
+          <div id="admin-approved-users-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER APP -->
+    <footer class="border-t border-white/[0.08] bg-[#0A0C0E] mt-auto">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <p>© 2026 Aptitud Fit — Bienestar Corporativo & Pausas Activas QR</p>
+        <a href="https://aptitud-fit-landing-zone.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-[#F3921F] hover:underline font-semibold">Visitar Web Institucional →</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: ACCESO Y SUSCRIPCIÓN POR CORREO (CON APROBACIÓN ADMIN)       -->
+  <!-- ===================================================================== -->
+  <div id="app-gate-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-[#111417] border border-white/[0.12] rounded-2xl overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="lock" class="w-4 h-4 text-[#F3921F]"></i>
+          <h3 class="font-display font-bold text-xs text-white uppercase tracking-wider">Acceso App Aptitud Fit</h3>
+        </div>
+        <button onclick="closeAppGateModal()" class="p-1.5 rounded-xl bg-[#161A1E] text-zinc-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="gate-qr-banner" class="hidden px-5 py-2.5 bg-[#F3921F]/15 border-b border-[#F3921F]/30 text-[11px] text-[#F3921F] font-semibold">
+        Ingresá con tu correo habilitado para abrir directamente el video del QR escaneado.
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div class="grid grid-cols-2 gap-1.5 bg-[#0A0C0E] p-1 rounded-xl border border-white/[0.08]">
+          <button type="button" onclick="switchGateTab('login')" id="gate-tab-login" class="py-2 rounded-lg text-xs font-display font-bold uppercase af-gradient text-black">
+            Ingresar
+          </button>
+          <button type="button" onclick="switchGateTab('register')" id="gate-tab-register" class="py-2 rounded-lg text-xs font-display font-bold uppercase text-zinc-400 hover:text-white">
+            Suscribirme
+          </button>
+        </div>
+
+        <!-- Formulario Login -->
+        <form id="gate-login-form" onsubmit="handleEmailLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">Correo Electrónico Corporativo</label>
+            <input type="email" id="login-email-input" required placeholder="tu.nombre@empresa.com" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-[#F3921F]" />
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl af-gradient af-gradient-hover text-black font-display font-extrabold text-xs uppercase tracking-wider">
+            ENTRAR A LA APP
+          </button>
+
+          <div class="pt-3 border-t border-white/[0.08] space-y-2">
+            <p class="text-[10px] uppercase tracking-wider text-zinc-500 font-bold">Accesos rápidos de demostración:</p>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" onclick="quickFillLogin('laura.martinez@21.edu.ar')" class="py-2 px-2 rounded-lg bg-[#0A0C0E] hover:bg-[#161A1E] border border-white/[0.08] text-[10px] font-semibold text-zinc-300">
+                Siglo 21
+              </button>
+              <button type="button" onclick="quickFillLogin('carlos.gomez@santexgroup.com')" class="py-2 px-2 rounded-lg bg-[#0A0C0E] hover:bg-[#161A1E] border border-white/[0.08] text-[10px] font-semibold text-zinc-300">
+                Santex
+              </button>
+              <button type="button" onclick="quickFillLogin('admin@aptitudfit.com.ar')" class="py-2 px-2 rounded-lg bg-[#0A0C0E] hover:bg-[#161A1E] border border-[#F3921F]/40 text-[10px] font-bold text-[#F3921F]">
+                Cristian Admin
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Formulario Suscripción -->
+        <form id="gate-register-form" onsubmit="handleSubscriptionRequest(event)" class="hidden space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">Nombre y Apellido</label>
+            <input type="text" id="sub-name-input" required placeholder="Ej. Julieta Fernández" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-[#F3921F]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1">Correo Electrónico</label>
+            <input type="email" id="sub-email-input" required placeholder="julieta@empresa.com" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-[#F3921F]" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Empresa</label>
+              <select id="sub-company-input" class="w-full px-3 py-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-[#F3921F]">
+                <option value="Universidad Siglo 21">Universidad Siglo 21</option>
+                <option value="Santex">Santex</option>
+                <option value="Grupo Proaco">Grupo Proaco</option>
+                <option value="Dayco">Dayco</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Área</label>
+              <select id="sub-area-input" class="w-full px-3 py-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-[#F3921F]">
+                <option value="Administración">Administración</option>
+                <option value="Tecnología">Tecnología</option>
+                <option value="Producción">Producción</option>
+                <option value="Logística">Logística</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl af-gradient af-gradient-hover text-black font-display font-extrabold text-xs uppercase tracking-wider">
+            ENVIAR SOLICITUD AL ADMINISTRADOR
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: SIMULADOR DE ESCANEO QR                                      -->
+  <!-- ===================================================================== -->
+  <div id="qr-scanner-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-[#111417] border border-white/[0.12] rounded-2xl overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="scan-line" class="w-5 h-5 text-[#F3921F]"></i>
+          <h3 class="font-display font-bold text-sm text-white uppercase tracking-wider">Simulador de Escaneo QR</h3>
+        </div>
+        <button onclick="closeQrScannerModal()" class="p-1.5 rounded-xl bg-[#161A1E] text-zinc-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div class="relative h-32 rounded-xl bg-[#0A0C0E] border-2 border-dashed border-[#F3921F]/60 flex flex-col items-center justify-center overflow-hidden">
+          <div class="qr-laser absolute left-4 right-4 h-0.5 af-gradient shadow-[0_0_12px_#F3921F]"></div>
+          <i data-lucide="qr-code" class="w-10 h-10 text-zinc-700 mb-1"></i>
+          <p class="text-xs text-zinc-400 font-medium">Elegí el flyer QR que querés escanear:</p>
+        </div>
+
+        <div id="scanner-flyer-options" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: DESCARGAR QR ÚNICO PNG PARA FLYER                            -->
+  <!-- ===================================================================== -->
+  <div id="qr-download-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-[#111417] border border-white/[0.12] rounded-2xl overflow-hidden shadow-2xl text-center">
+      <div class="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between">
+        <span class="font-display font-bold text-xs text-[#F3921F] uppercase tracking-wider">QR Único Flyer • Aptitud Fit</span>
+        <button onclick="closeQrDownloadModal()" class="p-1.5 rounded-xl bg-[#161A1E] text-zinc-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div>
+          <h4 id="qr-modal-title" class="font-display font-bold text-base text-white">Título del Flyer</h4>
+          <p id="qr-modal-category" class="text-xs text-[#F3921F] font-semibold mt-0.5">Categoría</p>
+        </div>
+
+        <div id="qrcode-container" class="flex justify-center py-1"></div>
+
+        <div class="p-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.08] text-[11px] text-zinc-400 break-all font-mono" id="qr-modal-url">
+          https://aptitudfit.com.ar/?video=...
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button onclick="copyQrLink()" class="py-3 px-3 rounded-xl bg-[#161A1E] hover:bg-zinc-800 border border-white/[0.08] text-white font-semibold text-xs flex items-center justify-center gap-1.5">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>Copiar Link</span>
+          </button>
+          <button onclick="downloadQrPng()" class="py-3 px-3 rounded-xl af-gradient af-gradient-hover text-black font-display font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Exportar PNG</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: CONECTAR RELOJ / CELULAR / APP DE PASOS                      -->
+  <!-- ===================================================================== -->
+  <div id="connect-device-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-[#111417] border border-white/[0.12] rounded-2xl overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between">
+        <span class="font-display font-bold text-xs text-white uppercase tracking-wider">Sincronizar Pasos Semanales</span>
+        <button onclick="closeConnectDeviceModal()" class="p-1.5 rounded-xl bg-[#161A1E] text-zinc-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-2.5">
+        <p class="text-xs text-zinc-400 mb-3">Elegí tu reloj inteligente, celular o app de entrenamiento para sincronizar tus pasos personales:</p>
+        <button onclick="connectFitnessDevice('Apple Salud / Apple Watch', 6420)" class="w-full p-3 rounded-xl bg-[#0A0C0E] hover:bg-[#161A1E] border border-white/[0.08] hover:border-[#F3921F] flex items-center justify-between text-xs font-bold text-white">
+          <span>Apple Salud / Apple Watch</span>
+          <span class="text-[#F3921F]">Conectar →</span>
+        </button>
+        <button onclick="connectFitnessDevice('Google Fit / Android', 5890)" class="w-full p-3 rounded-xl bg-[#0A0C0E] hover:bg-[#161A1E] border border-white/[0.08] hover:border-[#F3921F] flex items-center justify-between text-xs font-bold text-white">
+          <span>Google Fit / Celular Android</span>
+          <span class="text-[#F3921F]">Conectar →</span>
+        </button>
+        <button onclick="connectFitnessDevice('Garmin Connect', 8150)" class="w-full p-3 rounded-xl bg-[#0A0C0E] hover:bg-[#161A1E] border border-white/[0.08] hover:border-[#F3921F] flex items-center justify-between text-xs font-bold text-white">
+          <span>Garmin Connect</span>
+          <span class="text-[#F3921F]">Conectar →</span>
+        </button>
+        <button onclick="connectFitnessDevice('Samsung Health / Strava', 5340)" class="w-full p-3 rounded-xl bg-[#0A0C0E] hover:bg-[#161A1E] border border-white/[0.08] hover:border-[#F3921F] flex items-center justify-between text-xs font-bold text-white">
+          <span>Samsung Health / Strava</span>
+          <span class="text-[#F3921F]">Conectar →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 5: VINCULAR CARPETA DE GOOGLE DRIVE                             -->
+  <!-- ===================================================================== -->
+  <div id="drive-link-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-[#111417] border border-white/[0.12] rounded-2xl overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between">
+        <span class="font-display font-bold text-xs text-white uppercase tracking-wider">Vincular Carpeta o Planilla Google Drive</span>
+        <button onclick="closeDriveLinkModal()" class="p-1.5 rounded-xl bg-[#161A1E] text-zinc-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form onsubmit="saveDriveFolderLink(event)" class="p-5 space-y-4">
+        <p class="text-xs text-zinc-400">Pegá el enlace de tu carpeta de Google Drive o Google Sheets donde guardás los reportes de RR.HH.:</p>
+        <input type="url" id="drive-folder-url" required placeholder="https://drive.google.com/drive/folders/..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-[#F3921F]" />
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="openLinkedDrive()" class="px-4 py-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-xs font-semibold text-zinc-300 hover:text-white">
+            Abrir Drive
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl af-gradient text-black font-display font-extrabold text-xs uppercase">
+            Guardar Vínculo
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA DE APLICACIÓN (JAVASCRIPT)                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEYS = {
+      USERS: 'aptitudfit_users_v6',
+      VIDEOS: 'aptitudfit_videos_v6',
+      ARTICLES: 'aptitudfit_articles_v6',
+      CHECKINS: 'aptitudfit_checkins_v6',
+      ACTIVE_USER_ID: 'aptitudfit_active_user_v6',
+      DRIVE_LINK: 'aptitudfit_drive_link_v6'
+    };
+
+    const DEFAULT_ARTICLES = [
+      {
+        id: 'art-1',
+        tag: 'Edición Semanal #14',
+        date: 'Esta semana',
+        company: 'ALL',
+        attachmentUrl: 'https://aptitud-fit-landing-zone.vercel.app/',
+        title: '¿Por qué 1 minuto de pausa activa reduce hasta un 40% la fatiga cervical?',
+        body: 'El trabajo sostenido frente a pantallas genera micro-tensiones acumulativas. Realizar una rutina breve cada 2 horas reactiva la circulación y mejora el foco mental.',
+        comments: [
+          { author: 'Laura Martínez', company: 'Universidad Siglo 21', rating: 5, text: 'Excelente rutina para hacer a media mañana en la oficina.' },
+          { author: 'Carlos Gómez', company: 'Santex', rating: 5, text: 'Me ayudó muchísimo a bajar la tensión del cuello.' }
+        ]
+      },
+      {
+        id: 'art-2',
+        tag: 'Semáforo de Movimientos',
+        date: 'Semana pasada',
+        company: 'ALL',
+        attachmentUrl: '',
+        title: 'Verde, Amarillo y Rojo: ¿Cómo elegir tu rutina según el momento del día?',
+        body: 'Usá Verde (Ejercicios Activos) para despertar energía, Amarillo (Movilidad) para lubricar articulaciones y Rojo (Estiramientos) para descargar tensión.',
+        comments: [
+          { author: 'Valentina Ríos', company: 'Universidad Siglo 21', rating: 4, text: 'Muy claro el código de colores en los carteles QR.' }
+        ]
+      }
+    ];
+
+    const DEFAULT_VIDEOS = [
+      {
+        id: 'activos-tren-superior-qr',
+        title: 'Activación Energética de Tren Superior y Brazos',
+        category: 'Ejercicios Activos',
+        company: 'ALL',
+        duration: 1,
+        desc: 'Movimientos dinámicos para activar circulación y combatir el cansancio.',
+        videoType: 'gdrive',
+        driveId: '1IFXCwtnm_tw2Rbz6MBxXI3AyONMNqDaw',
+        youtubeId: 'g_tea8ZNk5A',
+        enabled: true,
+        totalViews: 48
+      },
+      {
+        id: 'movilidad-cervical-hombros-qr',
+        title: 'Movilidad Articular Cervical y Escápulas',
+        category: 'Movilidad',
+        company: 'ALL',
+        duration: 1,
+        desc: 'Rotaciones controladas de cuello, hombros y cintura escapular para liberar rigidez postural.',
+        videoType: 'youtube',
+        youtubeId: 'inpok4MKVLM',
+        enabled: true,
+        totalViews: 62
+      },
+      {
+        id: 'estiramiento-lumbar-posterior-qr',
+        title: 'Estiramiento Profundo Lumbar y Cadena Posterior',
+        category: 'Estiramientos',
+        company: 'ALL',
+        duration: 1,
+        desc: 'Elongación suave de zona lumbar y espalda baja tras jornadas prolongadas.',
+        videoType: 'youtube',
+        youtubeId: '4pKly2JojMw',
+        enabled: true,
+        totalViews: 54
+      }
+    ];
+
+    const DEFAULT_USERS = [
+      {
+        id: 'user-laura',
+        name: 'Laura Martínez',
+        email: 'laura.martinez@21.edu.ar',
+        company: 'Universidad Siglo 21',
+        area: 'Administración',
+        role: 'employee',
+        approved: true,
+        points: 140,
+        totalViews: 14,
+        weeklySteps: 28450,
+        connectedDevice: 'Google Fit'
+      },
+      {
+        id: 'user-valentina',
+        name: 'Valentina Ríos',
+        email: 'valentina.rios@21.edu.ar',
+        company: 'Universidad Siglo 21',
+        area: 'Tecnología',
+        role: 'employee',
+        approved: true,
+        points: 160,
+        totalViews: 16,
+        weeklySteps: 31200,
+        connectedDevice: 'Apple Salud'
+      },
+      {
+        id: 'user-carlos',
+        name: 'Carlos Gómez',
+        email: 'carlos.gomez@santexgroup.com',
+        company: 'Santex',
+        area: 'Tecnología',
+        role: 'employee',
+        approved: true,
+        points: 190,
+        totalViews: 19,
+        weeklySteps: 42100,
+        connectedDevice: 'Garmin Connect'
+      },
+      {
+        id: 'user-sofia',
+        name: 'Sofía Méndez',
+        email: 'sofia.mendez@santexgroup.com',
+        company: 'Santex',
+        area: 'Administración',
+        role: 'employee',
+        approved: true,
+        points: 130,
+        totalViews: 13,
+        weeklySteps: 19800,
+        connectedDevice: ''
+      },
+      {
+        id: 'user-pendiente',
+        name: 'Martín Toledo',
+        email: 'martin.toledo@21.edu.ar',
+        company: 'Universidad Siglo 21',
+        area: 'Administración',
+        role: 'employee',
+        approved: false,
+        points: 0,
+        totalViews: 0,
+        weeklySteps: 0,
+        connectedDevice: ''
+      },
+      {
+        id: 'user-admin',
+        name: 'Cristian Irusta',
+        email: 'admin@aptitudfit.com.ar',
+        company: 'Aptitud Fit',
+        area: 'Dirección',
+        role: 'admin',
+        approved: true,
+        points: 160,
+        totalViews: 16,
+        weeklySteps: 35000,
+        connectedDevice: 'Garmin Connect'
+      }
+    ];
+
+    const DEFAULT_CHECKINS = [
+      { userId: 'user-laura', userName: 'Laura Martínez', company: 'Universidad Siglo 21', area: 'Administración', videoId: 'movilidad-cervical-hombros-qr', videoTitle: 'Movilidad Articular Cervical y Escápulas', category: 'Movilidad', rating: 5, date: 'Hoy, 10:45 hs' },
+      { userId: 'user-laura', userName: 'Laura Martínez', company: 'Universidad Siglo 21', area: 'Administración', videoId: 'estiramiento-lumbar-posterior-qr', videoTitle: 'Estiramiento Profundo Lumbar y Cadena Posterior', category: 'Estiramientos', rating: 4, date: 'Ayer, 15:20 hs' },
+      { userId: 'user-carlos', userName: 'Carlos Gómez', company: 'Santex', area: 'Tecnología', videoId: 'activos-tren-superior-qr', videoTitle: 'Activación Energética de Tren Superior y Brazos', category: 'Ejercicios Activos', rating: 5, date: 'Hoy, 11:20 hs' }
+    ];
+
+    let users = [];
+    let videos = [];
+    let articles = [];
+    let checkins = [];
+    let currentUser = null;
+
+    let selectedCategoryFilter = 'ALL';
+    let currentMainView = 'inicio';
+    let currentAdminTab = 'empresas';
+    let pendingQrVideoAfterLogin = null;
+    let activeVideoId = null;
+    let selectedQuickVoteScore = null;
+    let timerInterval = null;
+    let elapsedSeconds = 0;
+    const REQUIRED_SECONDS = 60;
+    let isVideoCompleted = false;
+
+    let currentModalQrUrl = '';
+    let currentModalQrTitle = '';
+
+    function renderIcons() {
+      if (typeof window.lucide !== 'undefined' && typeof window.lucide.createIcons === 'function') {
+        try {
+          window.lucide.createIcons();
+        } catch (e) {}
+      }
+    }
+
+    function initApp() {
+      const savedUsers = localStorage.getItem(STORAGE_KEYS.USERS);
+      const savedVideos = localStorage.getItem(STORAGE_KEYS.VIDEOS);
+      const savedArticles = localStorage.getItem(STORAGE_KEYS.ARTICLES);
+      const savedCheckins = localStorage.getItem(STORAGE_KEYS.CHECKINS);
+      const savedActiveId = localStorage.getItem(STORAGE_KEYS.ACTIVE_USER_ID);
+      const savedDriveLink = localStorage.getItem(STORAGE_KEYS.DRIVE_LINK);
+
+      users = savedUsers ? JSON.parse(savedUsers) : DEFAULT_USERS;
+      videos = savedVideos ? JSON.parse(savedVideos) : DEFAULT_VIDEOS;
+      articles = savedArticles ? JSON.parse(savedArticles) : DEFAULT_ARTICLES;
+      checkins = savedCheckins ? JSON.parse(savedCheckins) : DEFAULT_CHECKINS;
+
+      if (savedDriveLink && document.getElementById('drive-folder-url')) {
+        document.getElementById('drive-folder-url').value = savedDriveLink;
+      }
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const qrVideoId = urlParams.get('video');
+
+      if (savedActiveId) {
+        const found = users.find(u => u.id === savedActiveId && u.approved);
+        if (found) {
+          enterAppWithUser(found, qrVideoId);
+          renderIcons();
+          return;
+        }
+      }
+
+      if (qrVideoId && videos.some(v => v.id === qrVideoId)) {
+        pendingQrVideoAfterLogin = qrVideoId;
+        openAppGateModal('login', true);
+      }
+
+      renderIcons();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+      localStorage.setItem(STORAGE_KEYS.VIDEOS, JSON.stringify(videos));
+      localStorage.setItem(STORAGE_KEYS.ARTICLES, JSON.stringify(articles));
+      localStorage.setItem(STORAGE_KEYS.CHECKINS, JSON.stringify(checkins));
+      if (currentUser) {
+        localStorage.setItem(STORAGE_KEYS.ACTIVE_USER_ID, currentUser.id);
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.ACTIVE_USER_ID);
+      }
+    }
+
+    // --- CONTROL DE ACCESO DESDE LANDING PAGE ---
+    function openAppGateModal(tab = 'login', fromQr = false) {
+      const modal = document.getElementById('app-gate-modal');
+      const qrBanner = document.getElementById('gate-qr-banner');
+      if (qrBanner) qrBanner.classList.toggle('hidden', !fromQr);
+      switchGateTab(tab);
+      if (modal) modal.classList.remove('hidden');
+      renderIcons();
+    }
+
+    function closeAppGateModal() {
+      document.getElementById('app-gate-modal').classList.add('hidden');
+    }
+
+    function switchGateTab(tab) {
+      const loginForm = document.getElementById('gate-login-form');
+      const regForm = document.getElementById('gate-register-form');
+      const loginBtn = document.getElementById('gate-tab-login');
+      const regBtn = document.getElementById('gate-tab-register');
+
+      if (tab === 'login') {
+        loginForm.classList.remove('hidden');
+        regForm.classList.add('hidden');
+        loginBtn.className = 'py-2 rounded-lg text-xs font-display font-bold uppercase af-gradient text-black';
+        regBtn.className = 'py-2 rounded-lg text-xs font-display font-bold uppercase text-zinc-400 hover:text-white';
+      } else {
+        loginForm.classList.add('hidden');
+        regForm.classList.remove('hidden');
+        regBtn.className = 'py-2 rounded-lg text-xs font-display font-bold uppercase af-gradient text-black';
+        loginBtn.className = 'py-2 rounded-lg text-xs font-display font-bold uppercase text-zinc-400 hover:text-white';
+      }
+    }
+
+    function quickFillLogin(email) {
+      document.getElementById('login-email-input').value = email;
+    }
+
+    function handleEmailLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email-input').value.trim().toLowerCase();
+      const user = users.find(u => u.email.toLowerCase() === email);
+
+      if (!user) {
+        showToast('Correo no registrado. Solicitá tu suscripción en la pestaña "Suscribirme".', 'info');
+        switchGateTab('register');
+        document.getElementById('sub-email-input').value = email;
+        return;
+      }
+
+      if (!user.approved) {
+        showToast('Tu cuenta está pendiente de aprobación por Cristian Irusta.', 'info');
+        return;
+      }
+
+      closeAppGateModal();
+      const qrToOpen = pendingQrVideoAfterLogin;
+      pendingQrVideoAfterLogin = null;
+      enterAppWithUser(user, qrToOpen);
+      showToast(`Bienvenido/a ${user.name} (${user.company})`, 'success');
+    }
+
+    function handleSubscriptionRequest(e) {
+      e.preventDefault();
+      const name = document.getElementById('sub-name-input').value.trim();
+      const email = document.getElementById('sub-email-input').value.trim().toLowerCase();
+      const company = document.getElementById('sub-company-input').value;
+      const area = document.getElementById('sub-area-input').value;
+
+      if (users.some(u => u.email.toLowerCase() === email)) {
+        showToast('Ese correo ya tiene una solicitud o cuenta activa.', 'info');
+        switchGateTab('login');
+        return;
+      }
+
+      users.push({
+        id: 'user-' + Date.now(),
+        name,
+        email,
+        company,
+        area,
+        role: 'employee',
+        approved: false,
+        points: 0,
+        totalViews: 0,
+        weeklySteps: 0,
+        connectedDevice: ''
+      });
+
+      saveState();
+      e.target.reset();
+      switchGateTab('login');
+      showToast('Solicitud enviada. Cuando Cristian Irusta apruebe tu correo podrás ingresar.', 'success');
+    }
+
+    function enterAppWithUser(user, autoPlayVideoId = null) {
+      currentUser = user;
+      saveState();
+
+      document.getElementById('landing-shell').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+
+      updateActiveUserUI();
+
+      if (currentUser.role === 'admin') {
+        switchAdminTab('empresas');
+      } else {
+        renderInicio();
+        renderRanking();
+        renderVideosGrid();
+        renderProfileHistory();
+        switchMainView('inicio');
+
+        if (autoPlayVideoId && videos.some(v => v.id === autoPlayVideoId)) {
+          switchMainView('ejercicios');
+          startSimpleQrVideo(autoPlayVideoId);
+        }
+      }
+      renderIcons();
+    }
+
+    function logoutToLanding() {
+      closeVideoPlayer();
+      currentUser = null;
+      saveState();
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('landing-shell').classList.remove('hidden');
+      renderIcons();
+    }
+
+    function switchDemoUser(userId) {
+      const found = users.find(u => u.id === userId && u.approved);
+      if (!found) return;
+      closeVideoPlayer();
+      enterAppWithUser(found);
+      showToast(`Vista cambiada a: ${found.name} (${found.company})`, 'info');
+    }
+
+    function handleLogoAppClick() {
+      if (currentUser && currentUser.role === 'admin') {
+        switchAdminTab('empresas');
+      } else {
+        switchMainView('inicio');
+      }
+    }
+
+    function toggleNavDrawer(forceState) {
+      const drawer = document.getElementById('nav-drawer');
+      if (typeof forceState === 'boolean') {
+        drawer.classList.toggle('hidden', !forceState);
+      } else {
+        drawer.classList.toggle('hidden');
+      }
+    }
+
+    function updateActiveUserUI() {
+      if (!currentUser) return;
+      const initials = currentUser.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+      document.getElementById('active-user-initials').textContent = initials;
+      document.getElementById('active-user-name').textContent = currentUser.name;
+      document.getElementById('active-user-company').textContent = currentUser.company;
+      document.getElementById('active-user-area').textContent = currentUser.area;
+      document.getElementById('active-user-email').textContent = currentUser.email;
+
+      const isAdmin = currentUser.role === 'admin';
+      const roleBadge = document.getElementById('active-user-role-badge');
+      const empDesktopNav = document.getElementById('employee-desktop-nav');
+      const admDesktopNav = document.getElementById('admin-desktop-nav');
+      const empMobileDrawer = document.getElementById('employee-mobile-drawer');
+      const admMobileDrawer = document.getElementById('admin-mobile-drawer');
+      const headerQrBtn = document.getElementById('header-qr-btn');
+
+      if (isAdmin) {
+        roleBadge.textContent = 'Admin Aptitud Fit';
+        roleBadge.className = 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#F3921F]/20 text-[#F3921F]';
+
+        empDesktopNav.classList.add('hidden');
+        empDesktopNav.classList.remove('lg:flex');
+        admDesktopNav.classList.remove('hidden');
+        admDesktopNav.classList.add('lg:flex');
+
+        empMobileDrawer.classList.add('hidden');
+        admMobileDrawer.classList.remove('hidden');
+        admMobileDrawer.classList.add('grid');
+
+        headerQrBtn.classList.add('hidden');
+
+        ['view-inicio', 'view-ranking', 'view-ejercicios', 'view-perfil'].forEach(id => {
+          document.getElementById(id).classList.add('hidden');
+        });
+        document.getElementById('view-admin').classList.remove('hidden');
+      } else {
+        roleBadge.textContent = 'Colaborador Activo';
+        roleBadge.className = 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400';
+
+        admDesktopNav.classList.add('hidden');
+        admDesktopNav.classList.remove('lg:flex');
+        empDesktopNav.classList.remove('hidden');
+        empDesktopNav.classList.add('lg:flex');
+
+        admMobileDrawer.classList.add('hidden');
+        admMobileDrawer.classList.remove('grid');
+        empMobileDrawer.classList.remove('hidden');
+
+        headerQrBtn.classList.remove('hidden');
+        document.getElementById('view-admin').classList.add('hidden');
+      }
+
+      const pendingCount = users.filter(u => !u.approved).length;
+      const pendingBadge = document.getElementById('pending-users-badge');
+      if (pendingBadge) {
+        pendingBadge.textContent = pendingCount;
+        pendingBadge.classList.toggle('hidden', pendingCount === 0);
+      }
+
+      document.querySelectorAll('.demo-user-btn').forEach(btn => {
+        const isSelected = btn.dataset.demouser === currentUser.id;
+        btn.className = isSelected
+          ? 'demo-user-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold af-gradient text-black transition-all'
+          : 'demo-user-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-zinc-400 hover:text-white transition-all';
+      });
+    }
+
+    function switchMainView(viewName) {
+      if (!currentUser || currentUser.role === 'admin') return;
+      currentMainView = viewName;
+      ['inicio', 'ranking', 'ejercicios', 'perfil'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.add('hidden');
+      });
+      document.getElementById(`view-${viewName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.main-nav-btn').forEach(btn => {
+        const isTarget = btn.dataset.view === viewName;
+        btn.className = isTarget
+          ? 'main-nav-btn px-3.5 py-2 rounded-lg text-xs font-display font-bold uppercase tracking-wider af-gradient text-black transition-all'
+          : 'main-nav-btn px-3.5 py-2 rounded-lg text-xs font-display font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-all';
+      });
+
+      if (viewName === 'inicio') renderInicio();
+      if (viewName === 'ranking') renderRanking();
+      if (viewName === 'ejercicios') renderVideosGrid();
+      if (viewName === 'perfil') renderProfileHistory();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderIcons();
+    }
+
+    function switchAdminTab(tabName) {
+      if (!currentUser || currentUser.role !== 'admin') return;
+      currentAdminTab = tabName;
+
+      ['empresas', 'videos', 'articulos', 'seguimiento', 'usuarios'].forEach(t => {
+        const el = document.getElementById(`admin-tab-${t}`);
+        if (el) el.classList.toggle('hidden', t !== tabName);
+      });
+
+      document.querySelectorAll('.admin-top-btn').forEach(btn => {
+        const isTarget = btn.dataset.admintab === tabName;
+        const extra = btn.dataset.admintab === 'usuarios' ? 'flex items-center gap-1.5' : '';
+        btn.className = isTarget
+          ? `admin-top-btn px-3 py-2 rounded-lg text-[11px] font-display font-bold uppercase tracking-wider af-gradient text-black transition-all ${extra}`
+          : `admin-top-btn px-3 py-2 rounded-lg text-[11px] font-display font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-all ${extra}`;
+      });
+
+      renderAdminDashboard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderIcons();
+    }
+
+    // --- DESAFÍO SEMANAL DE PASOS ---
+    function handleAddWeeklySteps(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const input = document.getElementById('weekly-steps-input');
+      const added = parseInt(input.value, 10) || 0;
+      if (added <= 0) return;
+
+      currentUser.weeklySteps = (currentUser.weeklySteps || 0) + added;
+      const idx = users.findIndex(u => u.id === currentUser.id);
+      if (idx !== -1) users[idx] = currentUser;
+
+      saveState();
+      input.value = '';
+      renderInicio();
+      showToast(`+${added.toLocaleString('es-AR')} pasos cargados en tu desafío semanal.`, 'success');
+    }
+
+    function openConnectDeviceModal() {
+      document.getElementById('connect-device-modal').classList.remove('hidden');
+      renderIcons();
+    }
+
+    function closeConnectDeviceModal() {
+      document.getElementById('connect-device-modal').classList.add('hidden');
+    }
+
+    function connectFitnessDevice(deviceName, syncedSteps) {
+      if (!currentUser) return;
+      currentUser.connectedDevice = deviceName;
+      currentUser.weeklySteps = (currentUser.weeklySteps || 0) + syncedSteps;
+      const idx = users.findIndex(u => u.id === currentUser.id);
+      if (idx !== -1) users[idx] = currentUser;
+
+      saveState();
+      closeConnectDeviceModal();
+      renderInicio();
+      showToast(`Conectado a ${deviceName} (+${syncedSteps.toLocaleString('es-AR')} pasos sincronizados).`, 'success');
+    }
+
+    // --- INICIO COLABORADOR (ÚLTIMOS 2 ARTÍCULOS + PASOS + RANKING EMPRESA) ---
+    function renderInicio() {
+      if (!currentUser) return;
+
+      document.getElementById('user-weekly-steps').textContent = (currentUser.weeklySteps || 0).toLocaleString('es-AR');
+      const devBadge = document.getElementById('steps-device-badge');
+      const devName = document.getElementById('steps-device-name');
+      if (currentUser.connectedDevice) {
+        devBadge.textContent = 'Sincronizado';
+        devBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400';
+        devName.textContent = currentUser.connectedDevice;
+      } else {
+        devBadge.textContent = 'Sin vincular';
+        devBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400';
+        devName.textContent = 'Carga manual';
+      }
+
+      const visibleArticles = articles
+        .filter(a => !a.company || a.company === 'ALL' || a.company === currentUser.company)
+        .slice(0, 2);
+
+      const feed = document.getElementById('articles-feed');
+      feed.innerHTML = visibleArticles.map(art => {
+        const comments = art.comments || [];
+        const avgRating = comments.length > 0
+          ? (comments.reduce((acc, c) => acc + c.rating, 0) / comments.length).toFixed(1)
+          : '5.0';
+
+        return `
+          <article class="lovable-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#F3921F]/15 text-[#F3921F] font-bold uppercase tracking-wider">${art.tag}</span>
+              <span class="text-zinc-400 font-semibold flex items-center gap-1">
+                <i data-lucide="star" class="w-3.5 h-3.5 text-[#F3921F] fill-[#F3921F]"></i>
+                ${avgRating} (${comments.length}) • ${art.date}
+              </span>
+            </div>
+
+            <div>
+              <h3 class="font-display font-bold text-lg text-white leading-snug">${art.title}</h3>
+              <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed mt-1.5">${art.body}</p>
+              ${art.attachmentUrl ? `
+                <a href="${art.attachmentUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-3 px-3 py-1.5 rounded-lg bg-[#0A0C0E] border border-[#F3921F]/40 text-xs font-bold text-[#F3921F] hover:bg-[#161A1E]">
+                  <i data-lucide="paperclip" class="w-3.5 h-3.5"></i>
+                  <span>Ver material adjunto</span>
+                </a>
+              ` : ''}
+            </div>
+
+            <div class="pt-3 border-t border-white/[0.08] space-y-3">
+              <div class="space-y-2 max-h-32 overflow-y-auto pr-1">
+                ${comments.map(c => `
+                  <div class="p-2.5 rounded-xl bg-[#0A0C0E] border border-white/[0.06] text-xs">
+                    <div class="flex items-center justify-between">
+                      <span class="font-bold text-white">${c.author} <span class="text-[10px] font-normal text-zinc-500">(${c.company})</span></span>
+                      <span class="text-[#F3921F] font-bold text-[11px]">${'★'.repeat(c.rating)}</span>
+                    </div>
+                    <p class="text-zinc-400 mt-1">${c.text}</p>
+                  </div>
+                `).join('')}
+              </div>
+
+              <form onsubmit="handleAddArticleComment(event, '${art.id}')" class="flex flex-col sm:flex-row gap-2">
+                <select name="rating" class="px-2.5 py-2 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-xs text-[#F3921F] font-bold">
+                  <option value="5">★★★★★ (5)</option>
+                  <option value="4">★★★★☆ (4)</option>
+                  <option value="3">★★★☆☆ (3)</option>
+                  <option value="2">★★☆☆☆ (2)</option>
+                  <option value="1">★☆☆☆☆ (1)</option>
+                </select>
+                <input type="text" name="commentText" required placeholder="Dejá tu opinión sobre este artículo..." class="flex-1 px-3 py-2 rounded-xl bg-[#0A0C0E] border border-white/[0.1] text-xs text-white focus:outline-none focus:border-[#F3921F]" />
+                <button type="submit" class="px-3.5 py-2 rounded-xl af-gradient text-black font-display font-extrabold text-[11px] uppercase shrink-0">
+                  Comentar
+                </button>
+              </form>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.getElementById('inicio-company-label').textContent = currentUser.company;
+      const companyUsers = users
+        .filter(u => u.approved && u.role === 'employee' && u.company === currentUser.company)
+        .sort((a, b) => b.points - a.points || b.totalViews - a.totalViews);
+
+      const liveRanking = document.getElementById('inicio-live-ranking');
+      liveRanking.innerHTML = companyUsers.map((u, idx) => {
+        const isCurrent = u.id === currentUser.id;
+        return `
+          <div class="p-3 rounded-xl ${isCurrent ? 'bg-[#F3921F]/15 border border-[#F3921F]/40' : 'bg-[#0A0C0E] border border-white/[0.06]'} flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-6 h-6 rounded-full shrink-0 inline-flex items-center justify-center font-display font-extrabold text-[11px] ${idx === 0 ? 'af-gradient text-black' : 'bg-[#161A1E] text-zinc-300'}">
+                ${idx + 1}
+              </span>
+              <div class="truncate">
+                <p class="text-xs font-bold text-white truncate">${u.name}</p>
+                <p class="text-[10px] text-zinc-400 truncate">${u.area}</p>
+              </div>
+            </div>
+            <span class="font-display font-black text-xs text-[#F3921F] shrink-0">${u.points} pts</span>
+          </div>
+        `;
+      }).join('');
+      renderIcons();
+    }
+
+    function handleAddArticleComment(e, articleId) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const art = articles.find(a => a.id === articleId);
+      if (!art) return;
+
+      const rating = parseInt(e.target.rating.value, 10) || 5;
+      const text = e.target.commentText.value.trim();
+      if (!text) return;
+
+      if (!art.comments) art.comments = [];
+      art.comments.unshift({
+        author: currentUser.name,
+        company: currentUser.company,
+        rating,
+        text
+      });
+
+      saveState();
+      renderInicio();
+      showToast('¡Comentario y calificación publicados!', 'success');
+    }
+
+    // --- RANKING EXCLUSIVO DE LA EMPRESA DEL USUARIO ---
+    function renderRanking() {
+      if (!currentUser) return;
+      document.getElementById('ranking-company-title').textContent = currentUser.company;
+      const areaFilter = document.getElementById('ranking-area-filter').value;
+
+      let filtered = users.filter(u => u.approved && u.role === 'employee' && u.company === currentUser.company);
+      if (areaFilter !== 'ALL') {
+        filtered = filtered.filter(u => u.area === areaFilter);
+      }
+      filtered.sort((a, b) => b.points - a.points || b.totalViews - a.totalViews);
+
+      const tbody = document.getElementById('ranking-table-body');
+      tbody.innerHTML = filtered.map((u, idx) => {
+        const isCurrent = u.id === currentUser.id;
+        return `
+          <tr class="${isCurrent ? 'bg-[#F3921F]/10' : 'hover:bg-[#161A1E]'} transition-colors">
+            <td class="py-3.5 px-4">
+              <span class="w-7 h-7 rounded-full inline-flex items-center justify-center font-display font-extrabold text-xs ${idx === 0 ? 'af-gradient text-black' : 'bg-[#0A0C0E] text-zinc-300 border border-white/[0.1]'}">
+                ${idx + 1}
+              </span>
+            </td>
+            <td class="py-3.5 px-4 font-bold text-white">
+              ${u.name}
+              ${isCurrent ? '<span class="ml-1.5 text-[10px] px-2 py-0.5 rounded-full af-gradient text-black font-extrabold">VOS</span>' : ''}
+            </td>
+            <td class="py-3.5 px-4 text-zinc-300">${u.company}</td>
+            <td class="py-3.5 px-4">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#0A0C0E] border border-white/[0.08] text-[#F3921F]">${u.area}</span>
+            </td>
+            <td class="py-3.5 px-4 text-center font-semibold text-white">${u.totalViews}</td>
+            <td class="py-3.5 px-4 text-right font-display font-black text-[#F3921F]">${u.points} pts</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // --- EJERCICIOS COLABORADOR ---
+    function getCategoryBadgeStyle(category) {
+      if (category === 'Ejercicios Activos') {
+        return { dot: 'bg-emerald-400', text: 'text-emerald-400', border: 'border-emerald-500/30', label: 'Verde • Ejercicios Activos' };
+      }
+      if (category === 'Movilidad') {
+        return { dot: 'bg-amber-400', text: 'text-amber-400', border: 'border-amber-500/30', label: 'Amarillo • Movilidad' };
+      }
+      return { dot: 'bg-rose-500', text: 'text-rose-400', border: 'border-rose-500/30', label: 'Rojo • Estiramientos' };
+    }
+
+    function filterVideosByCategory(cat) {
+      selectedCategoryFilter = cat;
+      document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+        const isSelected = btn.dataset.cat === cat;
+        if (isSelected) {
+          btn.className = 'cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold af-gradient text-black flex items-center gap-2 transition-all';
+        } else {
+          const c = btn.dataset.cat;
+          let colorCls = 'text-zinc-300 border-white/[0.08]';
+          if (c === 'Ejercicios Activos') colorCls = 'text-emerald-400 border-emerald-500/30 hover:border-emerald-400';
+          if (c === 'Movilidad') colorCls = 'text-amber-400 border-amber-500/30 hover:border-amber-400';
+          if (c === 'Estiramientos') colorCls = 'text-rose-400 border-rose-500/30 hover:border-rose-400';
+          btn.className = `cat-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#111417] border ${colorCls} flex items-center gap-2 transition-all`;
+        }
+      });
+      renderVideosGrid();
+    }
+
+    function renderVideosGrid() {
+      if (!currentUser) return;
+      const grid = document.getElementById('videos-grid');
+      const enabledVideos = videos.filter(v => v.enabled && (!v.company || v.company === 'ALL' || v.company === currentUser.company));
+      const filtered = selectedCategoryFilter === 'ALL'
+        ? enabledVideos
+        : enabledVideos.filter(v => v.category === selectedCategoryFilter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full lovable-card rounded-2xl p-8 text-center text-xs text-zinc-400">No hay ejercicios habilitados para tu empresa en esta categoría.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(video => {
+        const badge = getCategoryBadgeStyle(video.category);
+        return `
+          <div class="lovable-card group rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center gap-2 text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#0A0C0E] border ${badge.border} ${badge.text}">
+                  <span class="w-2 h-2 rounded-full ${badge.dot}"></span>
+                  ${badge.label}
+                </span>
+                <span class="text-xs font-semibold text-zinc-400 flex items-center gap-1">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-[#F3921F]"></i>
+                  1 min oblig.
+                </span>
+              </div>
+
+              <h4 class="font-display font-bold text-base text-white group-hover:text-[#F3921F] transition-colors">${video.title}</h4>
+              <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">${video.desc}</p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-white/[0.08] flex items-center justify-between gap-3">
+              <span class="text-[11px] text-zinc-400"><strong class="text-white">${video.totalViews}</strong> visitas</span>
+              <div class="flex items-center gap-2">
+                <button onclick="openQrDownloadModal('${video.id}')" title="Ver QR" class="p-2.5 rounded-xl bg-[#0A0C0E] hover:bg-[#161A1E] border border-white/[0.08] text-zinc-300 hover:text-[#F3921F]">
+                  <i data-lucide="qr-code" class="w-4 h-4"></i>
+                </button>
+                <button onclick="startSimpleQrVideo('${video.id}')" class="px-4 py-2.5 rounded-xl af-gradient af-gradient-hover text-black font-display font-extrabold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-all">
+                  <i data-lucide="play" class="w-3.5 h-3.5 fill-black"></i>
+                  <span>VER VIDEO</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      renderIcons();
+    }
+
+    // --- REPRODUCTOR SIMPLIFICADO (1 MINUTO OBLIGATORIO + VOTACIÓN DIRECTA) ---
+    function startSimpleQrVideo(videoId) {
+      const video = videos.find(v => v.id === videoId);
+      if (!video) return;
+
+      activeVideoId = video.id;
+      elapsedSeconds = 0;
+      isVideoCompleted = false;
+      selectedQuickVoteScore = null;
+
+      const wrapper = document.getElementById('active-video-wrapper');
+      wrapper.classList.remove('hidden');
+
+      document.getElementById('player-video-title').textContent = video.title;
+      document.getElementById('player-video-desc').textContent = video.desc;
+      document.getElementById('player-video-category').textContent = video.category;
+
+      document.getElementById('player-vote-box').classList.add('hidden');
+      document.getElementById('player-lock-notice').classList.remove('hidden');
+
+      const btn = document.getElementById('complete-video-btn');
+      btn.disabled = true;
+      btn.className = 'w-full py-3.5 px-4 rounded-xl bg-[#161A1E] text-zinc-500 border border-white/[0.08] font-display font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-not-allowed';
+      btn.innerHTML = `<i data-lucide="lock" class="w-4 h-4"></i><span id="complete-video-btn-text">ESPERÁ 01:00 PARA VOTAR</span>`;
+
+      if (video.videoType === 'gdrive' && video.driveId) {
+        document.getElementById('video-iframe').src = `https://drive.google.com/file/d/${video.driveId}/preview`;
+      } else {
+        document.getElementById('video-iframe').src = `https://www.youtube.com/embed/${video.youtubeId}?autoplay=1&rel=0`;
+      }
+
+      clearInterval(timerInterval);
+      updateSimpleTimerUI();
+      timerInterval = setInterval(() => {
+        if (elapsedSeconds < REQUIRED_SECONDS) {
+          elapsedSeconds++;
+          updateSimpleTimerUI();
+          if (elapsedSeconds >= REQUIRED_SECONDS) {
+            unlockQuickVote();
+          }
+        }
+      }, 1000);
+
+      wrapper.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      renderIcons();
+    }
+
+    function formatMMSS(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateSimpleTimerUI() {
+      document.getElementById('player-timer-display').textContent = formatMMSS(elapsedSeconds);
+      const pct = Math.min(100, Math.round((elapsedSeconds / REQUIRED_SECONDS) * 100));
+      document.getElementById('player-progress-bar').style.width = `${pct}%`;
+
+      const rem = Math.max(0, REQUIRED_SECONDS - elapsedSeconds);
+      const btnText = document.getElementById('complete-video-btn-text');
+      const remText = document.getElementById('player-remaining-text');
+      if (btnText && !isVideoCompleted) btnText.textContent = `ESPERÁ ${formatMMSS(rem)} PARA VOTAR`;
+      if (remText && !isVideoCompleted) remText.textContent = formatMMSS(rem);
+    }
+
+    function unlockQuickVote() {
+      if (isVideoCompleted) return;
+      isVideoCompleted = true;
+      clearInterval(timerInterval);
+
+      document.getElementById('player-lock-notice').classList.add('hidden');
+      document.getElementById('player-vote-box').classList.remove('hidden');
+
+      document.querySelectorAll('.quick-vote-btn').forEach(b => {
+        b.className = 'quick-vote-btn py-2 rounded-lg bg-[#0A0C0E] border border-white/[0.08] text-xs font-display font-black text-white hover:border-[#F3921F]';
+      });
+
+      const btn = document.getElementById('complete-video-btn');
+      btn.disabled = true;
+      btn.className = 'w-full py-3.5 px-4 rounded-xl bg-[#161A1E] text-zinc-400 border border-[#F3921F]/40 font-display font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-not-allowed';
+      btn.innerHTML = `<span>ELEGÍ TU PUNTUACIÓN (1 A 5)</span>`;
+      showToast('¡1 minuto completado! Votá del 1 al 5 para sumar tus +10 puntos.', 'success');
+    }
+
+    function selectQuickVote(score) {
+      selectedQuickVoteScore = score;
+      document.querySelectorAll('.quick-vote-btn').forEach((b, i) => {
+        b.className = (i + 1) === score
+          ? 'quick-vote-btn py-2 rounded-lg af-gradient text-black font-display font-black text-xs scale-105 transition-all'
+          : 'quick-vote-btn py-2 rounded-lg bg-[#0A0C0E] border border-white/[0.08] text-xs font-display font-black text-zinc-400 opacity-70';
+      });
+
+      const btn = document.getElementById('complete-video-btn');
+      btn.disabled = false;
+      btn.className = 'w-full py-3.5 px-4 rounded-xl af-gradient af-gradient-hover text-black font-display font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#F3921F]/25 transition-all cursor-pointer';
+      btn.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>CONFIRMAR VOTO (${score}/5) Y SUMAR +10 PTS</span>`;
+      renderIcons();
+    }
+
+    function fastForwardDemoVideo() {
+      if (!activeVideoId) return;
+      elapsedSeconds = REQUIRED_SECONDS;
+      updateSimpleTimerUI();
+      unlockQuickVote();
+    }
+
+    function finalizeSimplePause() {
+      if (!activeVideoId || !isVideoCompleted || !selectedQuickVoteScore || !currentUser) return;
+      const video = videos.find(v => v.id === activeVideoId);
+      if (!video) return;
+
+      currentUser.points += 10;
+      currentUser.totalViews += 1;
+      const uIdx = users.findIndex(u => u.id === currentUser.id);
+      if (uIdx !== -1) users[uIdx] = currentUser;
+
+      video.totalViews += 1;
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+      checkins.unshift({
+        userId: currentUser.id,
+        userName: currentUser.name,
+        company: currentUser.company,
+        area: currentUser.area,
+        videoId: video.id,
+        videoTitle: video.title,
+        category: video.category,
+        rating: selectedQuickVoteScore,
+        date: `Hoy, ${timeStr} hs`
+      });
+
+      saveState();
+      closeVideoPlayer();
+      renderInicio();
+      renderRanking();
+      renderVideosGrid();
+      renderProfileHistory();
+      showToast(`¡Pausa registrada! +10 puntos sumados al ranking de ${currentUser.company}.`, 'success');
+    }
+
+    function closeVideoPlayer() {
+      activeVideoId = null;
+      isVideoCompleted = false;
+      clearInterval(timerInterval);
+      document.getElementById('video-iframe').src = '';
+      document.getElementById('active-video-wrapper').classList.add('hidden');
+    }
+
+    // --- PERFIL COLABORADOR ---
+    function renderProfileHistory() {
+      if (!currentUser) return;
+      const companyUsers = users
+        .filter(u => u.approved && u.role === 'employee' && u.company === currentUser.company)
+        .sort((a, b) => b.points - a.points || b.totalViews - a.totalViews);
+      const rankPos = companyUsers.findIndex(u => u.id === currentUser.id) + 1;
+
+      document.getElementById('profile-kpi-points').textContent = `${currentUser.points} pts`;
+      document.getElementById('profile-kpi-rank').textContent = rankPos > 0
+        ? `Posición #${rankPos} de ${companyUsers.length} en ${currentUser.company}`
+        : currentUser.company;
+      document.getElementById('profile-kpi-actions').textContent = currentUser.totalViews;
+      document.getElementById('profile-kpi-company').textContent = currentUser.company;
+      document.getElementById('profile-kpi-area').textContent = currentUser.area;
+
+      const userHistory = checkins.filter(c => c.userId === currentUser.id).slice(0, 3);
+      const container = document.getElementById('profile-last-3-videos');
+
+      if (userHistory.length === 0) {
+        container.innerHTML = `<p class="text-xs text-zinc-500 col-span-3">Aún no completaste pausas activas. ¡Escaneá un QR o iniciá un ejercicio!</p>`;
+        return;
+      }
+
+      container.innerHTML = userHistory.map((item, i) => `
+        <div class="p-4 rounded-xl bg-[#0A0C0E] border border-white/[0.08] flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center justify-between text-[10px] mb-1.5">
+              <span class="font-display font-bold uppercase tracking-wider text-[#F3921F]">#${i + 1} Reciente</span>
+              <span class="text-zinc-500">${item.date}</span>
+            </div>
+            <h4 class="font-display font-bold text-sm text-white leading-snug">${item.videoTitle}</h4>
+          </div>
+          <div class="pt-2.5 border-t border-white/[0.06] flex items-center justify-between text-[11px]">
+            <span class="text-zinc-400">Voto: <strong class="text-white">${item.rating}/5 ★</strong></span>
+            <span class="font-display font-extrabold text-emerald-400">+10 pts</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // --- PANEL ADMINISTRADOR (5 PESTAÑAS EXCLUSIVAS) ---
+    function renderAdminDashboard() {
+      if (!currentUser || currentUser.role !== 'admin') return;
+
+      const employees = users.filter(u => u.role === 'employee');
+      const approvedEmployees = employees.filter(u => u.approved);
+      const pendingEmployees = employees.filter(u => !u.approved);
+
+      document.getElementById('admin-kpi-users').textContent = approvedEmployees.length;
+      document.getElementById('admin-kpi-pauses').textContent = approvedEmployees.reduce((acc, u) => acc + u.totalViews, 0);
+      document.getElementById('admin-kpi-views').textContent = videos.reduce((acc, v) => acc + v.totalViews, 0);
+
+      const ratedCheckins = checkins.filter(c => c.rating);
+      const avg = ratedCheckins.length > 0
+        ? (ratedCheckins.reduce((acc, c) => acc + c.rating, 0) / ratedCheckins.length).toFixed(1)
+        : '4.9';
+      document.getElementById('admin-kpi-rating').textContent = `${avg} / 5`;
+
+      // Tabla RR.HH. filtrada por empresa
+      const selectedComp = document.getElementById('admin-company-select').value;
+      const rrhhFiltered = selectedComp === 'ALL'
+        ? approvedEmployees
+        : approvedEmployees.filter(u => u.company === selectedComp);
+      rrhhFiltered.sort((a, b) => b.points - a.points);
+
+      document.getElementById('admin-rrhh-table-body').innerHTML = rrhhFiltered.map(u => `
+        <tr class="hover:bg-[#161A1E]">
+          <td class="py-3 px-4 font-bold text-white">${u.name}</td>
+          <td class="py-3 px-4 text-zinc-400">${u.email}</td>
+          <td class="py-3 px-4 text-zinc-300">${u.company}</td>
+          <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full bg-[#0A0C0E] border border-white/[0.08] text-[#F3921F] font-semibold">${u.area}</span></td>
+          <td class="py-3 px-4 text-center text-white font-semibold">${u.totalViews}</td>
+          <td class="py-3 px-4 text-right font-display font-black text-[#F3921F]">${u.points} pts</td>
+        </tr>
+      `).join('');
+
+      // Videos segmentados por 3 colores
+      const colorGroups = [
+        { category: 'Ejercicios Activos', title: '🟢 Verde — Ejercicios Activos', border: 'border-emerald-500/30', text: 'text-emerald-400' },
+        { category: 'Movilidad', title: '🟡 Amarillo — Movilidad', border: 'border-amber-500/30', text: 'text-amber-400' },
+        { category: 'Estiramientos', title: '🔴 Rojo — Estiramientos', border: 'border-rose-500/30', text: 'text-rose-400' }
+      ];
+
+      const coloredContainer = document.getElementById('admin-colored-videos-container');
+      if (coloredContainer) {
+        coloredContainer.innerHTML = colorGroups.map(grp => {
+          const groupVideos = videos.filter(v => v.category === grp.category);
+          return `
+            <div class="lovable-card rounded-2xl p-5 sm:p-6 space-y-3 border ${grp.border}">
+              <div class="flex items-center justify-between">
+                <h4 class="font-display font-bold text-base uppercase tracking-tight ${grp.text}">${grp.title}</h4>
+                <span class="text-xs text-zinc-400">${groupVideos.length} videos</span>
+              </div>
+              <div class="space-y-2.5">
+                ${groupVideos.map(v => `
+                  <div class="p-3.5 rounded-xl bg-[#0A0C0E] border border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${v.enabled ? 'bg-emerald-500/15 text-emerald-400' : 'bg-zinc-800 text-zinc-400'}">
+                          ${v.enabled ? '● Visible' : '○ Oculto'}
+                        </span>
+                        <span class="text-[11px] text-zinc-400">Empresa: <strong class="text-white">${v.company === 'ALL' ? 'Todas' : v.company}</strong> • ${v.totalViews} visitas</span>
+                      </div>
+                      <h5 class="font-display font-bold text-sm text-white">${v.title}</h5>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                      <select onchange="updateVideoTargetCompany('${v.id}', this.value)" class="px-2.5 py-2 rounded-xl bg-[#111417] border border-white/[0.1] text-[11px] font-semibold text-white">
+                        <option value="ALL" ${v.company === 'ALL' ? 'selected' : ''}>Todas</option>
+                        <option value="Universidad Siglo 21" ${v.company === 'Universidad Siglo 21' ? 'selected' : ''}>Siglo 21</option>
+                        <option value="Santex" ${v.company === 'Santex' ? 'selected' : ''}>Santex</option>
+                        <option value="Grupo Proaco" ${v.company === 'Grupo Proaco' ? 'selected' : ''}>Grupo Proaco</option>
+                        <option value="Dayco" ${v.company === 'Dayco' ? 'selected' : ''}>Dayco</option>
+                      </select>
+                      <button onclick="openQrDownloadModal('${v.id}')" class="px-3 py-2 rounded-xl bg-[#111417] hover:bg-[#161A1E] border border-white/[0.12] text-xs font-bold text-[#F3921F] flex items-center gap-1.5">
+                        <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+                        <span>QR Flyer</span>
+                      </button>
+                      <button onclick="toggleVideoEnabled('${v.id}')" class="px-3.5 py-2 rounded-xl font-display font-extrabold text-[11px] uppercase ${v.enabled ? 'bg-zinc-800 text-zinc-300' : 'af-gradient text-black'}">
+                        ${v.enabled ? 'Ocultar' : 'Activar'}
+                      </button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Lista de Artículos Cargados
+      const articlesList = document.getElementById('admin-articles-list');
+      if (articlesList) {
+        articlesList.innerHTML = articles.map(art => `
+          <div class="p-4 rounded-xl bg-[#0A0C0E] border border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 text-[10px]">
+                <span class="px-2 py-0.5 rounded-full bg-[#F3921F]/15 text-[#F3921F] font-bold uppercase">${art.tag}</span>
+                <span class="text-zinc-400">Empresa: <strong class="text-white">${art.company === 'ALL' ? 'Todas' : art.company}</strong></span>
+              </div>
+              <h5 class="font-display font-bold text-sm text-white">${art.title}</h5>
+              <p class="text-xs text-zinc-400">${art.body}</p>
+            </div>
+            <button onclick="deleteArticle('${art.id}')" class="px-3 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 text-xs font-bold shrink-0">
+              Eliminar
+            </button>
+          </div>
+        `).join('');
+      }
+
+      // Seguimiento de Ejercicios por Empresa
+      const roadmapContainer = document.getElementById('admin-roadmap-container');
+      if (roadmapContainer) {
+        const companyNames = ['Universidad Siglo 21', 'Santex', 'Grupo Proaco', 'Dayco'];
+        roadmapContainer.innerHTML = companyNames.map(compName => {
+          const compVideos = videos.filter(v => v.enabled && (v.company === 'ALL' || v.company === compName));
+          const compUsers = approvedEmployees.filter(u => u.company === compName);
+          const compPauses = compUsers.reduce((acc, u) => acc + u.totalViews, 0);
+
+          return `
+            <div class="lovable-card rounded-2xl p-5 space-y-4">
+              <div class="flex items-center justify-between border-b border-white/[0.08] pb-3">
+                <div>
+                  <h4 class="font-display font-bold text-base text-white uppercase">${compName}</h4>
+                  <p class="text-[11px] text-zinc-400">${compUsers.length} colaboradores • ${compPauses} pausas realizadas</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-[#F3921F]/15 text-[#F3921F] text-[10px] font-bold uppercase">${compVideos.length} Activos</span>
+              </div>
+              <div class="space-y-2.5">
+                ${compVideos.map((v, idx) => {
+                  const badge = getCategoryBadgeStyle(v.category);
+                  return `
+                    <div class="p-3 rounded-xl bg-[#0A0C0E] border border-white/[0.06] flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-5 h-5 rounded-full bg-[#161A1E] border border-white/[0.1] text-[10px] font-display font-bold text-white flex items-center justify-center shrink-0">${idx + 1}</span>
+                        <div class="truncate">
+                          <p class="text-xs font-bold text-white truncate">${v.title}</p>
+                          <p class="text-[10px] ${badge.text}">${badge.label}</p>
+                        </div>
+                      </div>
+                      <span class="text-[11px] font-bold text-zinc-300 shrink-0">${v.totalViews} visitas</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Usuarios Pidiendo Acceso y Aprobados
+      const pendingList = document.getElementById('admin-pending-users-list');
+      if (pendingEmployees.length === 0) {
+        pendingList.innerHTML = `<p class="text-xs text-zinc-500">No hay solicitudes pendientes en este momento.</p>`;
+      } else {
+        pendingList.innerHTML = pendingEmployees.map(u => `
+          <div class="p-3.5 rounded-xl bg-[#0A0C0E] border border-[#F3921F]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold text-white">${u.name} <span class="text-zinc-400 font-normal">(${u.email})</span></p>
+              <p class="text-[11px] text-[#F3921F] font-semibold mt-0.5">${u.company} • ${u.area}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="approveUserSubscription('${u.id}')" class="px-3.5 py-2 rounded-xl af-gradient text-black font-display font-extrabold text-[11px] uppercase">Aprobar Acceso</button>
+              <button onclick="rejectUserSubscription('${u.id}')" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-rose-500/20 text-zinc-300 hover:text-rose-400 text-[11px] font-bold">Rechazar</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('admin-approved-users-list').innerHTML = approvedEmployees.map(u => `
+        <div class="p-3 rounded-xl bg-[#0A0C0E] border border-white/[0.06] flex items-center justify-between gap-2 text-xs">
+          <div>
+            <span class="font-bold text-white">${u.name}</span>
+            <span class="text-zinc-400 ml-1">(${u.email})</span>
+            <span class="ml-2 px-2 py-0.5 rounded-full bg-[#161A1E] text-[#F3921F] text-[10px] font-semibold">${u.company} • ${u.area}</span>
+          </div>
+          <button onclick="revokeUserAccess('${u.id}')" class="text-[11px] text-rose-400 hover:underline font-semibold">Desactivar</button>
+        </div>
+      `).join('');
+
+      renderIcons();
+    }
+
+    function approveUserSubscription(userId) {
+      const u = users.find(x => x.id === userId);
+      if (!u) return;
+      u.approved = true;
+      saveState();
+      updateActiveUserUI();
+      renderAdminDashboard();
+      showToast(`Acceso habilitado para ${u.name} (${u.company}).`, 'success');
+    }
+
+    function rejectUserSubscription(userId) {
+      users = users.filter(x => x.id !== userId);
+      saveState();
+      updateActiveUserUI();
+      renderAdminDashboard();
+      showToast('Solicitud eliminada.', 'info');
+    }
+
+    function revokeUserAccess(userId) {
+      const u = users.find(x => x.id === userId);
+      if (!u) return;
+      u.approved = false;
+      saveState();
+      updateActiveUserUI();
+      renderAdminDashboard();
+      showToast(`Acceso desactivado para ${u.name}.`, 'info');
+    }
+
+    function updateVideoTargetCompany(videoId, newCompany) {
+      const v = videos.find(x => x.id === videoId);
+      if (!v) return;
+      v.company = newCompany;
+      saveState();
+      renderAdminDashboard();
+      showToast(`Empresa actualizada para "${v.title}".`, 'success');
+    }
+
+    function toggleVideoEnabled(videoId) {
+      const v = videos.find(x => x.id === videoId);
+      if (!v) return;
+      v.enabled = !v.enabled;
+      saveState();
+      renderAdminDashboard();
+      showToast(v.enabled ? `Ejercicio "${v.title}" activado.` : `Ejercicio "${v.title}" oculto.`, 'info');
+    }
+
+    function parseVideoSource(url) {
+      const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (driveMatch && driveMatch[1]) {
+        return { videoType: 'gdrive', driveId: driveMatch[1], youtubeId: '' };
+      }
+      const ytMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+      return { videoType: 'youtube', driveId: '', youtubeId: (ytMatch && ytMatch[1]) ? ytMatch[1] : 'inpok4MKVLM' };
+    }
+
+    function handleAddVideo(e) {
+      e.preventDefault();
+      const title = document.getElementById('new-video-title').value.trim();
+      const category = document.getElementById('new-video-category').value;
+      const company = document.getElementById('new-video-company').value;
+      const rawUrl = document.getElementById('new-video-url').value.trim();
+      const desc = document.getElementById('new-video-desc').value.trim();
+      const source = parseVideoSource(rawUrl);
+
+      const slugId = title.toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)/g, '') + '-' + Date.now().toString().slice(-4);
+
+      videos.unshift({
+        id: slugId,
+        title,
+        category,
+        company,
+        duration: 1,
+        desc,
+        ...source,
+        enabled: true,
+        totalViews: 0
+      });
+
+      saveState();
+      e.target.reset();
+      renderAdminDashboard();
+      openQrDownloadModal(slugId);
+      showToast('¡Ejercicio creado con su código QR único listo para flyer!', 'success');
+    }
+
+    function handleAddArticle(e) {
+      e.preventDefault();
+      const title = document.getElementById('new-article-title').value.trim();
+      const company = document.getElementById('new-article-company').value;
+      const attachmentUrl = document.getElementById('new-article-attachment').value.trim();
+      const tag = document.getElementById('new-article-tag').value.trim();
+      const body = document.getElementById('new-article-body').value.trim();
+
+      articles.unshift({
+        id: 'art-' + Date.now(),
+        tag,
+        date: 'Publicado recién',
+        company,
+        attachmentUrl,
+        title,
+        body,
+        comments: []
+      });
+
+      saveState();
+      e.target.reset();
+      renderAdminDashboard();
+      showToast('¡Artículo publicado para los colaboradores!', 'success');
+    }
+
+    function deleteArticle(articleId) {
+      articles = articles.filter(a => a.id !== articleId);
+      saveState();
+      renderAdminDashboard();
+      showToast('Artículo eliminado.', 'info');
+    }
+
+    // --- EXPORTAR CSV Y GOOGLE DRIVE ---
+    function exportDashboardCsv(companyFilter = 'ALL') {
+      const targetUsers = users.filter(u => u.approved && u.role === 'employee' && (companyFilter === 'ALL' || u.company === companyFilter));
+      const rows = [
+        ['Colaborador', 'Correo', 'Empresa', 'Categoria/Area', 'Pausas_Realizadas', 'Puntos_Ranking'],
+        ...targetUsers.map(u => [u.name, u.email, u.company, u.area, u.totalViews, u.points])
+      ];
+
+      const csvContent = '\uFEFF' + rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `Dashboard-AptitudFit-${companyFilter === 'ALL' ? 'General' : companyFilter.replace(/\s+/g, '-')}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Reporte CSV descargado (listo para importar en Google Drive / Sheets).', 'success');
+    }
+
+    function exportSelectedCompanyCsv() {
+      const selected = document.getElementById('admin-company-select').value;
+      exportDashboardCsv(selected);
+    }
+
+    function openDriveLinkModal() {
+      document.getElementById('drive-link-modal').classList.remove('hidden');
+      renderIcons();
+    }
+
+    function closeDriveLinkModal() {
+      document.getElementById('drive-link-modal').classList.add('hidden');
+    }
+
+    function saveDriveFolderLink(e) {
+      e.preventDefault();
+      const url = document.getElementById('drive-folder-url').value.trim();
+      localStorage.setItem(STORAGE_KEYS.DRIVE_LINK, url);
+      closeDriveLinkModal();
+      showToast('Enlace de Google Drive vinculado correctamente.', 'success');
+    }
+
+    function openLinkedDrive() {
+      const saved = localStorage.getItem(STORAGE_KEYS.DRIVE_LINK) || 'https://drive.google.com';
+      window.open(saved, '_blank', 'noopener,noreferrer');
+    }
+
+    // --- ESCÁNER Y GENERADOR DE QR FLYER ---
+    function openQrScannerModal() {
+      if (!currentUser) return;
+      const enabledVideos = videos.filter(v => v.enabled && (!v.company || v.company === 'ALL' || v.company === currentUser.company));
+      const container = document.getElementById('scanner-flyer-options');
+      container.innerHTML = enabledVideos.map(v => `
+        <button onclick="simulateQrScan('${v.id}')" class="w-full p-3.5 rounded-xl bg-[#0A0C0E] hover:bg-[#161A1E] border border-white/[0.08] hover:border-[#F3921F] flex items-center justify-between text-left transition-all group">
+          <div class="pr-2">
+            <p class="text-xs font-bold text-white group-hover:text-[#F3921F] transition-colors">${v.title}</p>
+            <p class="text-[11px] text-zinc-400 mt-0.5">${v.category} • 1 min obligatorio</p>
+          </div>
+          <span class="shrink-0 px-3 py-1.5 rounded-lg af-gradient text-black font-display font-extrabold text-[11px] uppercase">Escanear</span>
+        </button>
+      `).join('');
+
+      document.getElementById('qr-scanner-modal').classList.remove('hidden');
+      renderIcons();
+    }
+
+    function closeQrScannerModal() {
+      document.getElementById('qr-scanner-modal').classList.add('hidden');
+    }
+
+    function simulateQrScan(videoId) {
+      closeQrScannerModal();
+      startSimpleQrVideo(videoId);
+    }
+
+    function openQrDownloadModal(videoId) {
+      const video = videos.find(v => v.id === videoId);
+      if (!video) return;
+
+      const baseUrl = window.location.href.split('?')[0];
+      const fullUrl = `${baseUrl}?video=${video.id}`;
+      currentModalQrUrl = fullUrl;
+      currentModalQrTitle = video.title;
+
+      document.getElementById('qr-modal-title').textContent = video.title;
+      document.getElementById('qr-modal-category').textContent = `${video.category} • ${video.company === 'ALL' ? 'Todas las empresas' : video.company}`;
+      document.getElementById('qr-modal-url').textContent = fullUrl;
+
+      const qrContainer = document.getElementById('qrcode-container');
+      qrContainer.innerHTML = '';
+
+      if (typeof window.QRCode !== 'undefined') {
+        new QRCode(qrContainer, {
+          text: fullUrl,
+          width: 185,
+          height: 185,
+          colorDark: '#000000',
+          colorLight: '#FFFFFF',
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      }
+
+      document.getElementById('qr-download-modal').classList.remove('hidden');
+      renderIcons();
+    }
+
+    function closeQrDownloadModal() {
+      document.getElementById('qr-download-modal').classList.add('hidden');
+    }
+
+    function copyQrLink() {
+      const tempInput = document.createElement('input');
+      tempInput.value = currentModalQrUrl;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Enlace del QR copiado al portapapeles.', 'success');
+    }
+
+    function downloadQrPng() {
+      const canvas = document.querySelector('#qrcode-container canvas');
+      const img = document.querySelector('#qrcode-container img');
+      const dataUrl = canvas ? canvas.toDataURL('image/png') : (img ? img.src : '');
+      if (!dataUrl) return;
+
+      const link = document.createElement('a');
+      link.download = `QR-Flyer-AptitudFit-${currentModalQrTitle.replace(/\s+/g, '-')}.png`;
+      link.href = dataUrl;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('QR exportado en PNG listo para imprimir en flyer.', 'success');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const borderStyle = type === 'success' ? 'border-[#F3921F]' : 'border-white/[0.12]';
+      const iconName = type === 'success' ? 'check-circle-2' : 'info';
+
+      toast.className = `pointer-events-auto bg-[#111417] border ${borderStyle} text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-xs font-medium transition-all duration-300`;
+      toast.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4 text-[#F3921F] shrink-0"></i><span>${message}</span>`;
+
+      container.appendChild(toast);
+      renderIcons();
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+    window.addEventListener('load', renderIcons);
+  </script>
+</body>
+</html>
