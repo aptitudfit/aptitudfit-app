@@ -494,7 +494,7 @@
           <button type="button" onclick="switchAdminTab('seguimiento')" data-admintab="seguimiento" class="admin-top-btn px-3 py-2 rounded-lg text-[11px] font-display font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-all">
             Seguimientos de ejercicios
           </button>
-          <button type="button" onclick="switchAdminTab('usuarios')" data-admintab="usuarios" class="admin-top-btn px-3 py-2 rounded-lg text-[11px] font-display font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-all flex items-center gap-1.5">
+          <button type="button" onclick="switchAdminTab('usuarios')" data-admintab="usuarios" class="admin-top-btn px-3 py-2 rounded-lg text-[11px] font-display font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-all inline-flex items-center gap-1.5">
             <span>Usuarios pidiendo acceso</span>
             <span id="pending-users-badge" class="px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black">1</span>
           </button>
@@ -525,7 +525,10 @@
           <button type="button" onclick="switchAdminTab('videos'); toggleNavDrawer(false);" class="p-3 rounded-xl bg-[#0A0C0E] border border-white/[0.08] text-left font-display font-bold text-xs text-white uppercase">2. Ejercicios para cargar</button>
           <button type="button" onclick="switchAdminTab('articulos'); toggleNavDrawer(false);" class="p-3 rounded-xl bg-[#0A0C0E] border border-white/[0.08] text-left font-display font-bold text-xs text-white uppercase">3. Artículos</button>
           <button type="button" onclick="switchAdminTab('seguimiento'); toggleNavDrawer(false);" class="p-3 rounded-xl bg-[#0A0C0E] border border-white/[0.08] text-left font-display font-bold text-xs text-white uppercase">4. Seguimientos de ejercicios</button>
-          <button type="button" onclick="switchAdminTab('usuarios'); toggleNavDrawer(false);" class="p-3 rounded-xl bg-[#0A0C0E] border border-white/[0.08] text-left font-display font-bold text-xs text-white uppercase">5. Usuarios pidiendo acceso</button>
+          <button type="button" onclick="switchAdminTab('usuarios'); toggleNavDrawer(false);" class="p-3 rounded-xl bg-[#0A0C0E] border border-white/[0.08] text-left font-display font-bold text-xs text-white uppercase flex items-center justify-between">
+            <span>5. Usuarios pidiendo acceso</span>
+            <span id="mobile-pending-users-badge" class="px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black">1</span>
+          </button>
         </div>
       </div>
     </header>
@@ -1675,10 +1678,10 @@
     }
 
     function configureEmployeeShell() {
-      document.getElementById('employee-desktop-nav').classList.remove('hidden');
-      document.getElementById('employee-desktop-nav').classList.add('lg:flex');
-      document.getElementById('admin-desktop-nav').classList.add('hidden');
-      document.getElementById('admin-desktop-nav').classList.remove('lg:flex');
+      const empNav = document.getElementById('employee-desktop-nav');
+      const admNav = document.getElementById('admin-desktop-nav');
+      empNav.className = 'hidden lg:flex items-center gap-1 bg-[#111417] p-1 rounded-xl border border-white/[0.08]';
+      admNav.className = 'hidden items-center gap-1 bg-[#111417] p-1 rounded-xl border border-white/[0.08]';
 
       document.getElementById('header-qr-btn').classList.remove('hidden');
       document.getElementById('employee-mobile-drawer').classList.remove('hidden');
@@ -1691,10 +1694,10 @@
 
     function configureAdminShell() {
       closeVideoPlayer();
-      document.getElementById('employee-desktop-nav').classList.add('hidden');
-      document.getElementById('employee-desktop-nav').classList.remove('lg:flex');
-      document.getElementById('admin-desktop-nav').classList.remove('hidden');
-      document.getElementById('admin-desktop-nav').classList.add('lg:flex');
+      const empNav = document.getElementById('employee-desktop-nav');
+      const admNav = document.getElementById('admin-desktop-nav');
+      empNav.className = 'hidden items-center gap-1 bg-[#111417] p-1 rounded-xl border border-white/[0.08]';
+      admNav.className = 'hidden lg:flex items-center gap-1 bg-[#111417] p-1 rounded-xl border border-white/[0.08]';
 
       document.getElementById('header-qr-btn').classList.add('hidden');
       document.getElementById('employee-mobile-drawer').classList.add('hidden');
@@ -1746,9 +1749,14 @@
       const roleBadge = document.getElementById('active-user-role-badge');
       const pendingCount = users.filter(u => !u.approved).length;
       const pendingBadge = document.getElementById('pending-users-badge');
+      const mobilePendingBadge = document.getElementById('mobile-pending-users-badge');
       if (pendingBadge) {
         pendingBadge.textContent = pendingCount;
         pendingBadge.classList.toggle('hidden', pendingCount === 0);
+      }
+      if (mobilePendingBadge) {
+        mobilePendingBadge.textContent = pendingCount;
+        mobilePendingBadge.classList.toggle('hidden', pendingCount === 0);
       }
 
       if (currentUser.role === 'admin') {
@@ -1812,7 +1820,7 @@
 
       document.querySelectorAll('.admin-top-btn').forEach(btn => {
         const isTarget = btn.dataset.admintab === tabName;
-        const extraFlex = btn.dataset.admintab === 'usuarios' ? 'flex items-center gap-1.5' : '';
+        const extraFlex = btn.dataset.admintab === 'usuarios' ? 'inline-flex items-center gap-1.5' : '';
         btn.className = isTarget
           ? `admin-top-btn px-3 py-2 rounded-lg text-[11px] font-display font-bold uppercase tracking-wider af-gradient text-black transition-all ${extraFlex}`
           : `admin-top-btn px-3 py-2 rounded-lg text-[11px] font-display font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-all ${extraFlex}`;
