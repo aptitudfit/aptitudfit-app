@@ -2,8 +2,17 @@
 <html lang="es" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aptitud Fit | Bienestar Corporativo, Pausas Activas QR & Outdoor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Aptitud Fit | Pausas Activas QR & Bienestar Corporativo</title>
+
+  <!-- Configuración PWA Instalable para Android & iPhone (iOS) -->
+  <meta name="theme-color" content="#0A0C0E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Aptitud Fit" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link id="pwa-manifest-link" rel="manifest" />
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" />
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -136,6 +145,66 @@
   <!-- CONTENEDOR DE NOTIFICACIONES FLOTANTES (TOASTS) -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
 
+  <!-- BANNER INTELIGENTE DE INSTALACIÓN MÓVIL (ANDROID & IPHONE) -->
+  <div id="pwa-install-banner" class="hidden fixed bottom-3 left-3 right-3 sm:left-auto sm:right-5 sm:max-w-sm z-40 bg-[#111417]/95 backdrop-blur-md border-2 border-[#F3921F] rounded-2xl p-4 shadow-2xl">
+    <div class="flex items-start justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-[#0A0C0E] border border-white/[0.1] flex items-center justify-center shrink-0">
+          <svg class="w-8 h-6" viewBox="-4 -4 128 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="68,6 116,6 116,22 77,22" fill="#F3921F"/>
+            <polygon points="82,36 111,36 104,52 90,52" fill="#F15A24"/>
+            <polygon points="56,6 94,86 78,86 55,36 39,66 23,66" fill="#FFFFFF"/>
+            <polygon points="18,74 52,74 44,86 11,86" fill="#F3921F"/>
+          </svg>
+        </div>
+        <div>
+          <p class="font-display font-extrabold text-xs text-white uppercase tracking-wide">Instalar App Aptitud Fit</p>
+          <p class="text-[11px] text-zinc-400 leading-snug mt-0.5">Agregala a tu pantalla de inicio en iPhone o Android para entrar en 1 toque.</p>
+        </div>
+      </div>
+      <button onclick="dismissPwaBanner()" class="p-1 text-zinc-500 hover:text-white">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <div class="mt-3 flex items-center gap-2">
+      <button onclick="triggerPwaInstall()" class="flex-1 py-2.5 px-3 rounded-xl af-gradient af-gradient-hover text-black font-display font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5">
+        <i data-lucide="smartphone" class="w-4 h-4"></i>
+        <span>Instalar en mi Celular</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL INSTRUCCIONES INSTALACIÓN IPHONE (SAFARI) / ANDROID -->
+  <div id="pwa-ios-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-[#111417] border border-white/[0.12] rounded-2xl overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between">
+        <span class="font-display font-bold text-xs text-[#F3921F] uppercase tracking-wider">Instalar App en tu Celular</span>
+        <button onclick="document.getElementById('pwa-ios-modal').classList.add('hidden')" class="p-1.5 rounded-xl bg-[#161A1E] text-zinc-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-xs text-zinc-300">
+        <div class="p-3.5 rounded-xl bg-[#0A0C0E] border border-white/[0.08] space-y-2">
+          <p class="font-display font-bold text-white uppercase text-[11px] flex items-center gap-2">
+            <i data-lucide="apple" class="w-4 h-4 text-[#F3921F]"></i> En iPhone (Safari):
+          </p>
+          <p class="leading-relaxed text-zinc-400">1. Tocá el botón <strong class="text-white">Compartir</strong> (cuadrado con flecha hacia arriba abajo en Safari).</p>
+          <p class="leading-relaxed text-zinc-400">2. Deslizá y elegí <strong class="text-white">"Agregar a pantalla de inicio"</strong>.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#0A0C0E] border border-white/[0.08] space-y-2">
+          <p class="font-display font-bold text-white uppercase text-[11px] flex items-center gap-2">
+            <i data-lucide="smartphone" class="w-4 h-4 text-emerald-400"></i> En Android (Chrome):
+          </p>
+          <p class="leading-relaxed text-zinc-400">1. Tocá los <strong class="text-white">3 puntitos (⋮)</strong> arriba a la derecha en Chrome.</p>
+          <p class="leading-relaxed text-zinc-400">2. Elegí <strong class="text-white">"Instalar aplicación"</strong> o <strong class="text-white">"Agregar a la pantalla principal"</strong>.</p>
+        </div>
+        <button onclick="document.getElementById('pwa-ios-modal').classList.add('hidden')" class="w-full py-3 rounded-xl af-gradient text-black font-display font-extrabold text-xs uppercase tracking-wider">
+          ¡ENTENDIDO!
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- CABECERA SIMPLE Y DIRECTA (ESTÉTICA APTITUD FIT) -->
   <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-[#0A0C0E]/95 backdrop-blur-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
@@ -201,10 +270,16 @@
       </nav>
 
       <!-- Botón Escanear QR -->
-      <button onclick="openQrScannerModal()" class="inline-flex items-center gap-2 rounded-xl af-gradient af-gradient-hover px-3.5 py-2.5 text-xs font-display font-extrabold uppercase tracking-wider text-black shadow-lg shadow-[#F3921F]/20 transition-all shrink-0">
-        <i data-lucide="qr-code" class="w-4 h-4"></i>
-        <span class="hidden sm:inline">Escanear QR</span>
-      </button>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="triggerPwaInstall()" title="Descargar App en el celular" class="inline-flex items-center gap-1.5 rounded-xl bg-[#111417] hover:bg-[#161A1E] border border-white/[0.12] px-3 py-2.5 text-xs font-display font-bold uppercase tracking-wider text-zinc-200 hover:text-[#F3921F] transition-all">
+          <i data-lucide="download" class="w-4 h-4 text-[#F3921F]"></i>
+          <span class="hidden md:inline">Descargar App</span>
+        </button>
+        <button onclick="openQrScannerModal()" class="inline-flex items-center gap-2 rounded-xl af-gradient af-gradient-hover px-3.5 py-2.5 text-xs font-display font-extrabold uppercase tracking-wider text-black shadow-lg shadow-[#F3921F]/20 transition-all">
+          <i data-lucide="qr-code" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Escanear QR</span>
+        </button>
+      </div>
     </div>
 
     <!-- Menú Desplegable (Drawer superior) -->
@@ -2453,7 +2528,100 @@
       }, 3400);
     }
 
-    window.addEventListener('DOMContentLoaded', initApp);
+    // =========================================================================
+    // CONFIGURACIÓN PWA NATIVA (INSTALABLE EN IPHONE IOS Y ANDROID SIN TIENDAS)
+    // =========================================================================
+    let deferredInstallPrompt = null;
+
+    function setupPwaAssets() {
+      // Generar ícono cuadrado oficial AF en PNG para pantalla de inicio (Android & iOS)
+      const iconCanvas = document.createElement('canvas');
+      iconCanvas.width = 512;
+      iconCanvas.height = 512;
+      const ctx = iconCanvas.getContext('2d');
+      ctx.fillStyle = '#0A0C0E';
+      ctx.fillRect(0, 0, 512, 512);
+
+      const scale = 3.2;
+      const offsetX = 64;
+      const offsetY = 108;
+      ctx.save();
+      ctx.translate(offsetX, offsetY);
+      ctx.scale(scale, scale);
+
+      const grad = ctx.createLinearGradient(15, 75, 115, 15);
+      grad.addColorStop(0, '#F3921F');
+      grad.addColorStop(1, '#F15A24');
+
+      ctx.fillStyle = grad;
+      ctx.beginPath(); ctx.moveTo(68, 6); ctx.lineTo(116, 6); ctx.lineTo(116, 22); ctx.lineTo(77, 22); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(82, 36); ctx.lineTo(111, 36); ctx.lineTo(104, 52); ctx.lineTo(90, 52); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(18, 74); ctx.lineTo(52, 74); ctx.lineTo(44, 86); ctx.lineTo(11, 86); ctx.closePath(); ctx.fill();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.moveTo(56, 6); ctx.lineTo(94, 86); ctx.lineTo(78, 86); ctx.lineTo(55, 36); ctx.lineTo(39, 66); ctx.lineTo(23, 66); ctx.closePath(); ctx.fill();
+      ctx.restore();
+
+      const iconDataUrl = iconCanvas.toDataURL('image/png');
+      const appleIcon = document.getElementById('apple-touch-icon-link');
+      if (appleIcon) appleIcon.href = iconDataUrl;
+
+      const manifestObj = {
+        name: 'Aptitud Fit • Pausas Activas',
+        short_name: 'Aptitud Fit',
+        description: 'Pausas activas QR, ranking corporativo y bienestar laboral.',
+        start_url: window.location.origin + window.location.pathname,
+        display: 'standalone',
+        background_color: '#0A0C0E',
+        theme_color: '#0A0C0E',
+        orientation: 'portrait',
+        icons: [
+          { src: iconDataUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+      const manifestLink = document.getElementById('pwa-manifest-link');
+      if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
+
+      // Mostrar banner si aún no está instalada como App independiente
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+      if (!isStandalone && !sessionStorage.getItem('af_pwa_banner_dismissed')) {
+        setTimeout(() => {
+          const banner = document.getElementById('pwa-install-banner');
+          if (banner) banner.classList.remove('hidden');
+        }, 2500);
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    function dismissPwaBanner() {
+      sessionStorage.setItem('af_pwa_banner_dismissed', '1');
+      document.getElementById('pwa-install-banner').classList.add('hidden');
+    }
+
+    async function triggerPwaInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        if (outcome === 'accepted') {
+          dismissPwaBanner();
+          showToast('¡App Aptitud Fit instalada en tu pantalla de inicio!', 'success');
+        }
+        deferredInstallPrompt = null;
+      } else {
+        document.getElementById('pwa-ios-modal').classList.remove('hidden');
+        lucide.createIcons();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setupPwaAssets();
+      initApp();
+    });
   </script>
 </body>
 </html>
