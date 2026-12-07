@@ -13,11 +13,11 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
   <!-- QR Code Generator -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <!-- jsQR para escaneo real con cámara del celular -->
-  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" defer></script>
 
   <!-- Tipografías -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -93,473 +93,459 @@
   <div id="toast-container" class="fixed bottom-24 sm:bottom-6 right-4 left-4 sm:left-auto z-[120] flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- ===================================================================== -->
-  <!-- VISTA 1: LANDING / ACCESO CORPORATIVO                                 -->
+  <!-- VISTA 1: PORTADA DE ACCESO CORPORATIVO                                -->
   <!-- ===================================================================== -->
-  <div id="view-landing" class="min-h-screen flex flex-col justify-between bg-brand-black">
+  <div id="view-landing" class="min-h-screen flex flex-col justify-between">
     <header class="border-b border-brand-border/80 bg-brand-black/90 backdrop-blur-md sticky top-0 z-30">
-      <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-xl bg-black border border-brand-border flex items-center justify-center p-1.5 shadow-lg shadow-brand-orange/15">
-            <svg viewBox="0 0 120 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="afGradLanding" x1="0" y1="50" x2="120" y2="50" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#F59E0B"/>
-                  <stop offset="55%" stop-color="#FF7A00"/>
-                  <stop offset="100%" stop-color="#F95738"/>
-                </linearGradient>
-              </defs>
-              <!-- Pierna A oscura -->
-              <path d="M24 72L52 14L86 88H68L52 52L41 72H24Z" fill="#F3F4F6"/>
-              <!-- Barra inferior izquierda degradé -->
-              <path d="M8 88L18 72H44L34 88H8Z" fill="url(#afGradLanding)"/>
-              <!-- Barra superior derecha degradé -->
-              <path d="M62 14H116L107 30H71L62 14Z" fill="url(#afGradLanding)"/>
-              <!-- Barra media derecha degradé -->
-              <path d="M77 44H112L103 60H86L77 44Z" fill="url(#afGradLanding)"/>
-            </svg>
-          </div>
-          <div>
-            <span class="font-display font-black tracking-tight text-white text-lg">APTITUD <span class="text-af-gradient">FIT</span></span>
-          </div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+          <!-- Isotipo Original AF (proporción exacta 1.65:1 sin recortes) -->
+          <svg viewBox="0 0 240 146" class="h-7 sm:h-8 w-auto shrink-0 overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Aptitud Fit">
+            <defs>
+              <linearGradient id="afGradHeader" x1="15" y1="4" x2="225" y2="142" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F59E0B"/>
+                <stop offset="52%" stop-color="#FF7A00"/>
+                <stop offset="100%" stop-color="#F95738"/>
+              </linearGradient>
+            </defs>
+            <!-- Chevron A blanco -->
+            <path d="M46 95L102 4L180 142H147L102 63L82 95H46Z" fill="#FFFFFF"/>
+            <!-- Barra superior derecha F -->
+            <path d="M126 4H232L216 32H142L126 4Z" fill="url(#afGradHeader)"/>
+            <!-- Barra media derecha F -->
+            <path d="M158 59H218L202 88H174L158 59Z" fill="url(#afGradHeader)"/>
+            <!-- Barra inferior izquierda A -->
+            <path d="M28 114H92L76 142H12L28 114Z" fill="url(#afGradHeader)"/>
+          </svg>
+          <!-- Tipografía APTITUD FIT en blanco puro (viewBox amplio sin recortes) -->
+          <svg viewBox="0 0 385 48" class="h-4 sm:h-5 w-auto shrink-0 overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="APTITUD FIT">
+            <!-- Λ -->
+            <path d="M4 42L22 6L40 42H34.2L22 17L9.8 42H4Z" fill="#FFFFFF"/>
+            <!-- P -->
+            <path d="M50 42V6H69C77 6 82 10.8 82 17.5C82 24.2 77 29 69 29H55.5V42H50ZM55.5 24.2H68.5C73.5 24.2 76.5 21.5 76.5 17.5C76.5 13.5 73.5 10.8 68.5 10.8H55.5V24.2Z" fill="#FFFFFF"/>
+            <!-- T -->
+            <path d="M90 10.8V6H124V10.8H109.8V42H104.2V10.8H90Z" fill="#FFFFFF"/>
+            <!-- I -->
+            <path d="M135 42V6H140.5V42H135Z" fill="#FFFFFF"/>
+            <!-- T -->
+            <path d="M152 10.8V6H186V10.8H171.8V42H166.2V10.8H152Z" fill="#FFFFFF"/>
+            <!-- U -->
+            <path d="M197 6H202.5V27.5C202.5 33.8 206.5 37.5 213 37.5C219.5 37.5 223.5 33.8 223.5 27.5V6H229V27.8C229 36.8 222.8 42.5 213 42.5C203.2 42.5 197 36.8 197 27.8V6Z" fill="#FFFFFF"/>
+            <!-- D -->
+            <path d="M243 42V6H260C271.5 6 279 13.5 279 24C279 34.5 271.5 42 260 42H243ZM248.5 37.2H259.8C268.2 37.2 273.5 32 273.5 24C273.5 16 268.2 10.8 259.8 10.8H248.5V37.2Z" fill="#FFFFFF"/>
+            <!-- F geométrica gruesa -->
+            <path d="M296 6H332V14.5H296V6ZM296 19.5H328V28H308.5V42H296V19.5Z" fill="#FFFFFF"/>
+            <!-- I gruesa completa de arriba a abajo -->
+            <path d="M337 6H349.5V42H337V6Z" fill="#FFFFFF"/>
+            <!-- T gruesa -->
+            <path d="M354 6H381V14.5H373.8V42H361.2V14.5H354V6Z" fill="#FFFFFF"/>
+          </svg>
         </div>
 
         <div class="flex items-center gap-2">
-          <a href="https://aptitudfit.com.ar" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-brand-card border border-brand-border hover:border-brand-orange/60 text-xs font-bold text-gray-200 flex items-center gap-1.5 transition">
-            <i data-lucide="globe" class="w-4 h-4 text-brand-orange"></i>
-            <span>Conocer Servicios</span>
+          <a href="https://aptitudfit.com.ar" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-brand-card border border-brand-border hover:border-brand-orange text-xs font-bold text-gray-200 hover:text-white transition">
+            Conocer Servicios
           </a>
-          <button onclick="openInstallModal()" class="px-3.5 py-2 rounded-xl bg-af-gradient text-black font-display font-extrabold text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-lg shadow-brand-orange/25 transition">
-            <i data-lucide="smartphone" class="w-4 h-4"></i>
+          <button onclick="openInstallModal()" class="px-3.5 py-2 rounded-xl bg-af-gradient text-black font-display font-extrabold text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-md shadow-brand-orange/20 transition">
+            <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
             <span>Instalar App</span>
           </button>
         </div>
       </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-4 py-10 sm:py-16 grid lg:grid-cols-12 gap-8 items-center">
-      <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-card border border-brand-border text-xs text-brand-orange font-semibold">
-          <span class="w-2 h-2 rounded-full bg-brand-orange animate-pulse"></span>
-          Plataforma Exclusiva para Empresas Adheridas
+    <main class="flex-1 flex items-center justify-center px-4 sm:px-6 py-10">
+      <div class="max-w-xl w-full bg-brand-card border border-brand-border rounded-3xl p-7 sm:p-10 text-center space-y-6 shadow-2xl">
+        <div class="flex flex-col items-center gap-5">
+          <!-- Logo Completo Proporción Exacta PDF (isotipo arriba + wordmark abajo) -->
+          <svg viewBox="0 0 240 146" class="w-40 sm:w-48 h-auto overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Isotipo Aptitud Fit">
+            <defs>
+              <linearGradient id="afGradHero" x1="15" y1="4" x2="225" y2="142" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F59E0B"/>
+                <stop offset="52%" stop-color="#FF7A00"/>
+                <stop offset="100%" stop-color="#F95738"/>
+              </linearGradient>
+            </defs>
+            <path d="M46 95L102 4L180 142H147L102 63L82 95H46Z" fill="#FFFFFF"/>
+            <path d="M126 4H232L216 32H142L126 4Z" fill="url(#afGradHero)"/>
+            <path d="M158 59H218L202 88H174L158 59Z" fill="url(#afGradHero)"/>
+            <path d="M28 114H92L76 142H12L28 114Z" fill="url(#afGradHero)"/>
+          </svg>
+          <svg viewBox="0 0 385 48" class="w-64 sm:w-80 h-auto overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="APTITUD FIT">
+            <path d="M4 42L22 6L40 42H34.2L22 17L9.8 42H4Z" fill="#FFFFFF"/>
+            <path d="M50 42V6H69C77 6 82 10.8 82 17.5C82 24.2 77 29 69 29H55.5V42H50ZM55.5 24.2H68.5C73.5 24.2 76.5 21.5 76.5 17.5C76.5 13.5 73.5 10.8 68.5 10.8H55.5V24.2Z" fill="#FFFFFF"/>
+            <path d="M90 10.8V6H124V10.8H109.8V42H104.2V10.8H90Z" fill="#FFFFFF"/>
+            <path d="M135 42V6H140.5V42H135Z" fill="#FFFFFF"/>
+            <path d="M152 10.8V6H186V10.8H171.8V42H166.2V10.8H152Z" fill="#FFFFFF"/>
+            <path d="M197 6H202.5V27.5C202.5 33.8 206.5 37.5 213 37.5C219.5 37.5 223.5 33.8 223.5 27.5V6H229V27.8C229 36.8 222.8 42.5 213 42.5C203.2 42.5 197 36.8 197 27.8V6Z" fill="#FFFFFF"/>
+            <path d="M243 42V6H260C271.5 6 279 13.5 279 24C279 34.5 271.5 42 260 42H243ZM248.5 37.2H259.8C268.2 37.2 273.5 32 273.5 24C273.5 16 268.2 10.8 259.8 10.8H248.5V37.2Z" fill="#FFFFFF"/>
+            <path d="M296 6H332V14.5H296V6ZM296 19.5H328V28H308.5V42H296V19.5Z" fill="#FFFFFF"/>
+            <path d="M337 6H349.5V42H337V6Z" fill="#FFFFFF"/>
+            <path d="M354 6H381V14.5H373.8V42H361.2V14.5H354V6Z" fill="#FFFFFF"/>
+          </svg>
+          <h1 class="sr-only">APTITUD FIT</h1>
         </div>
 
-        <h1 class="font-display font-black text-3xl sm:text-5xl text-white leading-tight uppercase">
-          Pausas Activas <span class="text-af-gradient">QR</span> y Seguimiento de Salud Laboral
-        </h1>
-
-        <p class="text-gray-400 text-sm sm:text-base leading-relaxed max-w-2xl">
-          Escaneá el código QR en tu puesto de trabajo, completá tu ejercicio guiado de 1 minuto, registrá tus pasos diarios y sumá puntos en el ranking interno exclusivo de tu empresa.
+        <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
+          Plataforma corporativa interna de pausas activas QR, seguimiento de bienestar y ranking exclusivo por organización.
         </p>
 
-        <div class="flex flex-wrap gap-3 pt-2">
-          <button onclick="openAuthModal('login')" class="px-6 py-3.5 rounded-xl bg-af-gradient text-black font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2 transition shadow-lg shadow-brand-orange/25">
-            <i data-lucide="log-in" class="w-4 h-4"></i>
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <button onclick="openAuthModal('login')" class="flex-1 py-4 px-5 rounded-2xl bg-af-gradient text-black font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-brand-orange/25 transition">
             Ya tengo cuenta corporativa
           </button>
-          <button onclick="openAuthModal('register')" class="px-6 py-3.5 rounded-xl bg-brand-card border border-brand-border hover:border-brand-orange/50 text-white font-display font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2 transition">
-            <i data-lucide="user-plus" class="w-4 h-4 text-brand-orange"></i>
+          <button onclick="openAuthModal('register')" class="flex-1 py-4 px-5 rounded-2xl bg-black/60 border border-brand-border hover:border-brand-orange text-white font-display font-bold text-xs sm:text-sm uppercase tracking-wider transition">
             Solicitar acceso
           </button>
         </div>
 
-        <div class="pt-4 border-t border-brand-border/60">
-          <p class="text-[11px] uppercase tracking-wider text-gray-500 font-bold mb-2.5">Acceso rápido de prueba (Demo en vivo):</p>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="quickDemoLogin('colab_dayco')" class="px-3 py-2 rounded-xl bg-brand-card border border-brand-border hover:border-brand-orange text-xs text-gray-200 font-semibold transition">
-              👤 Colaborador Dayco
+        <!-- Accesos rápidos de prueba para verificar roles -->
+        <div class="pt-4 border-t border-brand-border/70">
+          <p class="text-[11px] uppercase tracking-wider text-gray-500 font-semibold mb-2.5">Accesos directos de demostración</p>
+          <div class="flex flex-wrap justify-center gap-2">
+            <button onclick="quickDemoLogin('colab_dayco')" class="px-3 py-1.5 rounded-xl bg-black/50 border border-brand-border hover:border-brand-orange text-xs text-gray-300">
+              Colaborador Dayco
             </button>
-            <button onclick="quickDemoLogin('colab_siglo21')" class="px-3 py-2 rounded-xl bg-brand-card border border-brand-border hover:border-brand-orange text-xs text-gray-200 font-semibold transition">
-              👤 Colaborador Siglo 21
+            <button onclick="quickDemoLogin('colab_siglo21')" class="px-3 py-1.5 rounded-xl bg-black/50 border border-brand-border hover:border-brand-orange text-xs text-gray-300">
+              Colaborador Siglo 21
             </button>
-            <button onclick="quickDemoLogin('admin')" class="px-3 py-2 rounded-xl bg-brand-card border border-brand-orange/40 hover:border-brand-orange text-xs text-brand-orange font-bold transition">
-              🛡️ Administrador (Cristian)
+            <button onclick="quickDemoLogin('admin')" class="px-3 py-1.5 rounded-xl bg-brand-orange/15 border border-brand-orange/40 text-xs text-brand-orange font-bold">
+              Administrador Aptitud Fit
             </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="lg:col-span-5">
-        <div class="bg-brand-card border border-brand-border rounded-3xl p-6 space-y-5 shadow-2xl">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-brand-orange">Flujo en Puesto de Trabajo</span>
-            <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-[11px] font-bold border border-emerald-500/20">QR Activo</span>
-          </div>
-
-          <div class="space-y-3">
-            <div class="p-3.5 rounded-2xl bg-black/50 border border-brand-border flex items-start gap-3">
-              <div class="w-8 h-8 rounded-lg bg-brand-orange/15 text-brand-orange flex items-center justify-center font-display font-black text-sm shrink-0">1</div>
-              <div>
-                <p class="text-sm font-bold text-white">Escaneá el QR con tu celular</p>
-                <p class="text-xs text-gray-400">Abrí la cámara desde la app para validar tu puesto.</p>
-              </div>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-black/50 border border-brand-border flex items-start gap-3">
-              <div class="w-8 h-8 rounded-lg bg-brand-orange/15 text-brand-orange flex items-center justify-center font-display font-black text-sm shrink-0">2</div>
-              <div>
-                <p class="text-sm font-bold text-white">Encuesta previa + Video Horizontal</p>
-                <p class="text-xs text-gray-400">Respondé del 1 al 5 cómo te sentís y mirá al menos 40 seg.</p>
-              </div>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-black/50 border border-brand-border flex items-start gap-3">
-              <div class="w-8 h-8 rounded-lg bg-brand-orange/15 text-brand-orange flex items-center justify-center font-display font-black text-sm shrink-0">3</div>
-              <div>
-                <p class="text-sm font-bold text-white">Encuesta final +10 Puntos internos</p>
-                <p class="text-xs text-gray-400">Competí únicamente en el ranking privado de tu empresa.</p>
-              </div>
-            </div>
           </div>
         </div>
       </div>
     </main>
 
-    <footer class="border-t border-brand-border/60 py-5 px-4 text-center text-xs text-gray-500 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
-      <span>© 2026 Aptitud Fit · Programa de Pausas Activas & Bienestar Laboral · Córdoba, Argentina</span>
-      <a href="https://aptitudfit.com.ar" target="_blank" rel="noopener noreferrer" class="text-brand-orange hover:underline font-semibold flex items-center gap-1">
-        <i data-lucide="globe" class="w-3.5 h-3.5"></i>
-        <span>aptitudfit.com.ar</span>
-      </a>
+    <footer class="border-t border-brand-border/60 py-5 px-4 text-center text-xs text-gray-500">
+      <span>© 2026 Aptitud Fit · Uso interno corporativo · </span>
+      <a href="https://aptitudfit.com.ar" target="_blank" rel="noopener noreferrer" class="text-brand-orange hover:underline font-semibold">aptitudfit.com.ar</a>
     </footer>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- VISTA 2: APLICACIÓN PRINCIPAL (COLABORADOR Y ADMINISTRADOR)           -->
+  <!-- VISTA 2: APLICACIÓN PRIVADA (COLABORADORES & ADMINISTRADOR)           -->
   <!-- ===================================================================== -->
-  <div id="view-app" class="hidden min-h-screen flex-col pb-24 sm:pb-10">
-    <!-- NAVBAR SUPERIOR -->
-    <header class="sticky top-0 z-40 bg-brand-black/95 backdrop-blur-md border-b border-brand-border">
-      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-xl bg-black border border-brand-border flex items-center justify-center p-1.5 shadow-md">
-            <svg viewBox="0 0 120 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="afGradHeader" x1="0" y1="50" x2="120" y2="50" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#F59E0B"/>
-                  <stop offset="55%" stop-color="#FF7A00"/>
-                  <stop offset="100%" stop-color="#F95738"/>
-                </linearGradient>
-              </defs>
-              <path d="M24 72L52 14L86 88H68L52 52L41 72H24Z" fill="#F3F4F6"/>
-              <path d="M8 88L18 72H44L34 88H8Z" fill="url(#afGradHeader)"/>
-              <path d="M62 14H116L107 30H71L62 14Z" fill="url(#afGradHeader)"/>
-              <path d="M77 44H112L103 60H86L77 44Z" fill="url(#afGradHeader)"/>
-            </svg>
-          </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="font-display font-black text-sm sm:text-base text-white tracking-tight">APTITUD <span class="text-af-gradient">FIT</span></span>
-              <span id="header-company-badge" class="px-2 py-0.5 rounded-full bg-brand-card border border-brand-border text-[10px] font-bold text-brand-orange uppercase">Empresa</span>
-            </div>
-            <p id="header-user-name" class="text-[11px] text-gray-400 truncate max-w-[160px] sm:max-w-xs">Colaborador</p>
+  <div id="view-app" class="hidden min-h-screen flex-col pb-24 sm:pb-8">
+    <!-- Cabecera App -->
+    <header class="sticky top-0 z-30 bg-brand-black/95 backdrop-blur-md border-b border-brand-border">
+      <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <svg viewBox="0 0 240 146" class="h-7 w-auto shrink-0 overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Aptitud Fit">
+            <defs>
+              <linearGradient id="afGradApp" x1="15" y1="4" x2="225" y2="142" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F59E0B"/>
+                <stop offset="52%" stop-color="#FF7A00"/>
+                <stop offset="100%" stop-color="#F95738"/>
+              </linearGradient>
+            </defs>
+            <path d="M46 95L102 4L180 142H147L102 63L82 95H46Z" fill="#FFFFFF"/>
+            <path d="M126 4H232L216 32H142L126 4Z" fill="url(#afGradApp)"/>
+            <path d="M158 59H218L202 88H174L158 59Z" fill="url(#afGradApp)"/>
+            <path d="M28 114H92L76 142H12L28 114Z" fill="url(#afGradApp)"/>
+          </svg>
+          <div class="truncate">
+            <span id="header-company-badge" class="block text-[10px] font-bold uppercase tracking-wider text-brand-orange">Empresa</span>
+            <span id="header-user-name" class="block text-xs sm:text-sm font-bold text-white truncate">Usuario</span>
           </div>
         </div>
 
-        <!-- NAVEGACIÓN DESKTOP -->
-        <nav id="desktop-nav" class="hidden md:flex items-center gap-1.5 bg-brand-card border border-brand-border p-1 rounded-xl">
-          <button data-tab="inicio" onclick="switchTab('inicio')" class="nav-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition">Inicio</button>
-          <button data-tab="ejercicios" onclick="switchTab('ejercicios')" class="nav-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition">Ejercicios</button>
-          <button data-tab="ranking" onclick="switchTab('ranking')" class="nav-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition">Ranking Empresa</button>
-          <button data-tab="perfil" onclick="switchTab('perfil')" class="nav-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition">Mi Perfil</button>
-          <button id="nav-admin-desktop" data-tab="admin" onclick="switchTab('admin')" class="hidden nav-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition">Panel Admin</button>
+        <!-- Navegación Desktop -->
+        <nav class="hidden md:flex items-center gap-1 bg-brand-card p-1 rounded-xl border border-brand-border">
+          <button onclick="switchTab('inicio')" data-tab="inicio" class="nav-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition">Inicio</button>
+          <button onclick="switchTab('ejercicios')" data-tab="ejercicios" class="nav-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition">Ejercicios</button>
+          <button onclick="switchTab('ranking')" data-tab="ranking" class="nav-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition">Ranking</button>
+          <button onclick="switchTab('perfil')" data-tab="perfil" class="nav-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition">Mi Perfil</button>
+          <button id="nav-admin-desktop" onclick="switchTab('admin')" data-tab="admin" class="hidden nav-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition">Admin</button>
         </nav>
 
-        <!-- ACCIONES DERECHA -->
-        <div class="flex items-center gap-2">
-          <!-- Botón Escanear QR (Solo Colaboradores) -->
-          <button id="btn-header-qr" onclick="openQrScannerModal()" class="px-3 py-2 rounded-xl bg-af-gradient text-black font-display font-extrabold text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-lg shadow-brand-orange/25 transition">
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btn-header-qr" onclick="openQrScannerModal()" class="px-3.5 py-2 rounded-xl bg-af-gradient text-black font-display font-extrabold text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-md shadow-brand-orange/25">
             <i data-lucide="qr-code" class="w-4 h-4"></i>
             <span>Escanear QR</span>
           </button>
-
-          <!-- Enlace Web Institucional y Servicios -->
-          <a href="https://aptitudfit.com.ar" target="_blank" rel="noopener noreferrer" class="px-2.5 py-2 rounded-xl bg-brand-card border border-brand-border hover:border-brand-orange text-xs font-bold text-gray-200 flex items-center gap-1 transition" title="Ver servicios en aptitudfit.com.ar">
-            <i data-lucide="globe" class="w-4 h-4 text-brand-orange"></i>
-            <span class="hidden lg:inline">Servicios Web</span>
-          </a>
-
-          <!-- Botón Descargar App -->
-          <button onclick="openInstallModal()" class="px-2.5 py-2 rounded-xl bg-brand-card border border-brand-border hover:border-brand-orange text-xs font-bold text-gray-200 flex items-center gap-1 transition" title="Descargar App en celular">
-            <i data-lucide="download" class="w-4 h-4 text-brand-orange"></i>
-            <span class="hidden sm:inline">Descargar App</span>
+          <button onclick="openInstallModal()" class="p-2 rounded-xl bg-brand-card border border-brand-border text-gray-300 hover:text-brand-orange" title="Instalar App">
+            <i data-lucide="download" class="w-4 h-4"></i>
           </button>
-
-          <!-- Cerrar Sesión -->
-          <button onclick="logout()" class="p-2 rounded-xl bg-brand-card border border-brand-border hover:border-red-500/50 text-gray-400 hover:text-red-400 transition" title="Cerrar sesión">
+          <button onclick="logout()" class="p-2 rounded-xl bg-brand-card border border-brand-border text-gray-400 hover:text-red-400" title="Cerrar sesión">
             <i data-lucide="log-out" class="w-4 h-4"></i>
           </button>
         </div>
       </div>
     </header>
 
-    <!-- CONTENIDO PRINCIPAL -->
-    <main class="max-w-6xl w-full mx-auto px-4 pt-5 space-y-6 flex-1">
+    <!-- Contenido Principal -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
 
       <!-- ================================================================= -->
-      <!-- TAB 1: INICIO (1 ARTÍCULO NOTICIA + RANKING EMPRESA + PASOS)       -->
+      <!-- PESTAÑA 1: INICIO (1. ARTÍCULO NOTICIA -> 2. RANKING -> 3. PASOS)  -->
       <!-- ================================================================= -->
-      <section id="tab-inicio" class="tab-panel space-y-5">
-        <!-- 1. UN SOLO ARTÍCULO TIPO NOTICIA (IMAGEN + TÍTULO + 3 RENGLONES + LEER MÁS) -->
-        <div class="bg-brand-card border border-brand-border rounded-3xl overflow-hidden shadow-xl">
-          <div id="inicio-featured-article"></div>
-        </div>
+      <section id="tab-inicio" class="tab-panel space-y-6">
+        <!-- 1. Artículo Noticia Semanal -->
+        <div id="inicio-featured-article" class="bg-brand-card border border-brand-border rounded-3xl overflow-hidden shadow-xl"></div>
 
-        <!-- 2. RANKING INTERNO EXCLUSIVO DE SU EMPRESA -->
+        <!-- 2. Ranking Exclusivo de la Empresa -->
         <div class="bg-brand-card border border-brand-border rounded-3xl p-5 sm:p-6 space-y-4">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-orange">Ranking Interno Exclusivo</span>
-              <h3 class="font-display font-black text-lg sm:text-xl text-white">Top Colaboradores · <span id="inicio-ranking-company-name">Empresa</span></h3>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-orange">Ranking Interno Exclusivo</span>
+              <h3 id="inicio-ranking-company-name" class="font-display font-black text-lg text-white">Empresa</h3>
             </div>
-            <button onclick="switchTab('ranking')" class="px-3 py-1.5 rounded-xl bg-black/60 border border-brand-border hover:border-brand-orange text-xs font-bold text-gray-200 transition">
-              Ver completo
-            </button>
+            <button onclick="switchTab('ranking')" class="text-xs font-bold text-brand-orange hover:underline">Ver tabla completa →</button>
           </div>
           <div id="inicio-company-ranking-list" class="space-y-2.5"></div>
         </div>
 
-        <!-- 3. PASOS REALIZADOS EN EL DÍA + INSIGNIA + ESTADOS BRONCE / PLATA / ORO -->
+        <!-- 3. Pasos Realizados Durante el Día (Informativo + Insignias + Niveles) -->
         <div class="bg-brand-card border border-brand-border rounded-3xl p-5 sm:p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Actividad Física Diaria (Informativo · No suma pts)</span>
-              <h3 class="font-display font-black text-lg text-white">Pasos Realizados Hoy</h3>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Actividad Diaria · No suma puntos al ranking</span>
+              <h3 class="font-display font-black text-lg text-white">Pasos de Hoy</h3>
             </div>
-            <span id="steps-level-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold border bg-black/60 border-brand-border text-gray-400">
-              Sin Estado
-            </span>
+            <span id="steps-level-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold border">Sin Estado</span>
           </div>
 
-          <div class="flex items-end justify-between gap-4">
+          <div class="flex items-end justify-between">
             <div>
-              <span id="steps-today-count" class="font-display font-black text-3xl sm:text-4xl text-white">0</span>
+              <span id="steps-today-count" class="font-display font-black text-3xl text-white">0</span>
               <span class="text-xs text-gray-400 ml-1">/ 7.000 pasos meta diaria</span>
             </div>
-            <button onclick="addDemoSteps(1500)" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/40 hover:bg-emerald-500/25 text-emerald-300 text-xs font-bold transition">
-              +1.500 pasos (Simular reloj)
+            <span id="steps-streak-label" class="text-xs text-gray-300 font-semibold">Racha activa: 0 días</span>
+          </div>
+
+          <div class="w-full h-3 rounded-full bg-black/70 border border-brand-border overflow-hidden">
+            <div id="steps-progress-bar" class="h-full bg-af-gradient transition-all duration-500" style="width: 0%"></div>
+          </div>
+
+          <p id="steps-daily-status" class="text-xs text-gray-300">Superá los 7.000 pasos hoy para desbloquear tu insignia diaria.</p>
+
+          <div class="grid grid-cols-3 gap-2 pt-1 text-center text-[11px]">
+            <div class="p-2.5 rounded-2xl bg-black/40 border border-amber-600/40">
+              <span class="block font-bold text-amber-400">Bronce</span>
+              <span class="text-gray-400">5 días seguidos</span>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-black/40 border border-slate-400/40">
+              <span class="block font-bold text-slate-200">Plata</span>
+              <span class="text-gray-400">7 días seguidos</span>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-black/40 border border-yellow-400/40">
+              <span class="block font-bold text-yellow-300">Oro</span>
+              <span class="text-gray-400">10 días seguidos</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-brand-border/70">
+            <span class="text-[11px] text-gray-400">Tolerancia de 2 días sin actividad antes de bajar de nivel.</span>
+            <button onclick="addDemoSteps(1500)" class="px-3 py-1.5 rounded-xl bg-black/60 border border-brand-border hover:border-brand-orange text-xs font-bold text-gray-200">
+              + Sincronizar 1.500 pasos
             </button>
-          </div>
-
-          <div class="w-full h-3 rounded-full bg-black border border-brand-border overflow-hidden">
-            <div id="steps-progress-bar" class="h-full bg-gradient-to-r from-brand-orange to-emerald-400 transition-all duration-300" style="width: 0%"></div>
-          </div>
-
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-            <p id="steps-daily-status" class="text-gray-300">Superá los 7.000 pasos hoy para ganar tu insignia diaria.</p>
-            <span id="steps-streak-label" class="text-gray-400 font-semibold">Racha activa: 0 días</span>
-          </div>
-
-          <div class="grid grid-cols-3 gap-2 pt-2 border-t border-brand-border/60 text-center text-[11px]">
-            <div class="p-2 rounded-xl bg-black/40 border border-amber-600/30">
-              <strong class="block text-amber-400">Bronce</strong>
-              <span class="text-gray-400">5 días (5k-7k)</span>
-            </div>
-            <div class="p-2 rounded-xl bg-black/40 border border-slate-400/30">
-              <strong class="block text-slate-200">Plata</strong>
-              <span class="text-gray-400">7 días (5k-7k)</span>
-            </div>
-            <div class="p-2 rounded-xl bg-black/40 border border-yellow-400/30">
-              <strong class="block text-yellow-300">Oro</strong>
-              <span class="text-gray-400">10 días (5k-7k)</span>
-            </div>
           </div>
         </div>
 
-        <!-- 4. ACCESO DIRECTO A WEB INSTITUCIONAL Y SERVICIOS (aptitudfit.com.ar) -->
-        <div class="bg-brand-card border border-brand-border rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-2xl bg-brand-orange/15 border border-brand-orange/30 text-brand-orange flex items-center justify-center shrink-0">
-              <i data-lucide="globe" class="w-5 h-5"></i>
-            </div>
-            <div>
-              <h4 class="font-display font-extrabold text-sm text-white">Programas y Servicios Aptitud Fit</h4>
-              <p class="text-xs text-gray-400">Conocé nuestras pausas activas presenciales, charlas de bienestar y eventos outdoor.</p>
-            </div>
+        <!-- Enlace Web Servicios -->
+        <div class="p-4 rounded-3xl bg-brand-card border border-brand-border flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold text-white">Programas Corporativos Aptitud Fit</p>
+            <p class="text-[11px] text-gray-400">Conocé nuestros servicios de ergonomía, pausas y bienestar.</p>
           </div>
-          <a href="https://aptitudfit.com.ar" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-black/70 border border-brand-orange/50 hover:bg-brand-orange hover:text-black text-brand-orange font-display font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shrink-0 transition">
-            <span>aptitudfit.com.ar</span>
-            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          <a href="https://aptitudfit.com.ar" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-af-gradient text-black font-display font-extrabold text-xs uppercase shrink-0">
+            Ver Web
           </a>
         </div>
       </section>
 
       <!-- ================================================================= -->
-      <!-- TAB 4: MI PERFIL E HISTORIAL                                      -->
+      <!-- PESTAÑA 2: EJERCICIOS                                             -->
       <!-- ================================================================= -->
-      <section id="tab-perfil" class="tab-panel hidden space-y-5">
-        <div class="bg-brand-card border border-brand-border rounded-3xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div class="flex items-center gap-4">
-            <div id="profile-avatar" class="w-14 h-14 rounded-2xl bg-brand-orange text-black font-display font-black text-xl flex items-center justify-center">
-              AF
-            </div>
-            <div>
-              <h2 id="profile-name" class="font-display font-black text-xl text-white">Nombre</h2>
-              <p id="profile-email" class="text-xs text-gray-400">correo@empresa.com</p>
-              <div class="flex flex-wrap items-center gap-2 mt-1.5">
-                <span id="profile-company" class="px-2.5 py-0.5 rounded-full bg-black/60 border border-brand-border text-[11px] font-bold text-brand-orange">Empresa</span>
-                <span id="profile-area" class="px-2.5 py-0.5 rounded-full bg-black/60 border border-brand-border text-[11px] text-gray-300">Área</span>
-              </div>
-            </div>
-          </div>
+      <section id="tab-ejercicios" class="tab-panel hidden space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-orange">Catálogo Oficial · 1 Minuto</span>
+          <h2 class="font-display font-black text-2xl text-white">Ejercicios de Pausa Activa</h2>
+          <p class="text-xs sm:text-sm text-gray-400">Escaneá el código QR de tu puesto de trabajo y completá al menos 40 segundos para sumar +10 puntos.</p>
+        </div>
+        <div id="exercises-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
 
-          <div class="grid grid-cols-3 gap-3 w-full sm:w-auto text-center">
-            <div class="p-3 rounded-2xl bg-black/50 border border-brand-border">
-              <span id="profile-stat-pauses" class="block font-display font-black text-lg text-white">0</span>
-              <span class="text-[10px] uppercase text-gray-400">Pausas</span>
-            </div>
-            <div class="p-3 rounded-2xl bg-black/50 border border-brand-border">
-              <span id="profile-stat-points" class="block font-display font-black text-lg text-brand-orange">0</span>
-              <span class="text-[10px] uppercase text-gray-400">Puntos</span>
-            </div>
-            <div class="p-3 rounded-2xl bg-black/50 border border-brand-border">
-              <span id="profile-stat-level" class="block font-display font-black text-sm text-emerald-400 pt-1">Base</span>
-              <span class="text-[10px] uppercase text-gray-400">Nivel Pasos</span>
+      <!-- ================================================================= -->
+      <!-- PESTAÑA 3: RANKING INTERNO DE LA EMPRESA                          -->
+      <!-- ================================================================= -->
+      <section id="tab-ranking" class="tab-panel hidden space-y-5">
+        <div class="bg-brand-card border border-brand-border rounded-3xl p-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-orange">Uso Interno · Privacidad por Organización</span>
+            <h2 id="ranking-company-title" class="font-display font-black text-2xl text-white">Empresa</h2>
+          </div>
+          <div class="px-4 py-2.5 rounded-2xl bg-black/60 border border-brand-orange/40 text-right">
+            <span class="block text-[10px] uppercase text-gray-400 font-bold">Tu Puntaje</span>
+            <span id="ranking-my-points" class="font-display font-black text-xl text-brand-orange">0 pts</span>
+          </div>
+        </div>
+        <div id="full-company-ranking-list" class="space-y-3"></div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- PESTAÑA 4: MI PERFIL E HISTORIAL                                  -->
+      <!-- ================================================================= -->
+      <section id="tab-perfil" class="tab-panel hidden space-y-6">
+        <div class="bg-brand-card border border-brand-border rounded-3xl p-6 flex flex-col sm:flex-row items-center gap-5">
+          <div id="profile-avatar" class="w-16 h-16 rounded-2xl bg-af-gradient text-black font-display font-black text-2xl flex items-center justify-center shrink-0">AF</div>
+          <div class="text-center sm:text-left flex-1">
+            <h2 id="profile-name" class="font-display font-black text-xl text-white">Nombre</h2>
+            <p id="profile-email" class="text-xs text-gray-400">correo@empresa.com</p>
+            <div class="flex flex-wrap justify-center sm:justify-start gap-2 mt-2">
+              <span id="profile-company" class="px-2.5 py-1 rounded-lg bg-brand-orange/15 text-brand-orange text-xs font-bold">Empresa</span>
+              <span id="profile-area" class="px-2.5 py-1 rounded-lg bg-black/60 border border-brand-border text-gray-300 text-xs">Área</span>
             </div>
           </div>
         </div>
 
-        <div class="bg-brand-card border border-brand-border rounded-3xl p-5 space-y-3">
-          <h3 class="font-display font-bold text-sm uppercase tracking-wider text-white">Historial de Pausas Validadas por QR</h3>
-          <div id="profile-history-list" class="space-y-2"></div>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="bg-brand-card border border-brand-border rounded-2xl p-4 text-center">
+            <span class="block text-[11px] text-gray-400">Pausas QR</span>
+            <span id="profile-stat-pauses" class="font-display font-black text-2xl text-white">0</span>
+          </div>
+          <div class="bg-brand-card border border-brand-border rounded-2xl p-4 text-center">
+            <span class="block text-[11px] text-gray-400">Puntos</span>
+            <span id="profile-stat-points" class="font-display font-black text-2xl text-brand-orange">0</span>
+          </div>
+          <div class="bg-brand-card border border-brand-border rounded-2xl p-4 text-center">
+            <span class="block text-[11px] text-gray-400">Nivel Pasos</span>
+            <span id="profile-stat-level" class="font-display font-black text-lg text-emerald-400">NONE</span>
+          </div>
+        </div>
+
+        <div class="bg-brand-card border border-brand-border rounded-3xl p-6 space-y-4">
+          <h3 class="font-display font-extrabold text-base text-white">Historial de Ejercicios Completados</h3>
+          <div id="profile-history-list" class="space-y-2.5"></div>
         </div>
       </section>
 
       <!-- ================================================================= -->
-      <!-- TAB 5: PANEL ADMINISTRADOR (SOLO CRISTIAN · SIN RANKING NI PASOS) -->
+      <!-- PESTAÑA 5: PANEL ADMINISTRADOR RR.HH. Y CONTENIDOS                -->
       <!-- ================================================================= -->
       <section id="tab-admin" class="tab-panel hidden space-y-6">
-        <div class="bg-brand-card border border-brand-orange/40 rounded-3xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-brand-orange">Panel Exclusivo Administrador · Aptitud Fit</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-orange">Panel Exclusivo Administrador</span>
             <h2 class="font-display font-black text-2xl text-white">Dashboard Ejecutivo RR.HH.</h2>
-            <p class="text-xs text-gray-400">Gestión integral de empresas, rutinas QR, artículos y exportación con plantilla visual para Google Drive / Excel.</p>
           </div>
+          <button onclick="exportDriveTemplateXls('ALL')" class="px-4 py-2.5 rounded-xl bg-af-gradient text-black font-display font-extrabold text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-brand-orange/20">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+            <span>Exportar Plantilla Drive / Excel</span>
+          </button>
+        </div>
 
-          <div class="flex flex-wrap gap-2">
-            <button onclick="exportDriveTemplateXls('ALL')" class="px-4 py-2.5 rounded-xl bg-af-gradient text-black font-display font-extrabold text-xs uppercase tracking-wider flex items-center gap-2 transition shadow-lg shadow-brand-orange/20">
-              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
-              Exportar Plantilla Drive / Excel
-            </button>
+        <!-- 4 KPIs Globales -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="bg-brand-card border border-brand-border rounded-2xl p-4">
+            <span class="text-[11px] text-gray-400">Cantidad de Empresas</span>
+            <p id="admin-kpi-companies" class="font-display font-black text-2xl text-white mt-1">0</p>
+          </div>
+          <div class="bg-brand-card border border-brand-border rounded-2xl p-4">
+            <span class="text-[11px] text-gray-400">Usuarios Activos Totales</span>
+            <p id="admin-kpi-users" class="font-display font-black text-2xl text-white mt-1">0</p>
+          </div>
+          <div class="bg-brand-card border border-brand-border rounded-2xl p-4">
+            <span class="text-[11px] text-gray-400">Visitas Totales Pausas</span>
+            <p id="admin-kpi-visits" class="font-display font-black text-2xl text-brand-orange mt-1">0</p>
+          </div>
+          <div class="bg-brand-card border border-brand-border rounded-2xl p-4">
+            <span class="text-[11px] text-gray-400">Satisfacción Global</span>
+            <p id="admin-kpi-satisfaction" class="font-display font-black text-2xl text-emerald-400 mt-1">0.0 / 5</p>
           </div>
         </div>
 
-        <!-- 4 KPIs GLOBALES DE TODAS LAS EMPRESAS -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <div class="bg-brand-card border border-brand-border rounded-2xl p-4">
-            <span class="text-xs text-gray-400">Cantidad de Empresas</span>
-            <p id="admin-kpi-companies" class="font-display font-black text-2xl sm:text-3xl text-white mt-1">0</p>
-            <span class="text-[11px] text-emerald-400">Organizaciones activas</span>
-          </div>
-          <div class="bg-brand-card border border-brand-border rounded-2xl p-4">
-            <span class="text-xs text-gray-400">Usuarios Activos Totales</span>
-            <p id="admin-kpi-users" class="font-display font-black text-2xl sm:text-3xl text-brand-orange mt-1">0</p>
-            <span class="text-[11px] text-gray-400">Colaboradores habilitados</span>
-          </div>
-          <div class="bg-brand-card border border-brand-border rounded-2xl p-4">
-            <span class="text-xs text-gray-400">Visitas Totales (Global)</span>
-            <p id="admin-kpi-visits" class="font-display font-black text-2xl sm:text-3xl text-white mt-1">0</p>
-            <span class="text-[11px] text-gray-400">Pausas QR completadas</span>
-          </div>
-          <div class="bg-brand-card border border-brand-border rounded-2xl p-4">
-            <span class="text-xs text-gray-400">Satisfacción Global</span>
-            <p id="admin-kpi-satisfaction" class="font-display font-black text-2xl sm:text-3xl text-emerald-400 mt-1">0.0 / 5</p>
-            <span class="text-[11px] text-gray-400">Promedio post-pausa</span>
-          </div>
-        </div>
-
-        <!-- RESUMEN COMPARATIVO POR EMPRESA -->
-        <div class="bg-brand-card border border-brand-border rounded-3xl p-5 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h3 class="font-display font-extrabold text-sm uppercase tracking-wider text-white">Estadísticas por Empresa</h3>
-              <p class="text-xs text-gray-400">Usuarios activos, visitas totales y satisfacción discriminados por organización.</p>
-            </div>
+        <!-- Tabla Comparativa por Empresa -->
+        <div class="bg-brand-card border border-brand-border rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="font-display font-extrabold text-base text-white">Métricas por Empresa</h3>
             <div class="flex items-center gap-2">
-              <select id="admin-company-filter" onchange="renderAdminDashboard()" class="px-3 py-2 rounded-xl bg-black border border-brand-border text-xs text-white focus:outline-none focus:border-brand-orange">
+              <select id="admin-company-filter" onchange="renderAdminDashboard()" class="bg-black border border-brand-border rounded-xl px-3 py-2 text-xs text-white">
                 <option value="ALL">Todas las Empresas</option>
               </select>
-              <button onclick="exportSelectedCompanyXls()" class="px-3 py-2 rounded-xl bg-brand-card border border-brand-orange/50 hover:bg-brand-orange/10 text-xs font-bold text-brand-orange transition">
-                Exportar Selección
+              <button onclick="exportSelectedCompanyXls()" class="px-3 py-2 rounded-xl bg-black border border-brand-orange/50 text-brand-orange text-xs font-bold hover:bg-brand-orange hover:text-black transition">
+                Exportar Filtro
               </button>
             </div>
           </div>
 
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
+            <table class="w-full text-left text-xs">
               <thead>
-                <tr class="border-b border-brand-border text-gray-400 uppercase text-[11px]">
-                  <th class="py-3 px-3">Empresa</th>
-                  <th class="py-3 px-3">Usuarios Activos</th>
-                  <th class="py-3 px-3">Visitas Totales</th>
-                  <th class="py-3 px-3">Satisfacción</th>
-                  <th class="py-3 px-3 text-right">Acción</th>
+                <tr class="border-b border-brand-border text-gray-400 uppercase">
+                  <th class="py-2.5 px-3">Empresa</th>
+                  <th class="py-2.5 px-3">Usuarios Activos</th>
+                  <th class="py-2.5 px-3">Visitas Totales</th>
+                  <th class="py-2.5 px-3">Satisfacción</th>
+                  <th class="py-2.5 px-3 text-right">Reporte</th>
                 </tr>
               </thead>
-              <tbody id="admin-companies-table-body" class="divide-y divide-brand-border/60"></tbody>
+              <tbody id="admin-companies-table-body" class="divide-y divide-brand-border/50"></tbody>
             </table>
           </div>
         </div>
 
-        <!-- GESTIÓN DE ALTA DE USUARIOS, VIDEOS QR Y ARTÍCULOS -->
-        <div class="grid lg:grid-cols-2 gap-5">
-          <!-- Solicitudes de acceso pendientes -->
-          <div class="bg-brand-card border border-brand-border rounded-3xl p-5 space-y-4">
-            <h3 class="font-display font-extrabold text-sm uppercase tracking-wider text-white flex items-center justify-between">
-              <span>Solicitudes Pendientes de Aprobación</span>
-              <span id="admin-pending-count" class="px-2 py-0.5 rounded-full bg-brand-orange text-black text-xs font-black">0</span>
-            </h3>
-            <div id="admin-pending-users-list" class="space-y-2.5"></div>
+        <!-- Solicitudes de Acceso Pendientes -->
+        <div class="bg-brand-card border border-brand-border rounded-3xl p-5 sm:p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-extrabold text-base text-white">Solicitudes de Alta Corporativa</h3>
+            <span id="admin-pending-count" class="px-2.5 py-0.5 rounded-full bg-brand-orange text-black font-black text-xs">0</span>
+          </div>
+          <div id="admin-pending-users-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Gestión de Ejercicios y Generación de QR para Flyers -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-brand-card border border-brand-border rounded-3xl p-5 sm:p-6 space-y-4">
+            <h3 class="font-display font-extrabold text-base text-white">Cargar Ejercicio y Generar QR</h3>
+            <form onsubmit="handleAdminAddVideo(event)" class="space-y-3 text-xs">
+              <input id="admin-vid-title" type="text" required placeholder="Nombre del ejercicio (ej. Movilidad Dorsal)" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-brand-border text-white" />
+              <input id="admin-vid-category" type="text" required placeholder="Categoría (ej. Espalda y Postura)" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-brand-border text-white" />
+              <input id="admin-vid-url" type="url" placeholder="URL directa del video .mp4 (opcional)" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-brand-border text-white" />
+              <button type="submit" class="w-full py-3 rounded-xl bg-af-gradient text-black font-display font-extrabold uppercase tracking-wider">
+                Guardar Ejercicio y Generar QR
+              </button>
+            </form>
+            <div id="admin-videos-list" class="space-y-2 pt-2"></div>
           </div>
 
-          <!-- Publicar Artículo Semanal -->
-          <div class="bg-brand-card border border-brand-border rounded-3xl p-5 space-y-4">
-            <h3 class="font-display font-extrabold text-sm uppercase tracking-wider text-white">Publicar Artículo Noticia (Inicio)</h3>
-            <form onsubmit="handleAdminAddArticle(event)" class="space-y-3">
-              <input id="admin-art-title" type="text" required placeholder="Título del artículo (ej: Ergonomía cervical en oficina)" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-brand-border text-xs text-white focus:outline-none focus:border-brand-orange" />
-              <input id="admin-art-image" type="url" placeholder="URL Imagen de portada (opcional, usa foto fitness por defecto)" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-brand-border text-xs text-white focus:outline-none focus:border-brand-orange" />
-              <textarea id="admin-art-summary" rows="3" required placeholder="Desarrollo completo de la noticia / consejos prácticos para los colaboradores..." class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-brand-border text-xs text-white focus:outline-none focus:border-brand-orange"></textarea>
-              <input id="admin-art-instagram" type="url" placeholder="Link publicación de Instagram (ej: https://www.instagram.com/aptitudfit/)" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-brand-border text-xs text-white focus:outline-none focus:border-brand-orange" />
-              <button type="submit" class="px-4 py-2.5 rounded-xl bg-af-gradient text-black font-display font-extrabold text-xs uppercase tracking-wider transition shadow-lg shadow-brand-orange/20">
-                Publicar Artículo Destacado
+          <!-- Publicar Artículo Noticia en Inicio -->
+          <div class="bg-brand-card border border-brand-border rounded-3xl p-5 sm:p-6 space-y-4">
+            <h3 class="font-display font-extrabold text-base text-white">Publicar Noticia Semanal en Inicio</h3>
+            <form onsubmit="handleAdminAddArticle(event)" class="space-y-3 text-xs">
+              <input id="admin-art-title" type="text" required placeholder="Título de la noticia" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-brand-border text-white" />
+              <input id="admin-art-image" type="url" placeholder="URL de imagen de portada (https://...)" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-brand-border text-white" />
+              <textarea id="admin-art-summary" rows="4" required placeholder="Texto completo del artículo..." class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-brand-border text-white"></textarea>
+              <input id="admin-art-instagram" type="url" placeholder="Link publicación en Instagram (https://instagram.com/aptitudfit)" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-brand-border text-white" />
+              <button type="submit" class="w-full py-3 rounded-xl bg-af-gradient text-black font-display font-extrabold uppercase tracking-wider">
+                Publicar en Inicio
               </button>
             </form>
           </div>
         </div>
-
-        <!-- SUBIR NUEVO EJERCICIO Y GENERAR SU QR -->
-        <div class="bg-brand-card border border-brand-border rounded-3xl p-5 space-y-4">
-          <h3 class="font-display font-extrabold text-sm uppercase tracking-wider text-white">Cargar Nuevo Ejercicio de Video (1 Minuto) y Código QR</h3>
-          <form onsubmit="handleAdminAddVideo(event)" class="grid sm:grid-cols-3 gap-3">
-            <input id="admin-vid-title" type="text" required placeholder="Nombre del ejercicio (ej: Movilidad Hombros)" class="px-3.5 py-2.5 rounded-xl bg-black border border-brand-border text-xs text-white focus:outline-none focus:border-brand-orange" />
-            <input id="admin-vid-category" type="text" required placeholder="Zona (ej: Cuello y Espalda)" class="px-3.5 py-2.5 rounded-xl bg-black border border-brand-border text-xs text-white focus:outline-none focus:border-brand-orange" />
-            <input id="admin-vid-url" type="url" placeholder="URL Video MP4 (opcional, usa demo si está vacío)" class="px-3.5 py-2.5 rounded-xl bg-black border border-brand-border text-xs text-white focus:outline-none focus:border-brand-orange" />
-            <button type="submit" class="sm:col-span-3 sm:w-auto justify-self-start px-5 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-black font-display font-extrabold text-xs uppercase tracking-wider transition">
-              Guardar Ejercicio y Generar QR
-            </button>
-          </form>
-
-          <div id="admin-videos-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2"></div>
-        </div>
       </section>
     </main>
 
-    <!-- NAVEGACIÓN INFERIOR MÓVIL -->
-    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-brand-card/95 backdrop-blur-md border-t border-brand-border px-2 py-2 flex items-center justify-around">
-      <button data-tab="inicio" onclick="switchTab('inicio')" class="mob-nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-bold">
+    <!-- Barra de Navegación Inferior Móvil -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-brand-card/95 backdrop-blur-md border-t border-brand-border px-2 py-1.5 flex items-center justify-around">
+      <button onclick="switchTab('inicio')" data-tab="inicio" class="mob-nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-bold text-brand-orange">
         <i data-lucide="home" class="w-4 h-4"></i>
         <span>Inicio</span>
       </button>
-      <button data-tab="ejercicios" onclick="switchTab('ejercicios')" class="mob-nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-bold">
+      <button onclick="switchTab('ejercicios')" data-tab="ejercicios" class="mob-nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-bold text-gray-400">
         <i data-lucide="dumbbell" class="w-4 h-4"></i>
         <span>Ejercicios</span>
       </button>
-      <button data-tab="ranking" onclick="switchTab('ranking')" class="mob-nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-bold">
+      <button onclick="switchTab('ranking')" data-tab="ranking" class="mob-nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-bold text-gray-400">
         <i data-lucide="trophy" class="w-4 h-4"></i>
         <span>Ranking</span>
       </button>
-      <button data-tab="perfil" onclick="switchTab('perfil')" class="mob-nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-bold">
+      <button onclick="switchTab('perfil')" data-tab="perfil" class="mob-nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-bold text-gray-400">
         <i data-lucide="user" class="w-4 h-4"></i>
         <span>Perfil</span>
       </button>
-      <button id="nav-admin-mobile" data-tab="admin" onclick="switchTab('admin')" class="hidden mob-nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-bold">
+      <button id="nav-admin-mobile" onclick="switchTab('admin')" data-tab="admin" class="hidden mob-nav-btn flex flex-col items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-bold text-gray-400">
         <i data-lucide="shield" class="w-4 h-4"></i>
         <span>Admin</span>
       </button>
@@ -567,248 +553,37 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 7: LECTURA COMPLETA DE ARTÍCULO + IMAGEN + ESTRELLAS + IG       -->
-  <!-- ===================================================================== -->
-  <div id="modal-article-reader" onclick="if(event.target === this) closeArticleReaderModal()" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-brand-card border border-brand-border rounded-3xl max-w-lg w-full overflow-hidden relative my-auto shadow-2xl">
-      <button onclick="closeArticleReaderModal()" class="absolute top-3.5 right-3.5 z-10 p-2 rounded-xl bg-black/75 border border-brand-border text-gray-200 hover:text-white" aria-label="Cerrar artículo">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
-
-      <!-- Imagen superior del artículo -->
-      <div class="w-full h-48 sm:h-56 bg-black relative overflow-hidden">
-        <img id="article-modal-image" src="" alt="Imagen del artículo" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x420/131416/FF7A00?text=Aptitud+Fit+Bienestar'" />
-        <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-black/30"></div>
-        <span id="article-modal-date" class="absolute bottom-3 left-5 px-2.5 py-1 rounded-full bg-af-gradient text-black text-[10px] font-extrabold uppercase">Edición Semanal</span>
-      </div>
-
-      <div class="p-5 sm:p-6 space-y-4">
-        <h3 id="article-modal-title" class="font-display font-black text-xl text-white leading-snug">Título del Artículo</h3>
-
-        <div class="p-4 rounded-2xl bg-black/50 border border-brand-border space-y-3 max-h-56 overflow-y-auto">
-          <p id="article-modal-body" class="text-xs sm:text-sm text-gray-200 leading-relaxed whitespace-pre-line"></p>
-        </div>
-
-        <!-- Valoración con Estrellas -->
-      <!-- Base del artículo: Dirección de Instagram y Web Oficial -->
-      <div class="pt-3 border-t border-brand-border/80 flex flex-col gap-3">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="text-xs">
-            <span class="block text-gray-400">Mirá esta publicación en nuestro Instagram:</span>
-            <span id="article-instagram-handle" class="font-bold text-white">@aptitudfit</span>
-          </div>
-          <a id="article-instagram-link" href="https://www.instagram.com/aptitudfit/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-pink-600 via-rose-500 to-amber-500 text-white font-display font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition hover:opacity-95">
-            <i data-lucide="instagram" class="w-4 h-4"></i>
-            <span>Ver en Instagram</span>
-          </a>
-        </div>
-        <div class="flex items-center justify-between pt-2 border-t border-brand-border/50 text-xs">
-          <span class="text-gray-400">Más info y servicios corporativos:</span>
-          <a href="https://aptitudfit.com.ar" target="_blank" rel="noopener noreferrer" class="text-brand-orange hover:underline font-bold flex items-center gap-1">
-            <span>aptitudfit.com.ar</span>
-            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 2: FLUJO PAUSA ACTIVA (ENCUESTA PREVIA -> VIDEO HORIZONTAL -> FINAL) -->
-  <!-- ===================================================================== -->
-  <div id="modal-exercise-flow" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-    <div class="bg-brand-card border border-brand-border rounded-3xl max-w-2xl w-full p-5 sm:p-6 space-y-5 my-auto">
-      <!-- Cabecera del Modal -->
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <div class="flex items-center gap-2">
-            <span id="flow-qr-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold uppercase">QR Validado</span>
-            <span id="flow-video-category" class="text-xs text-brand-orange font-bold">Movilidad</span>
-          </div>
-          <h3 id="flow-video-title" class="font-display font-black text-xl text-white mt-1">Nombre del Ejercicio</h3>
-        </div>
-        <button onclick="closeExerciseFlowModal()" class="p-2 rounded-xl bg-black/60 border border-brand-border text-gray-400 hover:text-white">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <!-- PASO A: ENCUESTA PREVIA (1 AL 5) — EL VIDEO TODAVÍA NO ARRANCA -->
-      <div id="flow-step-pre" class="space-y-4 bg-black/50 border border-brand-border rounded-2xl p-5">
-        <div class="space-y-1">
-          <span class="text-xs font-bold uppercase tracking-wider text-brand-orange">Paso 1 de 3 · Check-in Inicial</span>
-          <h4 class="font-display font-extrabold text-base text-white">¿Cómo te sentís físicamente antes de empezar?</h4>
-          <p class="text-xs text-gray-400">Seleccioná un puntaje del 1 (muy tenso/cansado) al 5 (excelente) para habilitar el video.</p>
-        </div>
-
-        <div class="grid grid-cols-5 gap-2">
-          <button type="button" onclick="selectPreMood(1)" class="pre-mood-btn py-3 rounded-xl bg-brand-card border border-brand-border font-display font-black text-base text-white hover:border-brand-orange transition">1</button>
-          <button type="button" onclick="selectPreMood(2)" class="pre-mood-btn py-3 rounded-xl bg-brand-card border border-brand-border font-display font-black text-base text-white hover:border-brand-orange transition">2</button>
-          <button type="button" onclick="selectPreMood(3)" class="pre-mood-btn py-3 rounded-xl bg-brand-card border border-brand-border font-display font-black text-base text-white hover:border-brand-orange transition">3</button>
-          <button type="button" onclick="selectPreMood(4)" class="pre-mood-btn py-3 rounded-xl bg-brand-card border border-brand-border font-display font-black text-base text-white hover:border-brand-orange transition">4</button>
-          <button type="button" onclick="selectPreMood(5)" class="pre-mood-btn py-3 rounded-xl bg-brand-card border border-brand-border font-display font-black text-base text-white hover:border-brand-orange transition">5</button>
-        </div>
-
-        <button id="btn-confirm-pre-mood" disabled onclick="goToVideoStep()" class="w-full py-3.5 rounded-xl bg-brand-orange disabled:opacity-40 disabled:cursor-not-allowed text-black font-display font-extrabold text-xs uppercase tracking-wider transition">
-          Confirmar Encuesta y Continuar al Video
-        </button>
-      </div>
-
-      <!-- PASO B: REPRODUCTOR DE VIDEO EN HORIZONTAL (SIN AUTOPLAY, 40 SEG OBLIGATORIOS) -->
-      <div id="flow-step-video" class="hidden space-y-4">
-        <div class="p-3 rounded-2xl bg-brand-orange/10 border border-brand-orange/30 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5">
-            <i data-lucide="smartphone" class="w-5 h-5 text-brand-orange rotate-90 shrink-0"></i>
-            <p class="text-xs text-gray-200">
-              <strong class="text-brand-orange">Modo Horizontal:</strong> Tocá <strong>Reproducir Video en Horizontal</strong> y mirá al menos <strong>40 segundos</strong> (duración 1:00).
-            </p>
-          </div>
-          <span id="video-timer-badge" class="px-3 py-1 rounded-full bg-black border border-brand-border font-display font-black text-xs text-brand-orange shrink-0">00 / 40s</span>
-        </div>
-
-        <div id="video-player-wrapper" class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-brand-border">
-          <video id="exercise-video-player" playsinline preload="metadata" class="w-full h-full object-contain bg-black"></video>
-
-          <!-- Overlay inicial antes de tocar Reproducir -->
-          <div id="video-start-overlay" class="absolute inset-0 bg-black/80 flex flex-col items-center justify-center p-4 text-center space-y-3">
-            <button onclick="startLandscapeVideo()" class="px-6 py-3.5 rounded-2xl bg-brand-orange hover:bg-brand-orangeHover text-black font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2 shadow-xl shadow-brand-orange/30 transition">
-              <i data-lucide="play" class="w-5 h-5 fill-current"></i>
-              Reproducir Video en Horizontal
-            </button>
-            <p class="text-[11px] text-gray-400">Al reproducir se girará a pantalla completa panorámica.</p>
-          </div>
-        </div>
-
-        <!-- Barra de progreso obligatorio de 40 segundos -->
-        <div class="space-y-1.5">
-          <div class="w-full h-2.5 rounded-full bg-black border border-brand-border overflow-hidden">
-            <div id="video-40s-progress" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
-          </div>
-          <div class="flex items-center justify-between text-[11px] text-gray-400">
-            <span id="video-requirement-text">Faltan 40 segundos obligatorios para habilitar la encuesta final.</span>
-            <button id="btn-go-post-survey" disabled onclick="goToPostSurveyStep()" class="px-4 py-2 rounded-xl bg-emerald-500 disabled:bg-gray-800 disabled:text-gray-500 text-black font-display font-extrabold text-xs uppercase tracking-wider transition">
-              Ir a Encuesta Final
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- PASO C: ENCUESTA POSTERIOR (1 AL 5) PARA SUMAR +10 PUNTOS -->
-      <div id="flow-step-post" class="hidden space-y-4 bg-black/50 border border-brand-border rounded-2xl p-5">
-        <div class="space-y-1">
-          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Paso 3 de 3 · Cierre Validado</span>
-          <h4 class="font-display font-extrabold text-base text-white">¿Cómo te sentís ahora después de la pausa activa?</h4>
-          <p class="text-xs text-gray-400">Completá tu valoración del 1 al 5 para acreditar tus +10 puntos en el ranking.</p>
-        </div>
-
-        <div class="grid grid-cols-5 gap-2">
-          <button type="button" onclick="selectPostMood(1)" class="post-mood-btn py-3 rounded-xl bg-brand-card border border-brand-border font-display font-black text-base text-white hover:border-emerald-400 transition">1</button>
-          <button type="button" onclick="selectPostMood(2)" class="post-mood-btn py-3 rounded-xl bg-brand-card border border-brand-border font-display font-black text-base text-white hover:border-emerald-400 transition">2</button>
-          <button type="button" onclick="selectPostMood(3)" class="post-mood-btn py-3 rounded-xl bg-brand-card border border-brand-border font-display font-black text-base text-white hover:border-emerald-400 transition">3</button>
-          <button type="button" onclick="selectPostMood(4)" class="post-mood-btn py-3 rounded-xl bg-brand-card border border-brand-border font-display font-black text-base text-white hover:border-emerald-400 transition">4</button>
-          <button type="button" onclick="selectPostMood(5)" class="post-mood-btn py-3 rounded-xl bg-brand-card border border-brand-border font-display font-black text-base text-white hover:border-emerald-400 transition">5</button>
-        </div>
-
-        <button id="btn-finish-pause" disabled onclick="completeExerciseAndAwardPoints()" class="w-full py-3.5 rounded-xl bg-brand-orange disabled:opacity-40 disabled:cursor-not-allowed text-black font-display font-extrabold text-xs uppercase tracking-wider transition">
-          Finalizar y Sumar +10 Puntos
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 3: INSTALAR / DESCARGAR APP EN IPHONE (SAFARI) Y ANDROID        -->
-  <!-- ===================================================================== -->
-  <div id="modal-install-app" onclick="if(event.target === this) closeInstallModal()" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-brand-card border border-brand-border rounded-3xl max-w-md w-full p-6 space-y-5 relative shadow-2xl">
-      <button onclick="closeInstallModal()" class="absolute top-4 right-4 p-2 rounded-xl bg-black/60 border border-brand-border text-gray-400 hover:text-white" aria-label="Cerrar">
-        <i data-lucide="x" class="w-5 h-5"></i>
-      </button>
-
-      <div class="flex items-center gap-3">
-        <div class="w-12 h-12 rounded-2xl bg-brand-orange text-black font-display font-black text-xl flex items-center justify-center">
-          AF
-        </div>
-        <div>
-          <h3 class="font-display font-black text-lg text-white">Instalar Aptitud Fit</h3>
-          <p class="text-xs text-gray-400">Acceso directo en tu celular iOS o Android</p>
-        </div>
-      </div>
-
-      <!-- Botón directo de instalación / compartir Safari -->
-      <button onclick="triggerNativeInstallOrSafariShare()" class="w-full py-3.5 px-4 rounded-2xl bg-brand-orange hover:bg-brand-orangeHover text-black font-display font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-brand-orange/25 transition">
-        <i data-lucide="share" class="w-4 h-4"></i>
-        <span>Abrir Menú Safari / Instalar App</span>
-      </button>
-
-      <div class="space-y-3 bg-black/50 border border-brand-border rounded-2xl p-4 text-xs text-gray-300">
-        <p class="font-bold text-white flex items-center gap-2">
-          <i data-lucide="compass" class="w-4 h-4 text-brand-orange"></i>
-          Si estás en iPhone (Safari):
-        </p>
-        <ol class="list-decimal list-inside space-y-1.5 text-gray-400">
-          <li>Tocá el botón naranja de arriba (o el ícono <strong>Compartir</strong> abajo en Safari).</li>
-          <li>Deslizá y elegí <strong>"Agregar a pantalla de inicio"</strong>.</li>
-          <li>Confirmá tocando <strong>Agregar</strong> arriba a la derecha.</li>
-        </ol>
-      </div>
-
-      <button onclick="closeInstallModal()" class="w-full py-3 rounded-xl bg-black/60 border border-brand-border hover:border-gray-500 text-xs font-bold text-gray-200 transition">
-        Cerrar y Volver a la App
-      </button>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 4: LOGIN / SOLICITUD DE ALTA CORPORATIVA                      -->
+  <!-- MODAL 1: INICIO DE SESIÓN Y SOLICITUD DE ALTA CORPORATIVA             -->
   <!-- ===================================================================== -->
   <div id="modal-auth" onclick="if(event.target === this) closeAuthModal()" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-brand-card border border-brand-border rounded-3xl max-w-md w-full p-6 space-y-5 relative">
+    <div class="bg-brand-card border border-brand-border rounded-3xl max-w-md w-full p-6 space-y-5 relative shadow-2xl">
       <button onclick="closeAuthModal()" class="absolute top-4 right-4 p-2 rounded-xl bg-black/60 border border-brand-border text-gray-400 hover:text-white">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
 
-      <div class="flex gap-2 bg-black/60 p-1 rounded-xl border border-brand-border">
-        <button id="auth-tab-login" onclick="switchAuthMode('login')" class="flex-1 py-2 rounded-lg text-xs font-bold uppercase">Ingresar</button>
-        <button id="auth-tab-register" onclick="switchAuthMode('register')" class="flex-1 py-2 rounded-lg text-xs font-bold uppercase">Solicitar Alta</button>
+      <div class="flex gap-1 p-1 rounded-xl bg-black/60 border border-brand-border mt-2">
+        <button id="auth-tab-login" onclick="switchAuthMode('login')" class="flex-1 py-2 rounded-lg text-xs font-bold uppercase bg-brand-orange text-black">Ingresar</button>
+        <button id="auth-tab-register" onclick="switchAuthMode('register')" class="flex-1 py-2 rounded-lg text-xs font-bold uppercase text-gray-400">Solicitar Alta</button>
       </div>
 
-      <!-- FORM LOGIN -->
-      <form id="form-login" onsubmit="handleLoginSubmit(event)" class="space-y-3.5">
-        <div>
-          <label class="block text-xs text-gray-400 mb-1">Correo Corporativo</label>
-          <input id="login-email" type="email" required placeholder="nombre@tuempresa.com.ar" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-brand-border text-sm text-white focus:outline-none focus:border-brand-orange" />
-        </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-black font-display font-extrabold text-xs uppercase tracking-wider transition">
-          Entrar a mi Empresa
+      <form id="form-login" onsubmit="handleLoginSubmit(event)" class="space-y-3 text-xs">
+        <label class="block text-gray-300 font-semibold">Correo corporativo habilitado</label>
+        <input id="login-email" type="email" required placeholder="tu.nombre@empresa.com" class="w-full px-4 py-3 rounded-xl bg-black border border-brand-border text-white" />
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-af-gradient text-black font-display font-extrabold uppercase tracking-wider">
+          Ingresar a la App
         </button>
       </form>
 
-      <!-- FORM SOLICITUD ALTA -->
-      <form id="form-register" onsubmit="handleRegisterSubmit(event)" class="hidden space-y-3">
-        <div>
-          <label class="block text-xs text-gray-400 mb-1">Nombre y Apellido</label>
-          <input id="reg-name" type="text" required placeholder="Ej: Martín Pérez" class="w-full px-3.5 py-2 rounded-xl bg-black border border-brand-border text-xs text-white focus:outline-none focus:border-brand-orange" />
-        </div>
-        <div>
-          <label class="block text-xs text-gray-400 mb-1">Correo Corporativo</label>
-          <input id="reg-email" type="email" required placeholder="martin@dayco.com.ar" class="w-full px-3.5 py-2 rounded-xl bg-black border border-brand-border text-xs text-white focus:outline-none focus:border-brand-orange" />
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="block text-xs text-gray-400 mb-1">Empresa</label>
-            <select id="reg-company" class="w-full px-3 py-2 rounded-xl bg-black border border-brand-border text-xs text-white">
-              <option value="Dayco">Dayco</option>
-              <option value="Universidad Siglo 21">Universidad Siglo 21</option>
-              <option value="Proaco">Proaco</option>
-              <option value="Santex">Santex</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs text-gray-400 mb-1">Área / Sector</label>
-            <input id="reg-area" type="text" required placeholder="Ej: Operaciones" class="w-full px-3 py-2 rounded-xl bg-black border border-brand-border text-xs text-white" />
-          </div>
-        </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-black font-display font-extrabold text-xs uppercase tracking-wider transition">
+      <form id="form-register" onsubmit="handleRegisterSubmit(event)" class="hidden space-y-3 text-xs">
+        <input id="reg-name" type="text" required placeholder="Nombre y Apellido" class="w-full px-4 py-3 rounded-xl bg-black border border-brand-border text-white" />
+        <input id="reg-email" type="email" required placeholder="Correo corporativo" class="w-full px-4 py-3 rounded-xl bg-black border border-brand-border text-white" />
+        <select id="reg-company" required class="w-full px-4 py-3 rounded-xl bg-black border border-brand-border text-white">
+          <option value="Dayco">Dayco</option>
+          <option value="Universidad Siglo 21">Universidad Siglo 21</option>
+          <option value="Proaco">Proaco</option>
+        </select>
+        <input id="reg-area" type="text" required placeholder="Área / Sector (ej. Administración)" class="w-full px-4 py-3 rounded-xl bg-black border border-brand-border text-white" />
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-af-gradient text-black font-display font-extrabold uppercase tracking-wider">
           Enviar Solicitud al Administrador
         </button>
       </form>
@@ -816,17 +591,182 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 5: CÓDIGO QR PARA IMPRIMIR EN PUESTO DE TRABAJO                 -->
+  <!-- MODAL 2: INSTALAR APP EN IPHONE (SAFARI) Y ANDROID                    -->
   <!-- ===================================================================== -->
-  <div id="modal-qr-print" onclick="if(event.target === this) closeQrPrintModal()" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-brand-card border border-brand-border rounded-3xl max-w-sm w-full p-6 text-center space-y-4 relative">
-      <button onclick="closeQrPrintModal()" class="absolute top-4 right-4 p-2 rounded-xl bg-black/60 border border-brand-border text-gray-400 hover:text-white">
+  <div id="modal-install-app" onclick="if(event.target === this) closeInstallModal()" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-brand-card border border-brand-border rounded-3xl max-w-md w-full p-6 space-y-4 relative shadow-2xl">
+      <button onclick="closeInstallModal()" class="absolute top-4 right-4 p-2 rounded-xl bg-black/60 border border-brand-border text-gray-400 hover:text-white" aria-label="Cerrar">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
-      <span class="text-[11px] font-bold uppercase tracking-wider text-brand-orange">Cartel QR Oficial</span>
+
+      <div class="space-y-1 pr-8">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-brand-orange">iPhone (iOS) & Android</span>
+        <h3 class="font-display font-black text-xl text-white">Instalar Aptitud Fit</h3>
+      </div>
+
+      <p class="text-xs text-gray-300 leading-relaxed">
+        Agregá <strong>Aptitud Fit</strong> a la pantalla de inicio de tu celular para abrirla como aplicación nativa con un toque.
+      </p>
+
+      <div class="p-3.5 rounded-2xl bg-black/50 border border-brand-border space-y-2 text-xs text-gray-300">
+        <p><strong class="text-white">En iPhone (Safari):</strong> Tocá el botón de abajo o el ícono <strong>Compartir</strong> en la barra inferior y elegí <strong>"Agregar a pantalla de inicio"</strong>.</p>
+        <p><strong class="text-white">En Android (Chrome):</strong> Tocá <strong>Instalar App</strong> o el menú ⋮ → <strong>"Instalar aplicación"</strong>.</p>
+      </div>
+
+      <div class="flex flex-col gap-2 pt-1">
+        <button onclick="triggerNativeInstallOrSafariShare()" class="w-full py-3.5 rounded-xl bg-af-gradient text-black font-display font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-brand-orange/25">
+          <i data-lucide="share" class="w-4 h-4"></i>
+          <span>Abrir Menú Safari / Instalar App</span>
+        </button>
+        <button onclick="closeInstallModal()" class="w-full py-2.5 rounded-xl bg-black/60 border border-brand-border text-gray-300 text-xs font-bold">
+          Cerrar y Volver a la App
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: ESCÁNER QR CON CÁMARA REAL DEL CELULAR                       -->
+  <!-- ===================================================================== -->
+  <div id="modal-qr-scanner" onclick="if(event.target === this) closeQrScannerModal()" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-brand-card border border-brand-border rounded-3xl max-w-md w-full p-5 space-y-4 relative shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-brand-orange">Validación Presencial</span>
+          <h3 class="font-display font-black text-lg text-white">Escaneá el QR del Puesto</h3>
+        </div>
+        <button onclick="closeQrScannerModal()" class="p-2 rounded-xl bg-black/60 border border-brand-border text-gray-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-black border border-brand-border">
+        <video id="qr-camera-video" playsinline muted class="w-full h-full object-cover"></video>
+        <canvas id="qr-camera-canvas" class="hidden"></canvas>
+        <div class="absolute inset-8 border-2 border-brand-orange/80 rounded-2xl pointer-events-none">
+          <div class="qr-laser absolute left-2 right-2 h-0.5 bg-brand-orange shadow-[0_0_12px_#FF7A00]"></div>
+        </div>
+      </div>
+
+      <p id="qr-camera-fallback" class="hidden text-xs text-amber-300 text-center">
+        No se detectó cámara activa en este dispositivo. Podés simular el escaneo abajo para probar el flujo:
+      </p>
+
+      <div class="pt-2 border-t border-brand-border/70 flex items-center gap-2">
+        <select id="qr-sim-video-select" class="flex-1 bg-black border border-brand-border rounded-xl px-3 py-2.5 text-xs text-white"></select>
+        <button onclick="simulateQrScanSuccess()" class="px-3.5 py-2.5 rounded-xl bg-af-gradient text-black font-display font-extrabold text-xs uppercase shrink-0">
+          Simular QR
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: FLUJO POST-QR (ENCUESTA PREVIA -> VIDEO HORIZONTAL -> FINAL) -->
+  <!-- ===================================================================== -->
+  <div id="modal-exercise-flow" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-brand-card border border-brand-border rounded-3xl max-w-xl w-full p-5 sm:p-6 space-y-5 relative my-auto shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="flow-video-category" class="px-2.5 py-0.5 rounded-full bg-brand-orange/15 text-brand-orange text-[10px] font-bold uppercase">Categoría</span>
+          <h3 id="flow-video-title" class="font-display font-black text-xl text-white mt-1">Ejercicio QR</h3>
+        </div>
+        <button onclick="closeExerciseFlowModal()" class="p-2 rounded-xl bg-black/60 border border-brand-border text-gray-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- PASO 1: ENCUESTA PREVIA (1 AL 5) -->
+      <div id="flow-step-pre" class="space-y-4">
+        <div class="p-4 rounded-2xl bg-black/50 border border-brand-border space-y-3 text-center">
+          <span class="text-xs font-bold uppercase text-brand-orange">Paso 1 de 3 · Check-in Inicial</span>
+          <h4 class="font-display font-bold text-base text-white">¿Cómo te sentís físicamente antes de empezar?</h4>
+          <p class="text-xs text-gray-400">1 = Muy cargado / tenso · 5 = Muy bien / activo</p>
+          <div class="grid grid-cols-5 gap-2 pt-2">
+            <button type="button" onclick="selectPreMood(1)" class="pre-mood-btn py-3 rounded-xl bg-brand-card border border-brand-border font-display font-black text-base transition">1</button>
+            <button type="button" onclick="selectPreMood(2)" class="pre-mood-btn py-3 rounded-xl bg-brand-card border border-brand-border font-display font-black text-base transition">2</button>
+            <button type="button" onclick="selectPreMood(3)" class="pre-mood-btn py-3 rounded-xl bg-brand-card border border-brand-border font-display font-black text-base transition">3</button>
+            <button type="button" onclick="selectPreMood(4)" class="pre-mood-btn py-3 rounded-xl bg-brand-card border border-brand-border font-display font-black text-base transition">4</button>
+            <button type="button" onclick="selectPreMood(5)" class="pre-mood-btn py-3 rounded-xl bg-brand-card border border-brand-border font-display font-black text-base transition">5</button>
+          </div>
+        </div>
+        <button id="btn-confirm-pre-mood" disabled onclick="goToVideoStep()" class="w-full py-3.5 rounded-xl bg-af-gradient disabled:opacity-40 text-black font-display font-extrabold text-xs uppercase tracking-wider">
+          Continuar al Video del Ejercicio
+        </button>
+      </div>
+
+      <!-- PASO 2: REPRODUCCIÓN EN HORIZONTAL (40 SEGUNDOS OBLIGATORIOS) -->
+      <div id="flow-step-video" class="hidden space-y-4">
+        <div id="video-player-wrapper" class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-brand-border">
+          <video id="exercise-video-player" playsinline controls class="w-full h-full object-contain bg-black"></video>
+          <div id="video-start-overlay" class="absolute inset-0 bg-black/85 flex flex-col items-center justify-center p-4 text-center space-y-3">
+            <i data-lucide="smartphone" class="w-8 h-8 text-brand-orange rotate-90"></i>
+            <p class="text-xs sm:text-sm font-bold text-white max-w-xs">Girá el celular en horizontal para ver la rutina completa en pantalla panorámica.</p>
+            <button type="button" onclick="startLandscapeVideo()" class="px-5 py-3 rounded-xl bg-af-gradient text-black font-display font-extrabold text-xs uppercase tracking-wider">
+              Reproducir Video en Horizontal
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span id="video-requirement-text" class="text-gray-300">Mirá al menos 40 segundos para habilitar la valoración final.</span>
+            <span id="video-timer-badge" class="font-display font-black text-brand-orange">00 / 40s</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-black border border-brand-border overflow-hidden">
+            <div id="video-40s-progress" class="h-full bg-af-gradient transition-all" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <button id="btn-go-post-survey" disabled onclick="goToPostSurveyStep()" class="w-full py-3.5 rounded-xl bg-af-gradient disabled:opacity-40 text-black font-display font-extrabold text-xs uppercase tracking-wider">
+          Completar Encuesta Final y Sumar +10 Pts
+        </button>
+      </div>
+
+      <!-- PASO 3: ENCUESTA FINAL (1 AL 5) -->
+      <div id="flow-step-post" class="hidden space-y-4">
+        <div class="p-4 rounded-2xl bg-black/50 border border-brand-border space-y-3 text-center">
+          <span class="text-xs font-bold uppercase text-emerald-400">Paso 3 de 3 · Valoración Final</span>
+          <h4 class="font-display font-bold text-base text-white">¿Cómo te sentís después de realizar el ejercicio?</h4>
+          <div class="grid grid-cols-5 gap-2 pt-2">
+            <button type="button" onclick="selectPostMood(1)" class="post-mood-btn py-3 rounded-xl bg-brand-card border border-brand-border font-display font-black text-base transition">1</button>
+            <button type="button" onclick="selectPostMood(2)" class="post-mood-btn py-3 rounded-xl bg-brand-card border border-brand-border font-display font-black text-base transition">2</button>
+            <button type="button" onclick="selectPostMood(3)" class="post-mood-btn py-3 rounded-xl bg-brand-card border border-brand-border font-display font-black text-base transition">3</button>
+            <button type="button" onclick="selectPostMood(4)" class="post-mood-btn py-3 rounded-xl bg-brand-card border border-brand-border font-display font-black text-base transition">4</button>
+            <button type="button" onclick="selectPostMood(5)" class="post-mood-btn py-3 rounded-xl bg-brand-card border border-brand-border font-display font-black text-base transition">5</button>
+          </div>
+        </div>
+        <button id="btn-finish-pause" disabled onclick="completeExerciseAndAwardPoints()" class="w-full py-3.5 rounded-xl bg-emerald-500 disabled:opacity-40 text-black font-display font-extrabold text-xs uppercase tracking-wider">
+          Confirmar y Sumar +10 Puntos
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 5: CÓDIGO QR PARA IMPRIMIR EN PUESTO DE TRABAJO Y FLYERS        -->
+  <!-- ===================================================================== -->
+  <div id="modal-qr-print" onclick="if(event.target === this) closeQrPrintModal()" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-brand-card border border-brand-border rounded-3xl max-w-sm w-full p-6 text-center space-y-4 relative shadow-2xl">
+      <button onclick="closeQrPrintModal()" class="absolute top-4 right-4 p-2 rounded-xl bg-black/60 border border-brand-border text-gray-400 hover:text-white" aria-label="Cerrar QR">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <span class="text-[11px] font-bold uppercase tracking-wider text-brand-orange">Cartel QR Oficial · Flyers y Puestos</span>
       <h3 id="qr-print-title" class="font-display font-black text-lg text-white">Ejercicio</h3>
-      <div id="qr-print-canvas" class="bg-white p-4 rounded-2xl inline-flex items-center justify-center mx-auto"></div>
-      <p id="qr-print-url" class="text-[11px] text-gray-400 break-all"></p>
+      <div id="qr-print-canvas" class="bg-white p-4 rounded-2xl inline-flex items-center justify-center mx-auto shadow-lg"></div>
+      <div class="p-2.5 rounded-xl bg-black/60 border border-brand-border">
+        <p id="qr-print-url" class="text-[11px] text-gray-300 break-all font-mono select-all"></p>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" onclick="copyQrLinkToClipboard()" class="py-2.5 px-3 rounded-xl bg-black border border-brand-orange/50 hover:bg-brand-orange/15 text-brand-orange font-display font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span>Copiar Link</span>
+        </button>
+        <button type="button" onclick="downloadQrPngImage()" class="py-2.5 px-3 rounded-xl bg-af-gradient text-black font-display font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-md shadow-brand-orange/20 transition">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>Descargar QR</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -856,56 +796,62 @@
   <!-- MODAL 7: LECTURA COMPLETA DE ARTÍCULO + ESTRELLAS + INSTAGRAM         -->
   <!-- ===================================================================== -->
   <div id="modal-article-reader" onclick="if(event.target === this) closeArticleReaderModal()" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-brand-card border border-brand-border rounded-3xl max-w-lg w-full p-6 space-y-5 relative my-auto shadow-2xl">
-      <button onclick="closeArticleReaderModal()" class="absolute top-4 right-4 p-2 rounded-xl bg-black/60 border border-brand-border text-gray-400 hover:text-white" aria-label="Cerrar artículo">
+    <div class="bg-brand-card border border-brand-border rounded-3xl max-w-lg w-full overflow-hidden relative my-auto shadow-2xl">
+      <button onclick="closeArticleReaderModal()" class="absolute top-4 right-4 z-10 p-2 rounded-xl bg-black/75 border border-brand-border text-gray-300 hover:text-white" aria-label="Cerrar artículo">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
 
-      <div class="space-y-1.5 pr-8">
-        <span id="article-modal-date" class="px-2.5 py-1 rounded-full bg-brand-orange/15 text-brand-orange text-[10px] font-bold uppercase">Edición Semanal</span>
-        <h3 id="article-modal-title" class="font-display font-black text-xl text-white leading-snug pt-1">Título del Artículo</h3>
+      <div class="w-full h-48 bg-black overflow-hidden">
+        <img id="article-modal-image" src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=900&q=80" alt="Portada noticia" class="w-full h-full object-cover" />
       </div>
 
-      <div class="p-4 rounded-2xl bg-black/50 border border-brand-border space-y-3">
-        <p id="article-modal-body" class="text-xs sm:text-sm text-gray-200 leading-relaxed whitespace-pre-line"></p>
-      </div>
+      <div class="p-6 space-y-5">
+        <div class="space-y-1.5">
+          <span id="article-modal-date" class="px-2.5 py-1 rounded-full bg-brand-orange/15 text-brand-orange text-[10px] font-bold uppercase">Noticia Semanal</span>
+          <h3 id="article-modal-title" class="font-display font-black text-xl text-white leading-snug pt-1">Título del Artículo</h3>
+        </div>
 
-      <!-- Valoración con Estrellas -->
-      <div class="p-4 rounded-2xl bg-black/40 border border-brand-border space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-white">¿Qué te pareció este artículo?</span>
-          <span id="article-rating-avg" class="text-[11px] text-brand-orange font-bold">★ 4.9 / 5</span>
+        <div class="p-4 rounded-2xl bg-black/50 border border-brand-border space-y-3">
+          <p id="article-modal-body" class="text-xs sm:text-sm text-gray-200 leading-relaxed whitespace-pre-line"></p>
         </div>
-        <div class="flex items-center justify-center gap-2 py-1">
-          <button type="button" onclick="rateFeaturedArticle(1)" class="article-star-btn p-2 rounded-xl bg-brand-card border border-brand-border hover:border-brand-orange transition" aria-label="1 estrella">
-            <i data-lucide="star" class="w-6 h-6"></i>
-          </button>
-          <button type="button" onclick="rateFeaturedArticle(2)" class="article-star-btn p-2 rounded-xl bg-brand-card border border-brand-border hover:border-brand-orange transition" aria-label="2 estrellas">
-            <i data-lucide="star" class="w-6 h-6"></i>
-          </button>
-          <button type="button" onclick="rateFeaturedArticle(3)" class="article-star-btn p-2 rounded-xl bg-brand-card border border-brand-border hover:border-brand-orange transition" aria-label="3 estrellas">
-            <i data-lucide="star" class="w-6 h-6"></i>
-          </button>
-          <button type="button" onclick="rateFeaturedArticle(4)" class="article-star-btn p-2 rounded-xl bg-brand-card border border-brand-border hover:border-brand-orange transition" aria-label="4 estrellas">
-            <i data-lucide="star" class="w-6 h-6"></i>
-          </button>
-          <button type="button" onclick="rateFeaturedArticle(5)" class="article-star-btn p-2 rounded-xl bg-brand-card border border-brand-border hover:border-brand-orange transition" aria-label="5 estrellas">
-            <i data-lucide="star" class="w-6 h-6"></i>
-          </button>
-        </div>
-        <p id="article-rating-feedback" class="text-[11px] text-center text-gray-400">Tocá una estrella del 1 al 5 para valorar la lectura.</p>
-      </div>
 
-      <!-- Base del artículo: Dirección de Instagram -->
-      <div class="pt-3 border-t border-brand-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="text-xs">
-          <span class="block text-gray-400">Mirá esta publicación en nuestro Instagram:</span>
-          <span id="article-instagram-handle" class="font-bold text-white">@aptitudfit</span>
+        <!-- Valoración con Estrellas -->
+        <div class="p-4 rounded-2xl bg-black/40 border border-brand-border space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-white">¿Qué te pareció este artículo?</span>
+            <span id="article-rating-avg" class="text-[11px] text-brand-orange font-bold">★ 4.9 / 5</span>
+          </div>
+          <div class="flex items-center justify-center gap-2 py-1">
+            <button type="button" onclick="rateFeaturedArticle(1)" class="article-star-btn p-2 rounded-xl bg-brand-card border border-brand-border hover:border-brand-orange transition" aria-label="1 estrella">
+              <i data-lucide="star" class="w-6 h-6"></i>
+            </button>
+            <button type="button" onclick="rateFeaturedArticle(2)" class="article-star-btn p-2 rounded-xl bg-brand-card border border-brand-border hover:border-brand-orange transition" aria-label="2 estrellas">
+              <i data-lucide="star" class="w-6 h-6"></i>
+            </button>
+            <button type="button" onclick="rateFeaturedArticle(3)" class="article-star-btn p-2 rounded-xl bg-brand-card border border-brand-border hover:border-brand-orange transition" aria-label="3 estrellas">
+              <i data-lucide="star" class="w-6 h-6"></i>
+            </button>
+            <button type="button" onclick="rateFeaturedArticle(4)" class="article-star-btn p-2 rounded-xl bg-brand-card border border-brand-border hover:border-brand-orange transition" aria-label="4 estrellas">
+              <i data-lucide="star" class="w-6 h-6"></i>
+            </button>
+            <button type="button" onclick="rateFeaturedArticle(5)" class="article-star-btn p-2 rounded-xl bg-brand-card border border-brand-border hover:border-brand-orange transition" aria-label="5 estrellas">
+              <i data-lucide="star" class="w-6 h-6"></i>
+            </button>
+          </div>
+          <p id="article-rating-feedback" class="text-[11px] text-center text-gray-400">Tocá una estrella del 1 al 5 para valorar la lectura.</p>
         </div>
-        <a id="article-instagram-link" href="https://www.instagram.com/aptitudfit/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-pink-600 via-rose-500 to-amber-500 text-white font-display font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition hover:opacity-95">
-          <i data-lucide="instagram" class="w-4 h-4"></i>
-          <span>Ver en Instagram</span>
-        </a>
+
+        <!-- Base del artículo: Dirección de Instagram -->
+        <div class="pt-3 border-t border-brand-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-xs">
+            <span class="block text-gray-400">Mirá esta publicación en nuestro Instagram:</span>
+            <span id="article-instagram-handle" class="font-bold text-white">@aptitudfit</span>
+          </div>
+          <a id="article-instagram-link" href="https://www.instagram.com/aptitudfit/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-pink-600 via-rose-500 to-amber-500 text-white font-display font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition hover:opacity-95">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+            <span>Ver en Instagram</span>
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -1098,7 +1044,6 @@
     let activeTab = 'inicio';
     let deferredInstallPrompt = null;
 
-    // Variables de flujo QR y Video
     let qrStream = null;
     let qrScanRaf = null;
     let pendingQrVideoIdFromUrl = null;
@@ -1124,8 +1069,15 @@
       } catch (e) {}
     }
 
+    function renderIcons() {
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+    }
+
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
+      if (!container) return;
       const toast = document.createElement('div');
       const colors = {
         success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
@@ -1151,7 +1103,7 @@
 
     function openInstallModal() {
       document.getElementById('modal-install-app').classList.remove('hidden');
-      lucide.createIcons();
+      renderIcons();
     }
 
     function closeInstallModal() {
@@ -1183,6 +1135,11 @@
     // AUTENTICACIÓN Y DETECCIÓN DE QR POR URL (?video=...)
     // =========================================================================
     function initApp() {
+      const playerEl = document.getElementById('exercise-video-player');
+      if (playerEl) {
+        playerEl.addEventListener('timeupdate', handleExerciseVideoTimeUpdate);
+      }
+
       const params = new URLSearchParams(window.location.search);
       const vidParam = params.get('video');
       if (vidParam) {
@@ -1198,7 +1155,7 @@
         }
       }
 
-      lucide.createIcons();
+      renderIcons();
       if (pendingQrVideoIdFromUrl) {
         showToast('Iniciá sesión en tu cuenta corporativa para validar el QR escaneado.', 'info');
         openAuthModal('login');
@@ -1315,7 +1272,7 @@
       document.getElementById('view-app').classList.add('hidden');
       document.getElementById('view-app').classList.remove('flex');
       document.getElementById('view-landing').classList.remove('hidden');
-      lucide.createIcons();
+      renderIcons();
     }
 
     function switchTab(tabName) {
@@ -1335,7 +1292,7 @@
       });
 
       renderAllViews();
-      lucide.createIcons();
+      renderIcons();
     }
 
     // =========================================================================
@@ -1350,11 +1307,10 @@
       if (currentUser.role === 'admin') {
         renderAdminDashboard();
       }
-      lucide.createIcons();
+      renderIcons();
     }
 
     function renderInicioView() {
-      // 1. Un solo artículo semanal tipo noticia: Imagen + Título + 3 renglones + Botón "Leer más"
       const art = appState.featuredArticle;
       const avgRating = art.ratingCount > 0 ? (art.ratingSum / art.ratingCount).toFixed(1) : '5.0';
       const coverImg = art.imageUrl || 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=900&q=80';
@@ -1386,7 +1342,6 @@
         </article>
       `;
 
-      // 2. Ranking exclusivo de su empresa (excluye al administrador)
       const myCompany = currentUser.role === 'admin' ? 'Dayco' : currentUser.company;
       document.getElementById('inicio-ranking-company-name').textContent = myCompany;
       const peers = appState.users
@@ -1408,7 +1363,6 @@
         </div>
       `).join('');
 
-      // 3. Pasos diarios + Insignia + Estados Bronce / Plata / Oro
       const steps = currentUser.stepsToday || 0;
       const pct = Math.min(100, Math.round((steps / 7000) * 100));
       document.getElementById('steps-today-count').textContent = steps.toLocaleString('es-AR');
@@ -1562,7 +1516,7 @@
 
       document.getElementById('modal-qr-scanner').classList.remove('hidden');
       document.getElementById('qr-camera-fallback').classList.add('hidden');
-      lucide.createIcons();
+      renderIcons();
 
       try {
         qrStream = await navigator.mediaDevices.getUserMedia({
@@ -1646,7 +1600,6 @@
       document.getElementById('flow-video-title').textContent = vid.title;
       document.getElementById('flow-video-category').textContent = vid.category;
 
-      // Mostrar paso 1 (Encuesta previa) y ocultar pasos 2 y 3 (sin reproducir video aún)
       document.getElementById('flow-step-pre').classList.remove('hidden');
       document.getElementById('flow-step-video').classList.add('hidden');
       document.getElementById('flow-step-post').classList.add('hidden');
@@ -1662,7 +1615,7 @@
       player.currentTime = 0;
 
       document.getElementById('modal-exercise-flow').classList.remove('hidden');
-      lucide.createIcons();
+      renderIcons();
     }
 
     function selectPreMood(score) {
@@ -1684,7 +1637,7 @@
       document.getElementById('video-timer-badge').textContent = '00 / 40s';
       document.getElementById('video-40s-progress').style.width = '0%';
       document.getElementById('btn-go-post-survey').disabled = true;
-      lucide.createIcons();
+      renderIcons();
     }
 
     async function startLandscapeVideo() {
@@ -1708,10 +1661,10 @@
       player.play();
     }
 
-    const exercisePlayerEl = document.getElementById('exercise-video-player');
-    exercisePlayerEl.addEventListener('timeupdate', () => {
-      if (!currentExerciseSession.videoId) return;
-      const sec = Math.floor(exercisePlayerEl.currentTime);
+    function handleExerciseVideoTimeUpdate() {
+      const player = document.getElementById('exercise-video-player');
+      if (!player || !currentExerciseSession.videoId) return;
+      const sec = Math.floor(player.currentTime);
       currentExerciseSession.watchedSeconds = Math.max(currentExerciseSession.watchedSeconds, sec);
       const clamped = Math.min(40, currentExerciseSession.watchedSeconds);
       const pct = Math.round((clamped / 40) * 100);
@@ -1729,11 +1682,12 @@
       } else if (clamped < 40) {
         document.getElementById('video-requirement-text').textContent = `Faltan ${40 - clamped} segundos obligatorios para habilitar la encuesta final.`;
       }
-    });
+    }
 
     function goToPostSurveyStep() {
       if (!currentExerciseSession.unlockedPost) return;
-      exercisePlayerEl.pause();
+      const player = document.getElementById('exercise-video-player');
+      if (player) player.pause();
       if (document.fullscreenElement) {
         document.exitFullscreen().catch(() => {});
       }
@@ -1786,7 +1740,8 @@
     }
 
     function closeExerciseFlowModal() {
-      exercisePlayerEl.pause();
+      const player = document.getElementById('exercise-video-player');
+      if (player) player.pause();
       if (document.fullscreenElement) {
         document.exitFullscreen().catch(() => {});
       }
@@ -1865,7 +1820,6 @@
         </tr>
       `).join('');
 
-      // Usuarios pendientes
       const pendingUsers = appState.users.filter(u => u.status === 'pending');
       document.getElementById('admin-pending-count').textContent = pendingUsers.length;
       document.getElementById('admin-pending-users-list').innerHTML = pendingUsers.length === 0
@@ -1882,7 +1836,6 @@
           </div>
         `).join('');
 
-      // Lista de videos y sus QR + Vista previa directa Admin
       document.getElementById('admin-videos-list').innerHTML = appState.videos.map(v => `
         <div class="p-3.5 rounded-2xl bg-black/40 border border-brand-border flex items-center justify-between gap-2 text-xs">
           <div class="min-w-0">
@@ -1911,7 +1864,7 @@
       player.src = vid.url;
       player.currentTime = 0;
       document.getElementById('modal-admin-video-preview').classList.remove('hidden');
-      lucide.createIcons();
+      renderIcons();
     }
 
     function closeAdminVideoPreview() {
@@ -1972,7 +1925,7 @@
       updateArticleStarsUI(myScore);
 
       document.getElementById('modal-article-reader').classList.remove('hidden');
-      lucide.createIcons();
+      renderIcons();
     }
 
     function closeArticleReaderModal() {
@@ -2014,7 +1967,7 @@
       const avgRating = (art.ratingSum / art.ratingCount).toFixed(1);
       document.getElementById('article-rating-avg').textContent = `★ ${avgRating} / 5 (${art.ratingCount} votos)`;
       renderInicioView();
-      lucide.createIcons();
+      renderIcons();
       showToast(`Valoración de ${stars} estrellas guardada.`, 'success');
     }
 
@@ -2036,35 +1989,25 @@
       saveState();
       e.target.reset();
       renderAllViews();
-      showToast('Ejercicio cargado y código QR generado.', 'success');
+      openQrPrintModal(newVid.id);
+      showToast('Ejercicio cargado. Copiá el link o descargá el QR para tus flyers.', 'success');
     }
 
-    function handleAdminAddVideo(e) {
-      e.preventDefault();
-      const title = document.getElementById('admin-vid-title').value.trim();
-      const category = document.getElementById('admin-vid-category').value.trim();
-      const url = document.getElementById('admin-vid-url').value.trim() || DEFAULT_VIDEO_URL;
-      const newVid = {
-        id: 'vid_' + Date.now(),
-        title,
-        category,
-        url,
-        visits: 0,
-        satisfactionSum: 0,
-        satisfactionCount: 0
-      };
-      appState.videos.push(newVid);
-      saveState();
-      e.target.reset();
-      renderAllViews();
-      showToast('Rutina cargada y código QR generado.', 'success');
+    let currentQrPrintMeta = { title: '', url: '' };
+
+    function buildOfficialQrUrl(videoId) {
+      const isLocalOrPreview = window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname.includes('usercontent');
+      const baseUrl = isLocalOrPreview
+        ? 'https://app.aptitudfit.com.ar/'
+        : (window.location.origin + window.location.pathname);
+      return `${baseUrl}?video=${encodeURIComponent(videoId)}`;
     }
 
     function openQrPrintModal(videoId) {
       const vid = appState.videos.find(v => v.id === videoId);
       if (!vid) return;
-      const baseUrl = window.location.origin + window.location.pathname;
-      const qrUrl = `${baseUrl}?video=${encodeURIComponent(vid.id)}`;
+      const qrUrl = buildOfficialQrUrl(vid.id);
+      currentQrPrintMeta = { title: vid.title, url: qrUrl };
 
       document.getElementById('qr-print-title').textContent = vid.title;
       document.getElementById('qr-print-url').textContent = qrUrl;
@@ -2073,14 +2016,45 @@
       if (typeof QRCode !== 'undefined') {
         new QRCode(container, {
           text: qrUrl,
-          width: 190,
-          height: 190,
+          width: 210,
+          height: 210,
           colorDark: '#0B0B0C',
-          colorLight: '#FFFFFF'
+          colorLight: '#FFFFFF',
+          correctLevel: QRCode.CorrectLevel.H
         });
       }
       document.getElementById('modal-qr-print').classList.remove('hidden');
-      lucide.createIcons();
+      renderIcons();
+    }
+
+    function copyQrLinkToClipboard() {
+      if (!currentQrPrintMeta.url) return;
+      const tempInput = document.createElement('input');
+      tempInput.value = currentQrPrintMeta.url;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Link del QR copiado. Listo para pegar en tus flyers.', 'success');
+    }
+
+    function downloadQrPngImage() {
+      const container = document.getElementById('qr-print-canvas');
+      const canvas = container.querySelector('canvas');
+      const img = container.querySelector('img');
+      const dataUrl = canvas ? canvas.toDataURL('image/png') : (img ? img.src : null);
+      if (!dataUrl) {
+        showToast('No se pudo generar la imagen PNG del QR.', 'error');
+        return;
+      }
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      const slug = (currentQrPrintMeta.title || 'ejercicio').toLowerCase().replace(/[^a-z0-9]+/g, '_');
+      a.download = `QR_AptitudFit_${slug}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('Imagen PNG del QR descargada para tus flyers.', 'success');
     }
 
     function closeQrPrintModal() {
@@ -2195,6 +2169,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', initApp);
+    window.addEventListener('load', renderIcons);
   </script>
 </body>
 </html>
